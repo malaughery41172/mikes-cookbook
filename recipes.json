@@ -185,6 +185,35 @@
       "tags": [],
       "favorite": false,
       "created": "2026-11-29T21:15:04.489Z"
+    },
+    {
+      "id": "63af20ca-497a-4834-9465-2a08f99aa385",
+      "name": "Dinah's cookies",
+      "emoji": "🍪",
+      "category": "Dessert",
+      "cuisine": "",
+      "prepTime": "30",
+      "cookTime": "10",
+      "servings": "5-6 dozen",
+      "ingredients": [
+        "1 cup white sugar",
+        "1 cup butter, softened",
+        "1 (3oz.) package cream cheese, softened",
+        "1/2 teaspoon salt",
+        "1/2 teaspoon almond extract",
+        "1/2 teaspoon vanilla extract",
+        "1 egg yolk",
+        "2 1/4 cups all-purpose flour"
+      ],
+      "instructions": "In a large bowl combine the sugar, butter or margarine, cream cheese, salt, almond extract, vanilla and egg yolk. Blend well. Stir in the flour and mix until well blended. Chill the dough overnight. This is very important, the dough is too sticky to roll out unless well chilled.\nPreheat oven to 375 degrees F (190 degrees C)\nOn a lightly floured surface roll out the dough 1/3 at a time to 1/8 inch thickness, refrigerating remaining dough until ready for it. Cut into desired shapes with lightly floured cookie cutters. Place 1 inch apart on ungreased cookie sheets. Leave cookies plain for frosting or brush with slightly beaten egg white and sprinkle with candy sprinkles or colored sugar.\nBake at 375 degrees F for 7 to 10 minutes or until light and golden brown. Cool cookies completely before frosting.",
+      "notes": "Recipe by AllRecipes (Karen Christian). Cream Cheese Sugar Cookies.",
+      "tags": [
+        "cookies",
+        "dessert",
+        "baking"
+      ],
+      "favorite": false,
+      "created": "2026-12-19T17:21:00.000Z"
     }
   ],
   "tools": [
@@ -1452,7 +1481,7 @@
       "created": "2026-11-29T18:14:15.966Z"
     }
   ],
-  "version": "1.0.4",
+  "version": "1.0.5",
   "lastUpdated": "2026-12-06",
   "suggestions": [
     {
