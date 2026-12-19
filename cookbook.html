@@ -1108,10 +1108,11 @@ function exportRecipes(){
   toast('Recipes exported!');}
 
 function filterRemovedSuggestions(){
-  const kept=localStorage.getItem('cookbook_kept_suggestions');
-  if(kept){const keptIds=JSON.parse(kept);suggestions=suggestions.filter(s=>keptIds.includes(s.id));}
-  const recipeNames=recipes.map(r=>r.name.toLowerCase());
-  suggestions=suggestions.filter(s=>!recipeNames.includes(s.title.toLowerCase()));
+  var recipeNames=recipes.map(function(r){return r.name.toLowerCase();});
+  suggestions=suggestions.filter(function(s){return !recipeNames.includes(s.title.toLowerCase());});
+  var kept=localStorage.getItem('cookbook_kept_suggestions');
+  if(kept){var keptIds=JSON.parse(kept);suggestions=suggestions.filter(function(s){return keptIds.includes(s.id);});}
+  saveSuggestions();
 }
 
 init();
