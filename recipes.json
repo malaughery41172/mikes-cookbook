@@ -191,9 +191,13 @@
   "spices": [],
   "staples": [],
   "skills": [],
-  "version": "1.0.2",
+  "version": "1.0.3",
   "lastUpdated": "2026-12-06",
   "suggestions": [
+    {
+      "id": "e2688349-a59b-4cd3-861d-ddc88b1a1ff7",
+      "title": "Beef jerky"
+    },
     {
       "id": "63eb1ef2-a579-4e1e-bfac-b3eedfde254f",
       "title": "Bratwurst"
@@ -203,8 +207,24 @@
       "title": "Carbonara"
     },
     {
+      "id": "565fa3c6-10da-4024-9907-8bc4c2626a29",
+      "title": "Chicken noodle soup"
+    },
+    {
       "id": "ac454354-5b85-48f5-a366-57e4a9bdd5ed",
       "title": "Chicken salad"
+    },
+    {
+      "id": "52c7c520-54fe-4826-b43e-3d5d5a1f721d",
+      "title": "Chicken stock"
+    },
+    {
+      "id": "bf692c62-d303-4a61-a768-d84361eba63a",
+      "title": "Drunken tenderloin"
+    },
+    {
+      "id": "d41ac123-715a-421a-9872-cf6db8654173",
+      "title": "French dip sandwiches"
     },
     {
       "id": "ff29704b-925e-4d8e-93d6-6a9ff45e1fec",
@@ -227,8 +247,16 @@
       "title": "Sausage"
     },
     {
+      "id": "fe59aa44-3c1f-4f60-a264-d1ffab1032f2",
+      "title": "Smoked brisket"
+    },
+    {
       "id": "9f6100ca-c019-498a-93d4-a803d1c942b1",
       "title": "Smoked chicken"
+    },
+    {
+      "id": "96efedd8-dd70-418d-a925-053131605925",
+      "title": "Stir fry"
     },
     {
       "id": "58286a17-0b45-40de-bc46-ac509f7b868f",
@@ -237,6 +265,10 @@
     {
       "id": "45912f07-a8d0-4a49-aea5-b594a9e0f156",
       "title": "Summer sausage"
+    },
+    {
+      "id": "bf9ef049-2120-4584-ac31-44f421eaefb6",
+      "title": "Twice baked potatoes"
     }
   ]
 }
