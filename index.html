@@ -862,8 +862,8 @@ function renderToolsShop(){const list=document.getElementById('toolsShopList'),e
 var q=encodeURIComponent(s.name+' best rated');
 return '<div class="tools-shop-item"><span>'+esc(s.name)+'<a class="amazon-link" href="https://www.amazon.com/s?k='+q+'&s=review-rank" target="_blank" rel="noopener">\u{1F6D2} Shop Amazon</a></span><span class="shop-cat">'+(s.category||'')+'</span><button class="shop-remove" onclick="removeToolShop(\''+s.id+'\')">\u2716</button></div>';}).join('');}
 
-let suggestions=JSON.parse(localStorage.getItem('cookbook_suggestions')||'[]');
-function saveSuggestions(){localStorage.setItem('cookbook_suggestions',JSON.stringify(suggestions));}
+let suggestions=[];
+function saveSuggestions(){}
 
 function addSuggestion(){const inp=document.getElementById('suggestInput'),val=inp.value.trim();
 if(!val){toast('Enter a recipe title');return;}
@@ -1104,6 +1104,7 @@ fetch('recipes.json?t='+Date.now()).then(r=>r.json()).then(data=>{
   if(data.spices)spices=data.spices;
   if(data.staples)staples=data.staples;
   if(data.skills)skills=data.skills;
+  if(data.suggestions)suggestions=data.suggestions;
   renderFilters();renderGrid();renderTools();renderToolsShop();renderSkills();renderSpices();renderStaples();renderWeeklyMenu();renderSuggestions();renderGrocery();
 }).catch(()=>{});
 </script>

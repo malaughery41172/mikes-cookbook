@@ -191,6 +191,52 @@
   "spices": [],
   "staples": [],
   "skills": [],
-  "version": "1.0.1",
-  "lastUpdated": "2026-12-06"
+  "version": "1.0.2",
+  "lastUpdated": "2026-12-06",
+  "suggestions": [
+    {
+      "id": "63eb1ef2-a579-4e1e-bfac-b3eedfde254f",
+      "title": "Bratwurst"
+    },
+    {
+      "id": "c32d8ddd-c24b-48c9-a41b-e83cbd1aec2a",
+      "title": "Carbonara"
+    },
+    {
+      "id": "ac454354-5b85-48f5-a366-57e4a9bdd5ed",
+      "title": "Chicken salad"
+    },
+    {
+      "id": "ff29704b-925e-4d8e-93d6-6a9ff45e1fec",
+      "title": "Hunt camp beans"
+    },
+    {
+      "id": "bdd310ab-b673-49e9-b448-4a76850d6886",
+      "title": "Mayo"
+    },
+    {
+      "id": "7f60c4d7-f25d-4c24-8a8d-8c09bc9d4bff",
+      "title": "Pork ribs"
+    },
+    {
+      "id": "0a729280-abd4-49c9-a1cb-68c4e0943a8b",
+      "title": "Red beans and rice"
+    },
+    {
+      "id": "7d0f244a-830f-440a-b67d-fd6cece450f0",
+      "title": "Sausage"
+    },
+    {
+      "id": "9f6100ca-c019-498a-93d4-a803d1c942b1",
+      "title": "Smoked chicken"
+    },
+    {
+      "id": "58286a17-0b45-40de-bc46-ac509f7b868f",
+      "title": "Stroganoff"
+    },
+    {
+      "id": "45912f07-a8d0-4a49-aea5-b594a9e0f156",
+      "title": "Summer sausage"
+    }
+  ]
 }
