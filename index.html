@@ -1110,6 +1110,8 @@ function exportRecipes(){
 function filterRemovedSuggestions(){
   const kept=localStorage.getItem('cookbook_kept_suggestions');
   if(kept){const keptIds=JSON.parse(kept);suggestions=suggestions.filter(s=>keptIds.includes(s.id));}
+  const recipeNames=recipes.map(r=>r.name.toLowerCase());
+  suggestions=suggestions.filter(s=>!recipeNames.includes(s.title.toLowerCase()));
 }
 
 init();
