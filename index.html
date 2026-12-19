@@ -313,6 +313,7 @@
     <div class="search-box" id="searchWrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><input type="text" id="searchInput" placeholder="Search recipes..."></div>
     <button class="btn" id="addBtn" onclick="openAddModal()">+ Add Recipe</button>
     <button class="btn" id="shareBtn" style="background:#3498db;padding:8px 12px" onclick="shareApp()" title="Share this app">🔗</button>
+    <button class="btn" id="exportBtn" style="background:#27ae60;padding:8px 12px" onclick="exportRecipes()" title="Export recipes backup">💾</button>
   </div>
 </nav>
 <div class="tab-bar">
@@ -1093,6 +1094,17 @@ function shareApp(){
       prompt('Share this link:',url);});
   }
 }
+
+function exportRecipes(){
+  if(recipes.length===0){toast('No recipes to export');return;}
+  var data=JSON.stringify(recipes,null,2);
+  var blob=new Blob([data],{type:'application/json'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  var d=new Date();
+  a.download='mikes-cookbook-backup-'+d.getFullYear()+'-'+(d.getMonth()+1).toString().padStart(2,'0')+'-'+d.getDate().toString().padStart(2,'0')+'.json';
+  a.click();URL.revokeObjectURL(a.href);
+  toast('Recipes exported!');}
 
 init();
 
