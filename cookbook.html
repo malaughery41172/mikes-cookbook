@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#e94560">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Mike's Cookbook</title>
+<style>
+  :root {
+    --bg: #1a1a2e;
+    --surface: #16213e;
+    --card: #0f3460;
+    --accent: #e94560;
+    --accent-hover: #ff6b81;
+    --text: #eee;
+    --muted: #aab;
+    --input-bg: #1a1a3e;
+    --border: #2a2a5e;
+    --tag-bg: #e9456022;
+    --tag-text: #ff6b81;
+    --success: #2ed573;
+    --shadow: 0 4px 24px rgba(0,0,0,.4);
+    --tools-accent: #1abc9c;
+    --tools-hover: #2ed573;
+    --skills-accent: #9b59b6;
+    --skills-hover: #c39bd3;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); min-height:100vh; }
+  nav { background: var(--surface); border-bottom: 1px solid var(--border); padding: 0 24px; display:flex; align-items:center; height:60px; position:sticky; top:0; z-index:100; }
+  nav .logo { font-size:1.4rem; font-weight:700; color:var(--accent); display:flex; align-items:center; gap:8px; white-space:nowrap; }
+  nav .logo svg { width:28px; height:28px; }
+  nav .nav-right { margin-left:auto; display:flex; align-items:center; gap:12px; }
+  nav .search-box { position:relative; }
+  nav .search-box input { background:var(--input-bg); border:1px solid var(--border); border-radius:8px; padding:8px 12px 8px 36px; color:var(--text); font-size:.9rem; width:260px; outline:none; transition:border .2s; }
+  nav .search-box input:focus { border-color:var(--accent); }
+  nav .search-box svg { position:absolute; left:10px; top:50%; transform:translateY(-50%); width:16px; height:16px; stroke:var(--muted); }
+  .btn { background:var(--accent); color:#fff; border:none; border-radius:8px; padding:10px 20px; font-size:.9rem; cursor:pointer; font-weight:600; transition:background .2s, transform .1s; }
+  .btn:hover { background:var(--accent-hover); }
+  .btn:active { transform:scale(.97); }
+  .btn-outline { background:transparent; border:1px solid var(--accent); color:var(--accent); }
+  .btn-outline:hover { background:var(--accent); color:#fff; }
+  .btn-sm { padding:6px 14px; font-size:.8rem; }
+  .btn-tools { background:var(--tools-accent); }
+  .btn-tools:hover { background:var(--tools-hover); }
+  .btn-skills { background:var(--skills-accent); }
+  .btn-skills:hover { background:var(--skills-hover); }
+  .tab-bar { background:var(--surface); border-bottom:1px solid var(--border); display:flex; padding:0 24px; }
+  .tab-btn { background:none; border:none; color:var(--muted); font-size:.95rem; font-weight:600; padding:14px 24px; cursor:pointer; border-bottom:3px solid transparent; transition:all .2s; }
+  .tab-btn:hover { color:var(--text); }
+  .tab-btn.active { color:var(--accent); border-bottom-color:var(--accent); }
+  .tab-btn.active.t-tools { color:var(--tools-accent); border-bottom-color:var(--tools-accent); }
+  .tab-btn.active.t-toolshop { color:#e67e22; border-bottom-color:#e67e22; }
+  .tab-btn.active.t-toolshop { color:#e67e22; border-bottom-color:#e67e22; }
+  .tab-btn.active.t-skills { color:var(--skills-accent); border-bottom-color:var(--skills-accent); }
+  .container { max-width:1200px; margin:0 auto; padding:24px; }
+  .tab-panel { display:none; }
+  .tab-panel.active { display:block; }
+  .filters { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:24px; }
+  .filter-chip { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:6px 16px; font-size:.8rem; cursor:pointer; color:var(--muted); transition:all .2s; }
+  .filter-chip:hover, .filter-chip.active { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .recipe-grid { display:flex; flex-direction:column; gap:8px; }
+  .recipe-card { background:var(--surface); border:1px solid var(--border); border-radius:10px; overflow:hidden; cursor:pointer; transition:transform .2s, box-shadow .2s; display:flex; align-items:center; position:relative; }
+  .recipe-card:hover { transform:translateY(-2px); box-shadow:var(--shadow); }
+  .card-img { width:60px; min-height:60px; background:var(--card); display:flex; align-items:center; justify-content:center; font-size:1.6rem; position:relative; flex-shrink:0; }
+  .card-img .fav-btn { display:none; }
+  .card-img .fav-btn:hover { background:rgba(233,69,96,.6); }
+  .card-img .fav-btn svg { width:18px; height:18px; }
+  .card-body { padding:10px 14px; flex:1; min-width:0; }
+  .card-body h3 { font-size:.95rem; margin-bottom:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .card-meta { display:flex; gap:12px; color:var(--muted); font-size:.75rem; margin-bottom:2px; }
+  .card-meta span { display:flex; align-items:center; gap:4px; }
+  .card-tags { display:flex; gap:4px; flex-wrap:nowrap; overflow:hidden; }
+  .tag { background:var(--tag-bg); color:var(--tag-text); font-size:.7rem; padding:3px 10px; border-radius:12px; font-weight:600; }
+  .empty-state { text-align:center; padding:80px 20px; color:var(--muted); }
+  .empty-state svg { width:80px; height:80px; margin-bottom:16px; opacity:.4; }
+  .empty-state h2 { color:var(--text); margin-bottom:8px; }
+  .modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,.7); z-index:200; display:none; align-items:center; justify-content:center; padding:20px; }
+  .modal-overlay.open { display:flex; }
+  .modal { background:var(--surface); border:1px solid var(--border); border-radius:16px; width:100%; max-width:700px; max-height:90vh; overflow-y:auto; padding:32px; position:relative; }
+  .modal h2 { margin-bottom:20px; display:flex; align-items:center; gap:10px; }
+  .modal .close-btn { position:absolute; top:16px; right:16px; background:none; border:none; color:var(--muted); font-size:1.4rem; cursor:pointer; }
+  .modal .close-btn:hover { color:var(--text); }
+  .form-group { margin-bottom:18px; }
+  .form-group label { display:block; font-size:.85rem; font-weight:600; margin-bottom:6px; color:var(--muted); }
+  .form-group input, .form-group textarea, .form-group select { width:100%; background:var(--input-bg); border:1px solid var(--border); border-radius:8px; padding:10px 14px; color:var(--text); font-size:.9rem; outline:none; font-family:inherit; transition:border .2s; }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color:var(--accent); }
+  .form-group textarea { min-height:120px; resize:vertical; }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .form-row-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; }
+  .form-group .hint { font-size:.75rem; color:var(--muted); margin-top:4px; }
+  .ingredient-list { display:flex; flex-direction:column; gap:8px; }
+  .ingredient-row { display:flex; gap:8px; align-items:center; }
+  .ingredient-row input { flex:1; }
+  .ingredient-row .remove-ing { background:none; border:none; color:var(--accent); cursor:pointer; font-size:1.2rem; padding:4px; }
+  .ingredient-row .move-btn { background:none; border:1px solid var(--border); color:var(--muted); cursor:pointer; font-size:.8rem; padding:2px 6px; border-radius:4px; line-height:1; }
+  .ingredient-row .move-btn:hover { border-color:var(--accent); color:var(--accent); }
+  .add-ing-btn { background:none; border:1px dashed var(--border); border-radius:8px; padding:8px; color:var(--muted); cursor:pointer; font-size:.85rem; transition:all .2s; }
+  .add-ing-btn:hover { border-color:var(--accent); color:var(--accent); }
+  .form-actions { display:flex; gap:12px; justify-content:flex-end; margin-top:24px; }
+  .detail-header { margin-bottom:24px; }
+  .detail-header h1 { font-size:1.8rem; margin-bottom:8px; }
+  .detail-meta { display:flex; gap:20px; color:var(--muted); font-size:.9rem; flex-wrap:wrap; margin-bottom:12px; }
+  .detail-meta span { display:flex; align-items:center; gap:5px; }
+  .detail-tags { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+  .detail-actions { display:flex; gap:10px; margin-bottom:24px; }
+  .detail-section { margin-bottom:28px; }
+  .detail-section h3 { font-size:1.1rem; margin-bottom:12px; color:var(--accent); border-bottom:1px solid var(--border); padding-bottom:8px; }
+  .detail-section ul { list-style:none; padding:0; }
+  .detail-section ul li { padding:8px 0; border-bottom:1px solid var(--border); font-size:.95rem; display:flex; align-items:center; gap:8px; }
+  .detail-section ul li::before { content:''; width:6px; height:6px; border-radius:50%; background:var(--accent); flex-shrink:0; }
+  .detail-section ol { padding-left:24px; }
+  .detail-section ol li { padding:8px 0; border-bottom:1px solid var(--border); font-size:.95rem; line-height:1.5; }
+  .detail-section .notes-text { background:var(--input-bg); border-radius:10px; padding:16px; font-size:.9rem; line-height:1.6; white-space:pre-wrap; }
+  .back-btn { background:none; border:none; color:var(--muted); cursor:pointer; font-size:.9rem; display:flex; align-items:center; gap:6px; margin-bottom:16px; }
+  .back-btn:hover { color:var(--text); }
+  .toast { position:fixed; bottom:24px; right:24px; background:var(--success); color:#fff; padding:12px 24px; border-radius:10px; font-weight:600; font-size:.9rem; z-index:300; transform:translateY(80px); opacity:0; transition:all .3s; }
+  .toast.show { transform:translateY(0); opacity:1; }
+  .emoji-picker { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .emoji-opt { font-size:1.6rem; cursor:pointer; padding:4px 6px; border-radius:8px; border:2px solid transparent; transition:all .15s; }
+  .emoji-opt:hover { background:var(--card); }
+  .emoji-opt.selected { border-color:var(--accent); background:var(--card); }
+  .confirm-overlay { position:fixed; inset:0; background:rgba(0,0,0,.7); z-index:250; display:none; align-items:center; justify-content:center; }
+  .confirm-overlay.open { display:flex; }
+  .confirm-box { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:28px; text-align:center; max-width:380px; }
+  .confirm-box p { margin-bottom:20px; font-size:1rem; }
+  .confirm-box .confirm-actions { display:flex; gap:12px; justify-content:center; }
+  .confirm-box .btn-danger { background:#e74c3c; }
+  .confirm-box .btn-danger:hover { background:#ff6b6b; }
+  .section-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; }
+  .section-header h2 { font-size:1.4rem; display:flex; align-items:center; gap:10px; }
+  .section-header h2.hd-tools { color:var(--tools-accent); }
+  .section-header h2.hd-skills { color:var(--skills-accent); }
+  .section-count { background:var(--card); color:var(--muted); font-size:.8rem; padding:4px 12px; border-radius:12px; }
+  .item-list { display:flex; flex-direction:column; gap:14px; }
+  .item-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:20px; transition:transform .2s, box-shadow .2s; }
+  .item-card:hover { transform:translateY(-2px); box-shadow:var(--shadow); }
+  .item-card-top { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+  .item-card-top h3 { font-size:1.05rem; display:flex; align-items:center; gap:8px; }
+  .item-card-top .item-btns { display:flex; gap:6px; flex-shrink:0; }
+  .item-card p.desc { color:var(--muted); font-size:.9rem; margin-top:10px; line-height:1.6; white-space:pre-wrap; }
+  .item-card .sub-info { margin-top:8px; font-size:.85rem; line-height:1.5; white-space:pre-wrap; }
+  .item-card .item-badge { display:inline-block; margin-top:10px; font-size:.75rem; padding:3px 10px; border-radius:12px; font-weight:600; }
+  .badge-tool { background:rgba(26,188,156,.15); color:var(--tools-accent); }
+  .tool-check { width:18px; height:18px; accent-color:var(--tools-accent); cursor:pointer; flex-shrink:0; }
+  .tools-shop-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; margin-top:32px; padding-top:20px; border-top:2px solid var(--border); }
+  .tools-shop-header h2 { font-size:1.2rem; color:#e67e22; display:flex; align-items:center; gap:8px; }
+  .tools-shop-list { display:flex; flex-direction:column; gap:8px; }
+  .tools-shop-item { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:12px 16px; display:flex; align-items:center; justify-content:space-between; }
+  .tools-shop-item span { font-weight:600; }
+  .tools-shop-item .shop-cat { font-size:.75rem; color:var(--muted); }
+  .tools-shop-item .shop-remove { background:none; border:none; color:var(--accent); cursor:pointer; font-size:1rem; }
+  .amazon-link { display:inline-flex; align-items:center; gap:4px; font-size:.8rem; color:#ff9900; text-decoration:none; font-weight:600; margin-left:8px; }
+  .amazon-link:hover { color:#ffb84d; text-decoration:underline; }
+  .tools-filter-bar { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px; }
+  .tools-filter-chip { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:6px 16px; font-size:.8rem; cursor:pointer; color:var(--muted); transition:all .2s; }
+  .tools-filter-chip:hover, .tools-filter-chip.active { background:var(--tools-accent); border-color:var(--tools-accent); color:#fff; }
+  .badge-skill { background:rgba(155,89,182,.15); color:var(--skills-accent); }
+  .grocery-accent { color: #e67e22; }
+  .btn-grocery { background:#e67e22; }
+  .btn-grocery:hover { background:#f39c12; }
+  .tab-btn.active.t-grocery { color:#e67e22; border-bottom-color:#e67e22; }
+  .section-header h2.hd-grocery { color:#e67e22; }
+  .grocery-sources { margin-bottom:20px; }
+  .grocery-source { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:12px 16px; margin-bottom:8px; display:flex; align-items:center; justify-content:space-between; }
+  .grocery-source .src-name { font-weight:600; display:flex; align-items:center; gap:8px; }
+  .grocery-source .src-remove { background:none; border:none; color:var(--accent); cursor:pointer; font-size:1rem; }
+  .grocery-item { display:flex; align-items:center; gap:12px; padding:10px 16px; border-bottom:1px solid var(--border); font-size:.95rem; transition:opacity .2s; }
+  .grocery-item.checked { opacity:1; }
+  .grocery-item input[type=checkbox] { width:18px; height:18px; accent-color:#e67e22; cursor:pointer; flex-shrink:0; }
+  .grocery-item .gi-text { flex:1; }
+  .grocery-item .gi-recipe { font-size:.75rem; color:var(--muted); margin-left:auto; white-space:nowrap; }
+  .grocery-actions { display:flex; gap:10px; margin-bottom:20px; flex-wrap:wrap; }
+  .grocery-progress { font-size:.85rem; color:var(--muted); margin-bottom:16px; }
+  .grocery-progress strong { color:#e67e22; }
+  .badge-grocery { background:rgba(230,126,34,.15); color:#e67e22; }
+  .tab-btn.active.t-spices { color:#e74c3c; border-bottom-color:#e74c3c; }
+  .tab-btn.active.t-menu { color:#1abc9c; border-bottom-color:#1abc9c; }
+  .btn-menu { background:#1abc9c; }
+  .btn-menu:hover { background:#48c9b0; }
+  .menu-day { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:12px; }
+  .menu-day-header { font-size:1rem; font-weight:700; color:#1abc9c; margin-bottom:10px; display:flex; align-items:center; justify-content:space-between; }
+  .menu-meal { display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--border); font-size:.9rem; }
+  .menu-meal:last-child { border-bottom:none; }
+  .menu-meal .meal-emoji { font-size:1.3rem; }
+  .menu-meal .meal-name { flex:1; font-weight:600; }
+  .menu-meal .meal-meta { color:var(--muted); font-size:.8rem; }
+  .menu-meal .meal-remove { background:none; border:none; color:var(--accent); cursor:pointer; font-size:.9rem; }
+  .menu-empty-day { color:var(--muted); font-size:.85rem; font-style:italic; padding:8px 0; }
+  .add-to-menu-btn { position:absolute; top:50%; right:10px; transform:translateY(-50%); background:rgba(26,188,156,.85); border:none; border-radius:8px; padding:6px 10px; color:#fff; font-size:.75rem; font-weight:600; cursor:pointer; transition:background .2s; z-index:2; }
+  .add-to-menu-btn:hover { background:rgba(26,188,156,1); }
+  .quick-add-divider { text-align:center; color:var(--muted); font-size:.8rem; margin:12px 0; position:relative; }
+  .quick-add-divider::before, .quick-add-divider::after { content:''; position:absolute; top:50%; width:40%; height:1px; background:var(--border); }
+  .quick-add-divider::before { left:0; }
+  .quick-add-divider::after { right:0; }
+  .btn-spices { background:#e74c3c; }
+  .btn-spices:hover { background:#ec7063; }
+  .spice-item { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:12px 16px; display:flex; align-items:center; gap:12px; }
+  .spice-item input[type=checkbox] { width:18px; height:18px; accent-color:#e74c3c; cursor:pointer; flex-shrink:0; }
+  .spice-item .spice-name { flex:1; font-weight:600; }
+  .spice-item .spice-desc { color:var(--muted); font-size:.85rem; }
+  .spice-item .spice-remove { background:none; border:none; color:var(--accent); cursor:pointer; font-size:1rem; }
+  .tab-btn.active.t-staples { color:#f39c12; border-bottom-color:#f39c12; }
+  .btn-staples { background:#f39c12; }
+  .btn-staples:hover { background:#f7c948; }
+  .staple-item { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:12px 16px; display:flex; align-items:center; gap:12px; }
+  .staple-item input[type=checkbox] { width:18px; height:18px; accent-color:#f39c12; cursor:pointer; flex-shrink:0; }
+  .staple-item .staple-name { flex:1; font-weight:600; }
+  .staple-item .staple-desc { color:var(--muted); font-size:.85rem; }
+  .staple-item .staple-remove { background:none; border:none; color:var(--accent); cursor:pointer; font-size:1rem; }
+  .tab-btn.active.t-suggest { color:#2ecc71; border-bottom-color:#2ecc71; }
+  .btn-suggest { background:#2ecc71; }
+  .btn-suggest:hover { background:#58d68d; }
+  .suggest-input-row { display:flex; gap:12px; margin-bottom:24px; }
+  .suggest-input-row input { flex:1; background:var(--input-bg); border:1px solid var(--border); border-radius:8px; padding:10px 14px; color:var(--text); font-size:.9rem; outline:none; }
+  .suggest-input-row input:focus { border-color:#2ecc71; }
+  .suggest-item { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:12px 16px; display:flex; align-items:center; justify-content:space-between; }
+  .suggest-item span { font-weight:600; }
+  .suggest-item .suggest-remove { background:none; border:none; color:var(--accent); cursor:pointer; font-size:1rem; }
+  .print-btn { background:#3498db; }
+  .print-btn:hover { background:#5dade2; }
+  @media print {
+    body > *:not(.print-target) { display:none !important; }
+    .print-target { display:block !important; position:static !important; }
+    .print-target .section-header, .print-target .tools-shop-list, .print-target .item-list, .print-target h2 { display:block !important; }
+    .print-target .btn, .print-target .suggest-input-row, .print-target .suggest-remove, .print-target .shop-remove { display:none !important; }
+    .print-target .tools-shop-item, .print-target .suggest-item { border:1px solid #ccc; margin-bottom:4px; }
+  }
+  .tab-btn.active.t-feedback { color:#3498db; border-bottom-color:#3498db; }
+  .section-header h2.hd-feedback { color:#3498db; }
+  .btn-feedback { background:#3498db; }
+  .btn-feedback:hover { background:#5dade2; }
+  .suckit-overlay { position:fixed; inset:0; background:rgba(0,0,0,.85); z-index:999; display:none; align-items:center; justify-content:center; }
+  .suckit-overlay.open { display:flex; }
+  .suckit-box { text-align:center; animation:suckit-pop .3s ease; }
+  .suckit-box h1 { font-size:8rem; color:#e94560; text-shadow:0 0 40px rgba(233,69,96,.6); margin-bottom:20px; }
+  .suckit-box button { margin-top:10px; }
+  @keyframes suckit-pop { from{transform:scale(0.3);opacity:0} to{transform:scale(1);opacity:1} }
+  .prep-item { display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid var(--border); font-size:.95rem; }
+  .prep-item input[type=checkbox] { width:18px; height:18px; accent-color:#e67e22; cursor:pointer; flex-shrink:0; }
+  .prep-item label { cursor:pointer; flex:1; }
+
+  /* MOBILE RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding:0 12px; height:50px; flex-wrap:nowrap; }
+    nav .logo { font-size:1.1rem; }
+    nav .logo svg { width:22px; height:22px; }
+    nav .nav-right { gap:6px; }
+    nav .search-box input { width:160px; font-size:.8rem; padding:6px 10px 6px 30px; }
+    nav .btn, nav .nav-right .btn { padding:6px 12px; font-size:.8rem; }
+    .tab-bar { padding:0 8px; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+    .tab-bar::-webkit-scrollbar { display:none; }
+    .tab-btn { padding:10px 14px; font-size:.8rem; white-space:nowrap; flex-shrink:0; }
+    .container { padding:14px; }
+    .section-header { flex-wrap:wrap; gap:8px; }
+    .section-header h2 { font-size:1.1rem; }
+    .recipe-card { flex-direction:row; }
+    .card-img { width:50px; min-height:50px; font-size:1.3rem; }
+    .card-body { padding:8px 10px; }
+    .card-body h3 { font-size:.85rem; }
+    .card-meta { font-size:.7rem; gap:8px; }
+    .card-tags .tag { font-size:.65rem; padding:2px 6px; }
+    .add-to-menu-btn { padding:4px 8px; font-size:.7rem; right:6px; }
+    .modal { padding:20px; max-height:95vh; border-radius:12px; }
+    .modal h2 { font-size:1.1rem; }
+    .form-row, .form-row-3 { grid-template-columns:1fr; }
+    .form-group input, .form-group textarea, .form-group select { font-size:16px; }
+    .detail-header h1 { font-size:1.3rem; }
+    .detail-meta { font-size:.8rem; gap:10px; }
+    .detail-section h3 { font-size:1rem; }
+    .detail-section ul li, .detail-section ol li { font-size:.85rem; }
+    .detail-actions { flex-wrap:wrap; }
+    .detail-actions .btn { font-size:.75rem; padding:5px 10px; }
+    .item-card { padding:14px; }
+    .item-card-top { flex-wrap:wrap; gap:8px; }
+    .item-card-top h3 { font-size:.95rem; }
+    .menu-day { padding:12px; }
+    .menu-meal { font-size:.85rem; gap:8px; }
+    .grocery-item { padding:8px 12px; font-size:.85rem; }
+    .suggest-input-row { flex-direction:column; gap:8px; }
+    .suggest-input-row input { width:100%; }
+    .tools-shop-item, .suggest-item, .spice-item, .staple-item { padding:10px 12px; font-size:.85rem; }
+    .filters { gap:6px; margin-bottom:14px; }
+    .filter-chip { padding:5px 12px; font-size:.75rem; }
+    .empty-state { padding:40px 16px; }
+    .empty-state svg { width:60px; height:60px; }
+    .empty-state h2 { font-size:1.1rem; }
+    .grocery-actions { flex-wrap:wrap; }
+    .btn-sm { padding:5px 10px; font-size:.75rem; }
+    .back-btn { font-size:.85rem; }
+    .emoji-picker { gap:4px; }
+    .emoji-opt { font-size:1.3rem; padding:3px 4px; }
+    .confirm-box { padding:20px; margin:0 16px; }
+    .suckit-box h1 { font-size:4rem; }
+  }
+  @media (max-width: 400px) {
+    nav .logo span, nav .logo { font-size:1rem; }
+    nav .search-box input { width:120px; }
+    .tab-btn { padding:8px 10px; font-size:.75rem; }
+    .card-img { width:42px; min-height:42px; font-size:1.1rem; }
+    .suckit-box h1 { font-size:3rem; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C6.48 2 2 6 2 10c0 2.5 1.5 4.7 3.8 6L4 22l4-2 4 2 4-2 4 2-1.8-6c2.3-1.3 3.8-3.5 3.8-6 0-4-4.48-8-10-8z"/></svg> Mike&#39;s Cookbook</div>
+  <div class="nav-right">
+    <div class="search-box" id="searchWrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><input type="text" id="searchInput" placeholder="Search recipes..."></div>
+    <button class="btn" id="addBtn" onclick="openAddModal()">+ Add Recipe</button>
+    <button class="btn" id="shareBtn" style="background:#3498db;padding:8px 12px" onclick="shareApp()" title="Share this app">🔗</button>
+  </div>
+</nav>
+<div class="tab-bar">
+  <button class="tab-btn active" data-tab="recipes" onclick="switchTab('recipes')">&#127869; Recipes</button>
+  <button class="tab-btn t-menu" data-tab="menu" onclick="switchTab('menu')">&#128197; Weekly Menu</button>
+  <button class="tab-btn t-spices" data-tab="spices" onclick="switchTab('spices')">&#127798;&#65039; Essential Spices</button>
+  <button class="tab-btn t-staples" data-tab="staples" onclick="switchTab('staples')">&#128230; Staples</button>
+  <button class="tab-btn t-grocery" data-tab="grocery" onclick="switchTab('grocery')">&#128722; Grocery List</button>
+  <button class="tab-btn t-tools" data-tab="tools" onclick="switchTab('tools')">&#128295; Kitchen Tools</button>
+  <button class="tab-btn t-toolshop" data-tab="toolshop" onclick="switchTab('toolshop')">&#128736; Tools to Buy</button>
+  <button class="tab-btn t-skills" data-tab="skills" onclick="switchTab('skills')">&#129489;&#8205;&#127859; Kitchen Skills</button>
+  <button class="tab-btn t-suggest" data-tab="suggestions" onclick="switchTab('suggestions')">&#128161; Suggested Recipes</button>
+  <button class="tab-btn t-feedback" data-tab="feedback" onclick="switchTab('feedback')">&#128172; Feedback</button>
+</div>
+<div class="tab-panel active" id="panel-recipes">
+  <div class="container" id="mainView">
+    <div class="filters" id="filterBar"></div>
+    <div class="suggest-input-row" style="margin-bottom:20px"><input type="text" id="suggestInput" placeholder="Suggest a recipe title..." onkeydown="if(event.key==='Enter')addSuggestion()"><button class="btn btn-suggest" onclick="addSuggestion()">&#128161; Suggest</button></div>
+    <div class="recipe-grid" id="recipeGrid"></div>
+    <div class="empty-state" id="emptyState" style="display:none">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C6.48 2 2 6 2 10c0 2.5 1.5 4.7 3.8 6L4 22l4-2 4 2 4-2 4 2-1.8-6c2.3-1.3 3.8-3.5 3.8-6 0-4-4.48-8-10-8z"/></svg>
+      <h2>No recipes yet</h2><p>Click <strong>+ Add Recipe</strong> to get started!</p>
+    </div>
+  </div>
+  <div class="container" id="detailView" style="display:none"></div>
+</div>
+<div class="tab-panel" id="panel-menu">
+  <div class="container">
+    <div class="section-header"><h2 style="color:#1abc9c">&#128197; Weekly Menu</h2>
+      <div style="display:flex;gap:10px"><button class="btn btn-sm btn-outline" onclick="clearWeeklyMenu()">Clear Menu</button></div>
+    </div>
+    <div id="weeklyMenuList"></div>
+  </div>
+</div>
+<div class="tab-panel" id="panel-tools">
+  <div class="container">
+    <div class="section-header"><h2 class="hd-tools">&#128295; Essential Kitchen Tools</h2><span class="section-count" id="toolsCount">0 tools</span></div>
+    <div style="margin-bottom:16px;position:relative"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--muted)"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><input type="text" id="toolsSearchInput" placeholder="Search tools..." style="background:var(--input-bg);border:1px solid var(--border);border-radius:8px;padding:8px 12px 8px 36px;color:var(--text);font-size:.9rem;width:300px;outline:none"></div>
+    <div class="tools-filter-bar" id="toolsFilterBar"></div>
+    <div class="item-list" id="toolsList"></div>
+    <div class="empty-state" id="toolsEmpty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg><h2>No kitchen tools yet</h2><p>Add your essential kitchen tools and equipment!</p></div>
+  </div>
+</div>
+<div class="tab-panel" id="panel-skills">
+  <div class="container">
+    <div class="section-header"><h2 class="hd-skills">&#129489;&#8205;&#127859; Kitchen Skills</h2><span class="section-count" id="skillsCount">0 skills</span></div>
+    <div class="item-list" id="skillsList"></div>
+    <div class="empty-state" id="skillsEmpty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg><h2>No kitchen skills yet</h2><p>Document your cooking techniques and tips!</p></div>
+  </div>
+</div>
+<div class="tab-panel" id="panel-spices">
+  <div class="container">
+    <div class="section-header"><h2 style="color:#e74c3c">&#127798;&#65039; Essential Spices</h2><span class="section-count" id="spicesCount">0 spices</span></div>
+    <div style="margin-bottom:16px;display:flex;gap:10px;flex-wrap:wrap" id="spicesActions">
+      <button class="btn btn-sm btn-spices" onclick="openSpiceModal()">+ Add Spice</button>
+      <button class="btn btn-sm btn-grocery" onclick="addCheckedSpicesToGrocery()">&#128722; Add Checked to Grocery</button>
+    </div>
+    <div style="margin-bottom:16px;position:relative"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--muted)"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><input type="text" id="spicesSearchInput" placeholder="Search spices..." style="background:var(--input-bg);border:1px solid var(--border);border-radius:8px;padding:8px 12px 8px 36px;color:var(--text);font-size:.9rem;width:300px;outline:none"></div>
+    <div class="item-list" id="spicesList"></div>
+    <div class="empty-state" id="spicesEmpty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C6.48 2 2 6 2 10c0 2.5 1.5 4.7 3.8 6L4 22l4-2 4 2 4-2 4 2-1.8-6c2.3-1.3 3.8-3.5 3.8-6 0-4-4.48-8-10-8z"/></svg><h2>No spices yet</h2><p>Click <strong>+ Add Spice</strong> to build your spice list!</p></div>
+  </div>
+</div>
+<div class="tab-panel" id="panel-staples">
+  <div class="container">
+    <div class="section-header"><h2 style="color:#f39c12">&#128230; Staples</h2><span class="section-count" id="staplesCount">0 staples</span></div>
+    <div style="margin-bottom:16px;display:flex;gap:10px;flex-wrap:wrap" id="staplesActions">
+      <button class="btn btn-sm btn-staples" onclick="openStapleModal()">+ Add Staple</button>
+      <button class="btn btn-sm btn-grocery" onclick="addCheckedStaplesToGrocery()">&#128722; Add Checked to Grocery</button>
+    </div>
+    <div style="margin-bottom:16px;position:relative"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--muted)"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><input type="text" id="staplesSearchInput" placeholder="Search staples..." style="background:var(--input-bg);border:1px solid var(--border);border-radius:8px;padding:8px 12px 8px 36px;color:var(--text);font-size:.9rem;width:300px;outline:none"></div>
+    <div class="item-list" id="staplesList"></div>
+    <div class="empty-state" id="staplesEmpty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg><h2>No staples yet</h2><p>Click <strong>+ Add Staple</strong> to build your staples list!</p></div>
+  </div>
+</div>
+<div class="tab-panel" id="panel-grocery">
+  <div class="container">
+    <div class="section-header"><h2 class="hd-grocery">&#128722; Grocery List</h2><span class="section-count" id="groceryCount">0 items</span></div>
+    <div class="suggest-input-row" style="margin-bottom:16px"><input type="text" id="groceryManualInput" placeholder="Add an item..." onkeydown="if(event.key==='Enter')addManualGroceryItem()"><button class="btn btn-grocery" onclick="addManualGroceryItem()">+ Add</button></div>
+    <div class="grocery-actions" id="groceryActions" style="display:none">
+      <button class="btn btn-sm btn-grocery" onclick="checkAllGrocery()">&#9989; Check All</button>
+      <button class="btn btn-sm btn-outline" onclick="uncheckAllGrocery()">Uncheck All</button>
+      <button class="btn btn-sm btn-outline" onclick="removeUncheckedGrocery()">Remove Unchecked</button>
+      <button class="btn btn-sm btn-outline" style="border-color:#e74c3c;color:#e74c3c" onclick="clearGroceryList()">Clear All</button>
+      <button class="btn btn-sm btn-grocery" onclick="saveGroceryListFile()">&#128190; Save List</button>
+    </div>
+    <div class="grocery-progress" id="groceryProgress"></div>
+    <div class="grocery-sources" id="grocerySources"></div>
+    <div id="groceryItems"></div>
+    <div class="empty-state" id="groceryEmpty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg><h2>Grocery list is empty</h2><p>Open a recipe and click <strong>Prepare</strong> to add its ingredients here!</p></div>
+  </div>
+</div>
+
+<div class="tab-panel" id="panel-toolshop">
+  <div class="container">
+    <div class="section-header"><h2 style="color:#e67e22">&#128736; Tools to Buy</h2><span class="section-count" id="toolshopCount">0 items</span></div>
+    <div id="toolshopActions" style="display:none;margin-bottom:16px;display:flex;gap:10px"><button class="btn btn-sm print-btn" onclick="printToolsShop()">&#128424; Print List</button><button class="btn btn-sm btn-outline" onclick="clearToolsShop()">Clear List</button></div>
+    <div class="tools-shop-list" id="toolsShopList"></div>
+    <div class="empty-state" id="toolshopEmpty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg><h2>No tools to buy</h2><p>Check tools in the Kitchen Tools tab to add them here!</p></div>
+  </div>
+</div>
+<div class="tab-panel" id="panel-suggestions">
+  <div class="container">
+    <div class="section-header"><h2 style="color:#2ecc71">&#128161; Suggested Recipes</h2><span class="section-count" id="suggestCount">0 suggestions</span></div>
+    <div id="suggestActions" style="display:none;margin-bottom:16px;display:flex;gap:10px">
+      <button class="btn btn-sm print-btn" onclick="printSuggestions()">&#128424; Print List</button>
+      <button class="btn btn-sm btn-outline" onclick="clearSuggestions()">Clear List</button>
+    </div>
+    <div class="tools-shop-list" id="suggestList"></div>
+    <div class="empty-state" id="suggestEmpty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18h6M10 22h4M12 2a7 7 0 017 7c0 2.38-1.19 4.47-3 5.74V17a1 1 0 01-1 1h-2a1 1 0 01-1-1v-2.26C9.19 13.47 8 11.38 8 9a7 7 0 017-7z"/></svg><h2>No suggestions yet</h2><p>Use the Suggest Recipe button on the Recipes page to add ideas!</p></div>
+  </div>
+</div>
+
+<div class="tab-panel" id="panel-feedback">
+  <div class="container">
+    <div class="section-header"><h2 class="hd-feedback">&#128172; Feedback</h2></div>
+    <div class="form-group"><label>We value your feedback!</label>
+      <textarea id="feedbackText" placeholder="Tell us what you think..." style="min-height:200px"></textarea>
+    </div>
+    <button class="btn btn-feedback" onclick="submitFeedback()">Submit Feedback</button>
+  </div>
+</div>
+
+<!-- RECIPE MODAL -->
+<div class="modal-overlay" id="recipeModal"><div class="modal">
+  <button class="close-btn" onclick="closeModal()">&times;</button>
+  <h2 id="modalTitle">Add New Recipe</h2>
+  <form id="recipeForm" onsubmit="saveRecipe(event)">
+    <input type="hidden" id="editId">
+    <div class="form-group"><label>Recipe Name *</label><input type="text" id="recipeName" required placeholder="e.g. Chicken Parmesan"></div>
+    <div class="form-group"><label>Icon</label><div class="emoji-picker" id="emojiPicker"></div></div>
+    <div class="form-row">
+      <div class="form-group"><label>Category *</label><select id="recipeCategory" required><option value="">Select...</option><option>Appetizer</option><option>Beverage</option><option>Breakfast</option><option>Dessert</option><option>Dinner</option><option>Lunch</option><option>Salad</option><option>Sauce</option><option>Side Dish</option><option>Snack</option><option>Soup</option><option>Other</option></select></div>
+      <div class="form-group"><label>Cuisine</label><input type="text" id="recipeCuisine" placeholder="e.g. Italian, Mexican"></div>
+    </div>
+    <div class="form-row-3">
+      <div class="form-group"><label>Prep Time (min)</label><input type="number" id="prepTime" min="0" placeholder="15"></div>
+      <div class="form-group"><label>Cook Time (min)</label><input type="number" id="cookTime" min="0" placeholder="30"></div>
+      <div class="form-group"><label>Servings</label><input type="number" id="servings" min="1" placeholder="4"></div>
+    </div>
+    <div class="form-group"><label>Ingredients * <span style="font-weight:400;color:var(--muted);font-size:.8rem">(one per line)</span></label>
+      <textarea id="ingredientsBulk" placeholder="2 cups flour&#10;1 tsp salt&#10;3 eggs&#10;1/2 cup butter" style="min-height:150px"></textarea>
+    </div>
+    <div class="form-group"><label>Instructions *</label><textarea id="instructions" required placeholder="Enter each step on a new line. Steps will be numbered automatically."></textarea></div>
+    <div class="form-group"><label>Notes</label><textarea id="notes" placeholder="Tips, variations, substitutions..." style="min-height:70px"></textarea></div>
+    <div class="form-group"><label>Tags</label><input type="text" id="tags" placeholder="Comma-separated: quick, spicy, gluten-free"><div class="hint">Separate with commas</div></div>
+    <div class="form-actions"><button type="button" class="btn btn-outline" onclick="closeModal()">Cancel</button><button type="submit" class="btn" id="saveBtn">Save Recipe</button></div>
+  </form>
+</div></div>
+
+<!-- TOOL MODAL -->
+<div class="modal-overlay" id="toolModal"><div class="modal">
+  <button class="close-btn" onclick="closeToolModal()">&times;</button>
+  <h2 id="toolModalTitle">&#128295; Add Kitchen Tool</h2>
+  <form id="toolForm" onsubmit="saveTool(event)">
+    <input type="hidden" id="toolEditId">
+    <div class="form-group"><label>Tool Name *</label><input type="text" id="toolName" required placeholder="e.g. Cast Iron Skillet"></div>
+    <div class="form-group"><label>Category</label><select id="toolCategory" required><option value="">Select...</option><option>Appliances</option><option>Bakeware</option><option>Cookware</option><option>Cutlery</option><option>Gadgets</option><option>Measuring</option><option>Storage</option><option>Utensils</option><option>Other</option></select></div>
+    <div class="form-group"><label>Description *</label><textarea id="toolDesc" placeholder="What is it? Why is it essential? How do you use it?"></textarea></div>
+    <div class="form-group"><label>Care Tips</label><textarea id="toolCare" placeholder="How to clean, maintain, and store..." style="min-height:70px"></textarea></div>
+    <div class="form-actions"><button type="button" class="btn btn-outline" onclick="closeToolModal()">Cancel</button><button type="submit" class="btn btn-tools" id="saveToolBtn">Save Tool</button></div>
+  </form>
+</div></div>
+
+<!-- SKILL MODAL -->
+<div class="modal-overlay" id="skillModal"><div class="modal">
+  <button class="close-btn" onclick="closeSkillModal()">&times;</button>
+  <h2 id="skillModalTitle">&#129489;&#8205;&#127859; Add Kitchen Skill</h2>
+  <form id="skillForm" onsubmit="saveSkill(event)">
+    <input type="hidden" id="skillEditId">
+    <div class="form-group"><label>Skill Name *</label><input type="text" id="skillName" required placeholder="e.g. Knife Skills, Braising, Emulsifying"></div>
+    <div class="form-group"><label>Difficulty</label><select id="skillDifficulty"><option value="">Select...</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div>
+    <div class="form-group"><label>Description *</label><textarea id="skillDesc" required placeholder="What is this skill? When and why would you use it?"></textarea></div>
+    <div class="form-group"><label>How-To / Steps</label><textarea id="skillHowTo" placeholder="Step-by-step technique breakdown..."></textarea></div>
+    <div class="form-group"><label>Pro Tips</label><textarea id="skillTips" placeholder="Tricks, common mistakes to avoid..." style="min-height:70px"></textarea></div>
+    <div class="form-actions"><button type="button" class="btn btn-outline" onclick="closeSkillModal()">Cancel</button><button type="submit" class="btn btn-skills" id="saveSkillBtn">Save Skill</button></div>
+  </form>
+</div></div>
+
+
+
+<!-- QUICK ADD MODAL -->
+<div class="modal-overlay" id="quickAddModal"><div class="modal">
+  <button class="close-btn" onclick="closeQuickAdd()">&times;</button>
+  <h2>&#9889; Quick Add Recipe</h2>
+  <p style="color:var(--muted);margin-bottom:16px;font-size:.9rem">Paste or type your entire recipe below. Use a blank line between sections. The app will parse it automatically.</p>
+  <div class="form-group"><label>Format example:</label>
+    <div style="background:var(--input-bg);border-radius:8px;padding:12px;font-size:.8rem;color:var(--muted);line-height:1.6;margin-bottom:12px;white-space:pre">Chicken Parmesan
+
+2 lbs chicken breast
+1 cup breadcrumbs
+2 eggs
+1 cup marinara sauce
+1 cup mozzarella cheese
+
+Pound chicken to even thickness
+Dip in beaten eggs then breadcrumbs
+Pan fry until golden 4 min each side
+Top with sauce and cheese
+Bake at 400F for 15 minutes</div>
+  </div>
+  <div class="form-group"><label>Paste your recipe here:</label>
+    <textarea id="quickAddText" placeholder="Recipe Name&#10;&#10;Ingredients (one per line)&#10;&#10;Steps (one per line)" style="min-height:250px"></textarea>
+  </div>
+  <div class="form-row">
+    <div class="form-group"><label>Category *</label>
+      <select id="quickCategory" required>
+        <option value="">Select...</option><option>Appetizer</option><option>Beverage</option><option>Breakfast</option><option>Dessert</option><option>Dinner</option><option>Lunch</option><option>Salad</option><option>Sauce</option><option>Side Dish</option><option>Snack</option><option>Soup</option><option>Other</option>
+      </select>
+    </div>
+    <div class="form-group"><label>Servings</label>
+      <input type="number" id="quickServings" min="1" placeholder="4">
+    </div>
+  </div>
+  <div class="form-actions">
+    <button class="btn btn-outline" onclick="closeQuickAdd()">Cancel</button>
+    <button class="btn" onclick="parseQuickAdd()">&#9889; Add Recipe</button>
+  </div>
+</div></div>
+<!-- PREPARE MODAL -->
+<div class="modal-overlay" id="prepareModal"><div class="modal">
+  <button class="close-btn" onclick="closePrepareModal()">&times;</button>
+  <h2 id="prepareModalTitle">&#128722; Select Ingredients</h2>
+  <p style="color:var(--muted);margin-bottom:16px;font-size:.9rem">Check the items you need to buy, then add them to your grocery list.</p>
+  <div id="prepareIngList"></div>
+  <div class="form-actions" style="margin-top:20px">
+    <button class="btn btn-outline" onclick="closePrepareModal()">Cancel</button>
+    <button class="btn btn-grocery" onclick="addSelectedToGrocery()">&#128722; Add to Grocery List</button>
+  </div>
+</div></div>
+
+<!-- SPICE MODAL -->
+<div class="modal-overlay" id="spiceModal"><div class="modal">
+  <button class="close-btn" onclick="closeSpiceModal()">&times;</button>
+  <h2 id="spiceModalTitle">&#127798;&#65039; Add Spice</h2>
+  <form id="spiceForm" onsubmit="saveSpice(event)">
+    <input type="hidden" id="spiceEditId">
+    <div class="form-group"><label>Spice Name *</label><input type="text" id="spiceName" required placeholder="e.g. Cumin, Paprika, Oregano"></div>
+    <div class="form-group"><label>Description</label><textarea id="spiceDesc" placeholder="Flavor profile, common uses..." style="min-height:70px"></textarea></div>
+    <div class="form-actions"><button type="button" class="btn btn-outline" onclick="closeSpiceModal()">Cancel</button><button type="submit" class="btn btn-spices" id="saveSpiceBtn">Save Spice</button></div>
+  </form>
+</div></div>
+
+<!-- STAPLE MODAL -->
+<div class="modal-overlay" id="stapleModal"><div class="modal">
+  <button class="close-btn" onclick="closeStapleModal()">&times;</button>
+  <h2 id="stapleModalTitle">&#128230; Add Staple</h2>
+  <form id="stapleForm" onsubmit="saveStaple(event)">
+    <input type="hidden" id="stapleEditId">
+    <div class="form-group"><label>Staple Name *</label><input type="text" id="stapleName" required placeholder="e.g. Flour, Sugar, Rice, Butter"></div>
+    <div class="form-group"><label>Description</label><textarea id="stapleDesc" placeholder="Notes, preferred brand, typical quantity..." style="min-height:70px"></textarea></div>
+    <div class="form-actions"><button type="button" class="btn btn-outline" onclick="closeStapleModal()">Cancel</button><button type="submit" class="btn btn-staples" id="saveStapleBtn">Save Staple</button></div>
+  </form>
+</div></div>
+<div class="confirm-overlay" id="confirmOverlay"><div class="confirm-box"><p id="confirmMsg">Delete this item?</p><div class="confirm-actions"><button class="btn btn-outline btn-sm" onclick="closeConfirm()">Cancel</button><button class="btn btn-danger btn-sm" id="confirmYes">Delete</button></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const EMOJIS=['🥩','🍗','🥓','🍲','🫙','🍞','🥘','🍕','🍝','🥫','🥪','🥞','🥚','🌶️','🥦','🥔','🍜'];
+let recipes=[];
+let tools=[];
+let skills=[];
+let activeToolFilter='All',toolsSearchQuery='',toolsShopList=[];
+let selectedEmoji='🥩',activeFilter='All',searchQuery='',currentTab='recipes';
+
+function init(){buildEmojiPicker();renderFilters();renderGrid();renderTools();renderToolsShop();renderSkills();renderSpices();renderStaples();renderWeeklyMenu();renderSuggestions();renderGrocery();
+document.getElementById('searchInput').addEventListener('input',e=>{searchQuery=e.target.value.toLowerCase();renderGrid();});
+document.getElementById('toolsSearchInput').addEventListener('input',e=>{toolsSearchQuery=e.target.value.toLowerCase();renderTools();});
+document.getElementById('spicesSearchInput').addEventListener('input',e=>{spicesSearchQuery=e.target.value.toLowerCase();renderSpices();});
+document.getElementById('staplesSearchInput').addEventListener('input',e=>{staplesSearchQuery=e.target.value.toLowerCase();renderStaples();});}
+
+function switchTab(tab){currentTab=tab;
+document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+document.querySelector('.tab-btn[data-tab="'+tab+'"]').classList.add('active');
+document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+document.getElementById('panel-'+tab).classList.add('active');
+const btn=document.getElementById('addBtn'),sw=document.getElementById('searchWrap');
+btn.style.display='';var qb2=document.getElementById('quickAddBtn');if(qb2)qb2.style.display='none';if(tab==='menu'){btn.textContent='';btn.style.display='none';sw.style.display='none';}
+else if(tab==='recipes'){btn.textContent='+ Add Recipe';btn.className='btn';btn.onclick=openAddModal;sw.style.display='';backToGrid();
+var qb=document.getElementById('quickAddBtn');if(!qb){qb=document.createElement('button');qb.id='quickAddBtn';qb.className='btn';qb.style.cssText='background:#f39c12;margin-left:8px';qb.textContent='⚡ Quick Add';qb.onclick=openQuickAdd;btn.parentElement.appendChild(qb);}qb.style.display='';}
+else if(tab==='tools'){btn.textContent='+ Add Tool';btn.className='btn btn-tools';btn.onclick=openToolModal;sw.style.display='none';}
+else if(tab==='skills'){btn.textContent='+ Add Skill';btn.className='btn btn-skills';btn.onclick=openSkillModal;sw.style.display='none';}
+else if(tab==='spices'){btn.textContent='';btn.style.display='none';sw.style.display='none';}
+else if(tab==='staples'){btn.textContent='';btn.style.display='none';sw.style.display='none';}
+else if(tab==='toolshop'){btn.textContent='';btn.style.display='none';sw.style.display='none';}
+else if(tab==='suggestions'){btn.textContent='';btn.style.display='none';sw.style.display='none';}
+else if(tab==='grocery'){btn.textContent='';btn.style.display='none';sw.style.display='none';}
+else{btn.textContent='';btn.style.display='none';sw.style.display='none';}}
+
+function saveRecipes(){}
+function saveToolsData(){}
+function saveSkillsData(){}
+
+const EMOJI_LABELS={"🥩":"Beef","🍗":"Poultry","🥓":"Pork","🍲":"Soup","🫙":"Condiment","🍞":"Bread","🥘":"Casserole","🍕":"Pizza","🍝":"Pasta","🥫":"Sauce","🥪":"Sandwich","🥞":"Pancake","🥚":"Egg","🌶️":"Spice","🥦":"Vegetable","🥔":"Potato","🍜":"Wok"};
+function buildEmojiPicker(){document.getElementById('emojiPicker').innerHTML=EMOJIS.map(e=>'<span class="emoji-opt'+(e===selectedEmoji?' selected':'')+'" title="'+(EMOJI_LABELS[e]||'')+'" onclick="pickEmoji(this,\''+e+'\')">'+e+'</span>').join('');}
+function pickEmoji(el,emoji){document.querySelectorAll('.emoji-opt').forEach(e=>e.classList.remove('selected'));el.classList.add('selected');selectedEmoji=emoji;}
+
+function addIngredientRow(val){val=val||'';const row=document.createElement('div');row.className='ingredient-row';row.innerHTML='<input type="text" placeholder="e.g. 1 tsp salt" class="ing-input" value="'+val.replace(/"/g,'&quot;')+'"><button type="button" class="move-btn" onclick="moveIng(this,-1)" title="Move up">&#9650;</button><button type="button" class="move-btn" onclick="moveIng(this,1)" title="Move down">&#9660;</button><button type="button" class="remove-ing" onclick="removeIngredient(this)">&times;</button>';document.getElementById('ingredientList').appendChild(row);}
+function removeIngredient(btn){const l=document.getElementById('ingredientList');if(l.children.length>1)btn.parentElement.remove();}
+function getIngredients(){return document.getElementById('ingredientsBulk').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);}
+
+function renderFilters(){const cats=['All',...[...new Set(recipes.map(r=>r.category).filter(Boolean))].sort()];document.getElementById('filterBar').innerHTML=cats.map(c=>'<span class="filter-chip'+(c===activeFilter?' active':'')+'" onclick="setFilter(\''+c+'\')">'+c+'</span>').join('');}
+function setFilter(cat){activeFilter=cat;renderFilters();renderGrid();}
+
+function getFiltered(){return recipes.filter(r=>{if(activeFilter!=='All'&&r.category!==activeFilter)return false;if(searchQuery){const hay=(r.name+' '+r.category+' '+r.cuisine+' '+(r.tags||[]).join(' ')+' '+(r.ingredients||[]).join(' ')).toLowerCase();if(!hay.includes(searchQuery))return false;}return true;});}
+
+function renderGrid(){const filtered=getFiltered(),grid=document.getElementById('recipeGrid'),empty=document.getElementById('emptyState');
+if(filtered.length===0){grid.style.display='none';empty.style.display='block';if(recipes.length===0){empty.querySelector('h2').textContent='No recipes yet';empty.querySelector('p').innerHTML='Click <strong>+ Add Recipe</strong> to get started!';}else{empty.querySelector('h2').textContent='No matches';empty.querySelector('p').textContent='Try a different search or filter.';}return;}
+grid.style.display='grid';empty.style.display='none';
+filtered.sort((a,b)=>a.name.localeCompare(b.name));
+grid.innerHTML=filtered.map(r=>{const total=(parseInt(r.prepTime)||0)+(parseInt(r.cookTime)||0),ff=r.favorite?'#e94560':'none',fs=r.favorite?'#e94560':'#fff';
+return '<div class="recipe-card" onclick="viewRecipe(\''+r.id+'\')"><div class="card-img">'+(r.emoji||'🍲')+'<button class="fav-btn" onclick="event.stopPropagation();toggleFav(\''+r.id+'\')"><svg viewBox="0 0 24 24" fill="'+ff+'" stroke="'+fs+'" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></button></div><div class="card-body"><h3>'+esc(r.name)+'</h3><div class="card-meta">'+(r.category?'<span>'+r.category+'</span>':'')+(total?'<span>⏱ '+total+' min</span>':'')+(r.servings?'<span>🍽 '+r.servings+' servings</span>':'')+'</div><div class="card-tags">'+(r.tags||[]).slice(0,4).map(t=>'<span class="tag">'+esc(t)+'</span>').join('')+'</div></div><button class="add-to-menu-btn" onclick="event.stopPropagation();addToMenuPrompt(\''+r.id+'\')">📅 + Menu</button></div>';}).join('');}
+
+function toggleFav(id){const r=recipes.find(x=>x.id===id);if(r){r.favorite=!r.favorite;saveRecipes();renderGrid();}}
+
+function viewRecipe(id){const r=recipes.find(x=>x.id===id);if(!r)return;
+document.getElementById('mainView').style.display='none';const dv=document.getElementById('detailView');dv.style.display='block';
+const total=(parseInt(r.prepTime)||0)+(parseInt(r.cookTime)||0),steps=r.instructions.split(/\r?\n/).filter(s=>s.trim());
+dv.innerHTML='<button class="back-btn" onclick="backToGrid()">\u2190 Back to recipes</button><div class="detail-header"><h1>'+(r.emoji||'🍲')+' '+esc(r.name)+'</h1><div class="detail-meta">'+(r.category?'<span>📂 '+r.category+'</span>':'')+(r.cuisine?'<span>🌍 '+esc(r.cuisine)+'</span>':'')+(r.prepTime?'<span>🔪 Prep: '+r.prepTime+' min</span>':'')+(r.cookTime?'<span>🔥 Cook: '+r.cookTime+' min</span>':'')+(total?'<span>⏱ Total: '+total+' min</span>':'')+(r.servings?'<span>🍽 Serves: '+r.servings+'</span>':'')+'</div><div class="detail-tags">'+(r.tags||[]).map(t=>'<span class="tag">'+esc(t)+'</span>').join('')+'</div><div class="detail-actions"><button class="btn btn-sm" onclick="openEditModal(\''+r.id+'\')">\u270F\uFE0F Edit</button><button class="btn btn-sm btn-outline" onclick="confirmDeleteItem(\'recipe\',\''+r.id+'\')">🗑 Delete</button><button class="btn btn-sm btn-grocery" onclick="prepareRecipe(\''+r.id+'\')">🛒 Prepare</button></div></div><div class="detail-section"><h3>Ingredients</h3><ul>'+(r.ingredients||[]).map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul></div><div class="detail-section"><h3>Instructions</h3><ol>'+steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol></div>'+(r.notes?'<div class="detail-section"><h3>Notes</h3><div class="notes-text">'+esc(r.notes)+'</div></div>':'');}
+
+function backToGrid(){document.getElementById('detailView').style.display='none';document.getElementById('mainView').style.display='block';renderFilters();renderGrid();}
+
+function openAddModal(){document.getElementById('editId').value='';document.getElementById('modalTitle').textContent='Add New Recipe';document.getElementById('saveBtn').textContent='Save Recipe';document.getElementById('recipeForm').reset();selectedEmoji='🥩';buildEmojiPicker();document.getElementById('ingredientsBulk').value='';document.getElementById('recipeModal').classList.add('open');setTimeout(()=>document.querySelector('#recipeModal .modal').scrollTop=0,0);}
+
+function openEditModal(id){const r=recipes.find(x=>x.id===id);if(!r)return;document.getElementById('editId').value=r.id;document.getElementById('modalTitle').textContent='Edit Recipe';document.getElementById('saveBtn').textContent='Update Recipe';document.getElementById('recipeName').value=r.name;document.getElementById('recipeCategory').value=r.category;document.getElementById('recipeCuisine').value=r.cuisine||'';document.getElementById('prepTime').value=r.prepTime||'';document.getElementById('cookTime').value=r.cookTime||'';document.getElementById('servings').value=r.servings||'';document.getElementById('instructions').value=r.instructions;document.getElementById('notes').value=r.notes||'';document.getElementById('tags').value=(r.tags||[]).join(', ');selectedEmoji=r.emoji||'🍲';buildEmojiPicker();const il=document.getElementById('ingredientList');il.innerHTML='';(r.ingredients||[]).forEach(i=>addIngredientRow(i));if(il.children.length===0)addIngredientRow();document.getElementById('recipeModal').classList.add('open');setTimeout(()=>document.querySelector('#recipeModal .modal').scrollTop=0,0);}
+
+function closeModal(){document.getElementById('recipeModal').classList.remove('open');}
+
+function saveRecipe(e){e.preventDefault();const ingredients=getIngredients();if(ingredients.length===0){toast('Add at least one ingredient');return;}
+const id=document.getElementById('editId').value||crypto.randomUUID();
+const data={id:id,name:document.getElementById('recipeName').value.trim(),emoji:selectedEmoji,category:document.getElementById('recipeCategory').value,cuisine:document.getElementById('recipeCuisine').value.trim(),prepTime:document.getElementById('prepTime').value,cookTime:document.getElementById('cookTime').value,servings:document.getElementById('servings').value,ingredients:ingredients,instructions:document.getElementById('instructions').value.trim(),notes:document.getElementById('notes').value.trim(),tags:document.getElementById('tags').value.split(',').map(t=>t.trim()).filter(Boolean),favorite:false,created:new Date().toISOString()};
+const idx=recipes.findIndex(r=>r.id===id);if(idx>=0){data.favorite=recipes[idx].favorite;data.created=recipes[idx].created;recipes[idx]=data;toast('Recipe updated!');}else{recipes.unshift(data);toast('Recipe added!');}
+saveRecipes();closeModal();renderFilters();renderGrid();if(document.getElementById('detailView').style.display!=='none')viewRecipe(id);}
+
+function renderToolsFilter(){
+const cats=['All',...[...new Set(tools.map(t=>t.category).filter(Boolean))].sort()];
+document.getElementById('toolsFilterBar').innerHTML=cats.map(c=>'<span class="tools-filter-chip'+(c===activeToolFilter?' active':'')+'" onclick="setToolFilter(\''+c+'\')">'+c+'</span>').join('');}
+function setToolFilter(cat){activeToolFilter=cat;renderToolsFilter();renderTools();}
+function renderTools(){renderToolsFilter();const list=document.getElementById('toolsList'),empty=document.getElementById('toolsEmpty');
+const filtered=(activeToolFilter==='All'?tools:tools.filter(t=>t.category===activeToolFilter)).filter(t=>{if(!toolsSearchQuery)return true;const hay=(t.name+' '+(t.category||'')+' '+(t.description||'')+' '+(t.care||'')).toLowerCase();return hay.includes(toolsSearchQuery);}).sort((a,b)=>a.name.localeCompare(b.name));
+document.getElementById('toolsCount').textContent=filtered.length+' tool'+(filtered.length!==1?'s':'');
+if(filtered.length===0){list.style.display='none';empty.style.display='block';return;}
+list.style.display='flex';empty.style.display='none';
+list.innerHTML=filtered.map(t=>'<div class="item-card"><div class="item-card-top"><input type="checkbox" class="tool-check" '+(toolsShopList.some(s=>s.id===t.id)?'checked':'')+' onchange="toggleToolShop(\''+t.id+'\',this.checked)" title="Check to add to buy list"><h3>🔧 '+esc(t.name)+'</h3><div class="item-btns"><button class="btn btn-sm btn-tools" onclick="editTool(\''+t.id+'\')">\u270F\uFE0F Edit</button><button class="btn btn-sm btn-outline" onclick="confirmDeleteItem(\'tool\',\''+t.id+'\')">🗑</button></div></div><p class="desc">'+esc(t.description)+'</p>'+(t.care?'<p class="sub-info" style="color:var(--tools-accent)">💡 Care: '+esc(t.care)+'</p>':'')+(t.category?'<span class="item-badge badge-tool">'+esc(t.category)+'</span>':'')+'</div>').join('');}
+
+function openToolModal(){document.getElementById('toolEditId').value='';document.getElementById('toolModalTitle').textContent='🔧 Add Kitchen Tool';document.getElementById('saveToolBtn').textContent='Save Tool';document.getElementById('toolForm').reset();document.getElementById('toolModal').classList.add('open');setTimeout(()=>document.querySelector('#toolModal .modal').scrollTop=0,0);}
+
+function editTool(id){const t=tools.find(x=>x.id===id);if(!t)return;document.getElementById('toolEditId').value=t.id;document.getElementById('toolModalTitle').textContent='🔧 Edit Kitchen Tool';document.getElementById('saveToolBtn').textContent='Update Tool';document.getElementById('toolName').value=t.name;document.getElementById('toolCategory').value=t.category||'';document.getElementById('toolDesc').value=t.description;document.getElementById('toolCare').value=t.care||'';document.getElementById('toolModal').classList.add('open');setTimeout(()=>document.querySelector('#toolModal .modal').scrollTop=0,0);}
+
+function closeToolModal(){document.getElementById('toolModal').classList.remove('open');}
+
+function saveTool(e){e.preventDefault();const id=document.getElementById('toolEditId').value||crypto.randomUUID();
+const data={id:id,name:document.getElementById('toolName').value.trim(),category:document.getElementById('toolCategory').value,description:document.getElementById('toolDesc').value.trim(),care:document.getElementById('toolCare').value.trim(),created:new Date().toISOString()};
+const idx=tools.findIndex(t=>t.id===id);if(idx>=0){data.created=tools[idx].created;tools[idx]=data;toast('Tool updated!');}else{tools.unshift(data);toast('Tool added!');}
+saveToolsData();closeToolModal();renderTools();}
+
+function renderSkills(){const list=document.getElementById('skillsList'),empty=document.getElementById('skillsEmpty');
+document.getElementById('skillsCount').textContent=skills.length+' skill'+(skills.length!==1?'s':'');
+if(skills.length===0){list.style.display='none';empty.style.display='block';return;}
+list.style.display='flex';empty.style.display='none';
+skills.sort((a,b)=>a.name.localeCompare(b.name));
+list.innerHTML=skills.map(s=>'<div class="item-card"><div class="item-card-top"><h3>🧑‍🍳 '+esc(s.name)+'</h3><div class="item-btns"><button class="btn btn-sm btn-skills" onclick="editSkill(\''+s.id+'\')">\u270F\uFE0F Edit</button><button class="btn btn-sm btn-outline" onclick="confirmDeleteItem(\'skill\',\''+s.id+'\')">🗑</button></div></div>'+(s.difficulty?'<span class="item-badge badge-skill">'+esc(s.difficulty)+'</span>':'')+'<p class="desc">'+esc(s.description)+'</p>'+(s.howTo?'<p class="sub-info" style="color:var(--skills-accent)">📋 How-To: '+esc(s.howTo)+'</p>':'')+(s.tips?'<p class="sub-info" style="color:#f1c40f">\u2B50 Tips: '+esc(s.tips)+'</p>':'')+'</div>').join('');}
+
+function openSkillModal(){document.getElementById('skillEditId').value='';document.getElementById('skillModalTitle').textContent='🧑‍🍳 Add Kitchen Skill';document.getElementById('saveSkillBtn').textContent='Save Skill';document.getElementById('skillForm').reset();document.getElementById('skillModal').classList.add('open');setTimeout(()=>document.querySelector('#skillModal .modal').scrollTop=0,0);}
+
+function editSkill(id){const s=skills.find(x=>x.id===id);if(!s)return;document.getElementById('skillEditId').value=s.id;document.getElementById('skillModalTitle').textContent='🧑‍🍳 Edit Kitchen Skill';document.getElementById('saveSkillBtn').textContent='Update Skill';document.getElementById('skillName').value=s.name;document.getElementById('skillDifficulty').value=s.difficulty||'';document.getElementById('skillDesc').value=s.description;document.getElementById('skillHowTo').value=s.howTo||'';document.getElementById('skillTips').value=s.tips||'';document.getElementById('skillModal').classList.add('open');setTimeout(()=>document.querySelector('#skillModal .modal').scrollTop=0,0);}
+
+function closeSkillModal(){document.getElementById('skillModal').classList.remove('open');}
+
+function saveSkill(e){e.preventDefault();const id=document.getElementById('skillEditId').value||crypto.randomUUID();
+const data={id:id,name:document.getElementById('skillName').value.trim(),difficulty:document.getElementById('skillDifficulty').value,description:document.getElementById('skillDesc').value.trim(),howTo:document.getElementById('skillHowTo').value.trim(),tips:document.getElementById('skillTips').value.trim(),created:new Date().toISOString()};
+const idx=skills.findIndex(s=>s.id===id);if(idx>=0){data.created=skills[idx].created;skills[idx]=data;toast('Skill updated!');}else{skills.unshift(data);toast('Skill added!');}
+saveSkillsData();closeSkillModal();renderSkills();renderGrocery();}
+
+let delTarget=null,delType=null;
+function confirmDeleteItem(type,id){delTarget=id;delType=type;document.getElementById('confirmMsg').textContent='Delete this '+type+'?';document.getElementById('confirmOverlay').classList.add('open');}
+function closeConfirm(){document.getElementById('confirmOverlay').classList.remove('open');delTarget=null;delType=null;}
+document.getElementById('confirmYes').onclick=()=>{if(!delTarget)return;
+if(delType==='recipe'){recipes=recipes.filter(r=>r.id!==delTarget);saveRecipes();backToGrid();}
+else if(delType==='tool'){tools=tools.filter(t=>t.id!==delTarget);saveToolsData();renderTools();}
+else if(delType==='skill'){skills=skills.filter(s=>s.id!==delTarget);saveSkillsData();renderSkills();renderGrocery();}
+else if(delType==='spice'){spices=spices.filter(s=>s.id!==delTarget);saveSpicesData();renderSpices();}
+else if(delType==='staple'){staples=staples.filter(s=>s.id!==delTarget);saveStaplesData();renderStaples();}
+toast(delType.charAt(0).toUpperCase()+delType.slice(1)+' deleted');closeConfirm();};
+
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
+function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+
+['toolModal','skillModal','spiceModal','stapleModal','prepareModal','confirmOverlay'].forEach(id=>{const el=document.getElementById(id);el.addEventListener('click',e=>{if(e.target===el){if(id==='toolModal')closeToolModal();else if(id==='skillModal')closeSkillModal();else if(id==='spiceModal')closeSpiceModal();else if(id==='stapleModal')closeStapleModal();else if(id==='prepareModal')closePrepareModal();else closeConfirm();}});});
+
+
+// === GROCERY LIST ===
+let groceryList=[];
+let prepareRecipeId=null;
+
+function parseIngredient(str){
+  str=str.trim();
+  const m=str.match(/^([\d\s\/\.\,]+)\s*(cups?|tbsp|tsp|tablespoons?|teaspoons?|oz|ounces?|lbs?|pounds?|g|grams?|kg|ml|liters?|quarts?|pints?|gallons?|cans?|cloves?|slices?|pieces?|stalks?|heads?|bunche?s?|sticks?|dashes?|pinche?s?|handfuls?|sprigs?|large|medium|small)?\s*(.+)/i);
+  if(m){
+    let qty=0;const raw=m[1].trim();
+    if(raw.includes('/')){const parts=raw.split('/');qty=parseFloat(parts[0])/parseFloat(parts[1]);}
+    else{qty=parseFloat(raw.replace(',',''));}
+    if(isNaN(qty))qty=0;
+    const unit=normalizeUnit((m[2]||'').toLowerCase());
+    const item=normalizeItem(m[3].trim().toLowerCase().replace(/,$/,''));
+    return {qty,unit,item,original:str};
+  }
+  return {qty:1,unit:'',item:normalizeItem(str.toLowerCase().trim()),original:str};
+}
+
+function normalizeUnit(u){
+  const map={'cup':'cup','cups':'cup','tbsp':'tbsp','tablespoon':'tbsp','tablespoons':'tbsp',
+    'tsp':'tsp','teaspoon':'tsp','teaspoons':'tsp','oz':'oz','ounce':'oz','ounces':'oz',
+    'lb':'lb','lbs':'lb','pound':'lb','pounds':'lb','g':'g','gram':'g','grams':'g',
+    'kg':'kg','ml':'ml','liter':'liter','liters':'liter','quart':'quart','quarts':'quart',
+    'pint':'pint','pints':'pint','gallon':'gallon','gallons':'gallon','can':'can','cans':'can',
+    'clove':'clove','cloves':'clove','slice':'slice','slices':'slice','piece':'piece','pieces':'piece',
+    'stalk':'stalk','stalks':'stalk','head':'head','heads':'head','bunch':'bunch','bunches':'bunch',
+    'stick':'stick','sticks':'stick','dash':'dash','dashes':'dash','pinch':'pinch','pinches':'pinch',
+    'handful':'handful','handfuls':'handful','sprig':'sprig','sprigs':'sprig',
+    'large':'large','medium':'medium','small':'small'};
+  return map[u]||u;
+}
+
+function normalizeItem(s){
+  s=s.replace(/\s*\(.*\)/g,'').replace(/,.*$/,'').trim();
+  s=s.replace(/^(fresh|dried|ground|chopped|minced|diced|sliced|shredded|grated|frozen|canned|whole|raw|cooked|boneless|skinless|extra.virgin|virgin|light|dark|unsalted|salted|plain|all.purpose|self.rising|low.sodium|reduced.fat)\s+/gi,'');
+  s=s.replace(/e?s$/,'').replace(/ies$/,'y');
+  if(s.endsWith('toes'))s=s;
+  else if(s.endsWith('oes'))s=s;
+  return s.trim();
+}
+
+function itemsMatch(a,b){
+  if(a===b)return true;
+  if(a.includes(b)||b.includes(a))return true;
+  const wordsA=a.split(/\s+/),wordsB=b.split(/\s+/);
+  const coreA=wordsA[wordsA.length-1],coreB=wordsB[wordsB.length-1];
+  if(coreA===coreB&&coreA.length>2)return true;
+  if(a.length>3&&b.length>3){
+    const shorter=a.length<b.length?a:b,longer=a.length<b.length?b:a;
+    if(longer.includes(shorter))return true;
+  }
+  return false;
+}
+
+function mergeIntoGrocery(ingredients){
+  ingredients.forEach(raw=>{
+    const p=parseIngredient(raw);
+    const existing=groceryList.find(g=>itemsMatch(g.item,p.item)&&(g.unit===p.unit||!g.unit||!p.unit));
+    if(existing){
+      if(p.qty>0)existing.qty+=p.qty;
+      if(!existing.unit&&p.unit)existing.unit=p.unit;
+      existing.display=formatGroceryItem(existing);
+    } else {
+      const entry={id:crypto.randomUUID(),qty:p.qty,unit:p.unit,item:p.item,display:'',checked:false};
+      entry.display=formatGroceryItem(entry);
+      groceryList.push(entry);
+    }
+  });
+}
+
+function toFraction(n){
+  if(n===0)return '0';
+  const whole=Math.floor(n),frac=n-whole;
+  if(frac<0.01)return whole.toString();
+  const fracs=[[1,8],[1,6],[1,4],[1,3],[3,8],[1,2],[5,8],[2,3],[3,4],[5,6],[7,8]];
+  let best='',bestDiff=1;
+  fracs.forEach(([num,den])=>{const val=num/den,diff=Math.abs(frac-val);if(diff<bestDiff){bestDiff=diff;best=num+'/'+den;}});
+  if(bestDiff>0.05)return n.toFixed(1);
+  if(whole>0)return whole+' '+best;
+  return best;
+}
+
+function formatGroceryItem(g){
+  let q=toFraction(g.qty);
+  if(g.unit)return q+' '+g.unit+' '+g.item;
+  if(g.qty===1)return g.item;
+  return q+' '+g.item;
+}
+
+function prepareRecipe(id){const r=recipes.find(x=>x.id===id);if(!r)return;
+  prepareRecipeId=id;
+  document.getElementById('prepareModalTitle').textContent='🛒 '+r.name;
+  document.getElementById('prepareIngList').innerHTML=(r.ingredients||[]).map((ing,i)=>'<div class="prep-item"><input type="checkbox" id="prep-'+i+'" data-ing="'+esc(ing).replace(/"/g,'&quot;')+'"><label for="prep-'+i+'">'+esc(ing)+'</label></div>').join('');
+  document.getElementById('prepareModal').classList.add('open');
+  setTimeout(()=>document.querySelector('#prepareModal .modal').scrollTop=0,0);
+}
+
+function closePrepareModal(){document.getElementById('prepareModal').classList.remove('open');prepareRecipeId=null;}
+
+function addSelectedToGrocery(){
+  const checks=[...document.querySelectorAll('#prepareIngList input[type=checkbox]:checked')];
+  if(checks.length===0){toast('Select at least one ingredient');return;}
+  const selected=checks.map(c=>c.getAttribute('data-ing'));
+  mergeIntoGrocery(selected);
+  renderGrocery();closePrepareModal();
+  toast('🛒 '+selected.length+' ingredient'+(selected.length!==1?'s':'')+' added!');
+  switchTab('recipes');
+}
+
+function renderGrocery(){const items=document.getElementById('groceryItems'),empty=document.getElementById('groceryEmpty'),acts=document.getElementById('groceryActions'),sources=document.getElementById('grocerySources'),prog=document.getElementById('groceryProgress');
+document.getElementById('groceryCount').textContent=groceryList.length+' item'+(groceryList.length!==1?'s':'');
+if(groceryList.length===0){items.innerHTML='';sources.innerHTML='';prog.innerHTML='';acts.style.display='none';empty.style.display='block';return;}
+acts.style.display='flex';empty.style.display='none';
+const checked=groceryList.filter(g=>g.checked).length;
+prog.innerHTML='<strong>'+checked+'/'+groceryList.length+'</strong> items on hand';
+sources.innerHTML='';
+items.innerHTML=groceryList.map(g=>'<label class="grocery-item'+(g.checked?' checked':'')+'"><input type="checkbox" '+(g.checked?'checked':'')+' onchange="toggleGroceryItem(\''+g.id+'\',this.checked)"><span class="gi-text">'+esc(g.display)+'</span></label>').join('');}
+
+function toggleGroceryItem(id,val){if(val){groceryList=groceryList.filter(g=>g.id!==id);renderGrocery();}}
+function checkAllGrocery(){groceryList.forEach(g=>g.checked=true);renderGrocery();}
+function uncheckAllGrocery(){groceryList.forEach(g=>g.checked=false);renderGrocery();}
+function removeUncheckedGrocery(){groceryList=groceryList.filter(g=>g.checked);renderGrocery();toast('Unchecked items removed');}
+function clearGroceryList(){groceryList=[];renderGrocery();toast('Grocery list cleared');}
+
+function saveGroceryListFile(){
+  if(groceryList.length===0){toast('Nothing to save');return;}
+  let text='GROCERY LIST\n'+'='.repeat(30)+'\n\n';
+  groceryList.forEach(g=>{text+=(g.checked?'\u2611 ':'\u2610 ')+g.display+'\n';});
+  text+='\n'+'Generated: '+new Date().toLocaleString()+'\n';
+  const blob=new Blob([text],{type:'text/plain'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='grocery-list.txt';
+  a.click();URL.revokeObjectURL(a.href);
+  toast('Grocery list saved!');}
+
+function submitFeedback(){
+  const txt=document.getElementById('feedbackText').value.trim();
+  if(!txt){toast('Type something first!');return;}
+  document.getElementById('suckitOverlay').classList.add('open');
+  document.getElementById('feedbackText').value='';
+}
+function closeSuckit(){document.getElementById('suckitOverlay').classList.remove('open');}
+
+function toggleToolShop(id,val){
+  if(val){const t=tools.find(x=>x.id===id);if(t&&!toolsShopList.some(s=>s.id===id))toolsShopList.push({id:t.id,name:t.name,category:t.category});}
+  else{toolsShopList=toolsShopList.filter(s=>s.id!==id);}
+  renderToolsShop();renderTools();}
+function removeToolShop(id){toolsShopList=toolsShopList.filter(s=>s.id!==id);renderToolsShop();renderTools();}
+function clearToolsShop(){toolsShopList=[];renderToolsShop();renderTools();toast('Buy list cleared');}
+function renderToolsShop(){const list=document.getElementById('toolsShopList'),empty=document.getElementById('toolshopEmpty'),acts=document.getElementById('toolshopActions');
+  document.getElementById('toolshopCount').textContent=toolsShopList.length+' item'+(toolsShopList.length!==1?'s':'');
+  if(toolsShopList.length===0){list.innerHTML='';acts.style.display='none';empty.style.display='block';return;}
+  acts.style.display='block';empty.style.display='none';
+  list.innerHTML=toolsShopList.sort((a,b)=>a.name.localeCompare(b.name)).map(s=>{
+var q=encodeURIComponent(s.name+' best rated');
+return '<div class="tools-shop-item"><span>'+esc(s.name)+'<a class="amazon-link" href="https://www.amazon.com/s?k='+q+'&s=review-rank" target="_blank" rel="noopener">\u{1F6D2} Shop Amazon</a></span><span class="shop-cat">'+(s.category||'')+'</span><button class="shop-remove" onclick="removeToolShop(\''+s.id+'\')">\u2716</button></div>';}).join('');}
+
+let suggestions=JSON.parse(localStorage.getItem('cookbook_suggestions')||'[]');
+function saveSuggestions(){localStorage.setItem('cookbook_suggestions',JSON.stringify(suggestions));}
+
+function addSuggestion(){const inp=document.getElementById('suggestInput'),val=inp.value.trim();
+if(!val){toast('Enter a recipe title');return;}
+suggestions.push({id:crypto.randomUUID(),title:val});
+saveSuggestions();inp.value='';renderSuggestions();toast('Suggestion added!');}
+
+function removeSuggestion(id){suggestions=suggestions.filter(s=>s.id!==id);saveSuggestions();renderSuggestions();}
+function clearSuggestions(){suggestions=[];saveSuggestions();renderSuggestions();toast('Suggestions cleared');}
+
+function renderSuggestions(){const list=document.getElementById('suggestList'),empty=document.getElementById('suggestEmpty'),acts=document.getElementById('suggestActions');
+document.getElementById('suggestCount').textContent=suggestions.length+' suggestion'+(suggestions.length!==1?'s':'');
+if(suggestions.length===0){list.innerHTML='';acts.style.display='none';empty.style.display='block';return;}
+acts.style.display='flex';empty.style.display='none';
+list.innerHTML=suggestions.sort((a,b)=>a.title.localeCompare(b.title)).map(s=>'<div class="suggest-item"><a href="#" style="color:var(--accent);text-decoration:none;font-weight:600;flex:1" onclick="event.preventDefault();createFromSuggestion(\''+s.id+'\')" title="Click to create this recipe">'+esc(s.title)+'</a><button class="suggest-remove" onclick="removeSuggestion(\''+s.id+'\')">\u2716</button></div>').join('');}
+
+function printSuggestions(){
+var w=window.open('','','width=600,height=600');
+w.document.write('<html><head><title>Recipe Suggestions</title><style>body{font-family:Segoe UI,sans-serif;padding:20px}h2{margin-bottom:16px}li{padding:6px 0;font-size:14px;border-bottom:1px solid #eee}
+  /* MOBILE RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding:0 12px; height:50px; flex-wrap:nowrap; }
+    nav .logo { font-size:1.1rem; }
+    nav .logo svg { width:22px; height:22px; }
+    nav .nav-right { gap:6px; }
+    nav .search-box input { width:160px; font-size:.8rem; padding:6px 10px 6px 30px; }
+    nav .btn, nav .nav-right .btn { padding:6px 12px; font-size:.8rem; }
+    .tab-bar { padding:0 8px; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+    .tab-bar::-webkit-scrollbar { display:none; }
+    .tab-btn { padding:10px 14px; font-size:.8rem; white-space:nowrap; flex-shrink:0; }
+    .container { padding:14px; }
+    .section-header { flex-wrap:wrap; gap:8px; }
+    .section-header h2 { font-size:1.1rem; }
+    .recipe-card { flex-direction:row; }
+    .card-img { width:50px; min-height:50px; font-size:1.3rem; }
+    .card-body { padding:8px 10px; }
+    .card-body h3 { font-size:.85rem; }
+    .card-meta { font-size:.7rem; gap:8px; }
+    .card-tags .tag { font-size:.65rem; padding:2px 6px; }
+    .add-to-menu-btn { padding:4px 8px; font-size:.7rem; right:6px; }
+    .modal { padding:20px; max-height:95vh; border-radius:12px; }
+    .modal h2 { font-size:1.1rem; }
+    .form-row, .form-row-3 { grid-template-columns:1fr; }
+    .form-group input, .form-group textarea, .form-group select { font-size:16px; }
+    .detail-header h1 { font-size:1.3rem; }
+    .detail-meta { font-size:.8rem; gap:10px; }
+    .detail-section h3 { font-size:1rem; }
+    .detail-section ul li, .detail-section ol li { font-size:.85rem; }
+    .detail-actions { flex-wrap:wrap; }
+    .detail-actions .btn { font-size:.75rem; padding:5px 10px; }
+    .item-card { padding:14px; }
+    .item-card-top { flex-wrap:wrap; gap:8px; }
+    .item-card-top h3 { font-size:.95rem; }
+    .menu-day { padding:12px; }
+    .menu-meal { font-size:.85rem; gap:8px; }
+    .grocery-item { padding:8px 12px; font-size:.85rem; }
+    .suggest-input-row { flex-direction:column; gap:8px; }
+    .suggest-input-row input { width:100%; }
+    .tools-shop-item, .suggest-item, .spice-item, .staple-item { padding:10px 12px; font-size:.85rem; }
+    .filters { gap:6px; margin-bottom:14px; }
+    .filter-chip { padding:5px 12px; font-size:.75rem; }
+    .empty-state { padding:40px 16px; }
+    .empty-state svg { width:60px; height:60px; }
+    .empty-state h2 { font-size:1.1rem; }
+    .grocery-actions { flex-wrap:wrap; }
+    .btn-sm { padding:5px 10px; font-size:.75rem; }
+    .back-btn { font-size:.85rem; }
+    .emoji-picker { gap:4px; }
+    .emoji-opt { font-size:1.3rem; padding:3px 4px; }
+    .confirm-box { padding:20px; margin:0 16px; }
+    .suckit-box h1 { font-size:4rem; }
+  }
+  @media (max-width: 400px) {
+    nav .logo span, nav .logo { font-size:1rem; }
+    nav .search-box input { width:120px; }
+    .tab-btn { padding:8px 10px; font-size:.75rem; }
+    .card-img { width:42px; min-height:42px; font-size:1.1rem; }
+    .suckit-box h1 { font-size:3rem; }
+  }
+</style></head><body>');
+w.document.write('<h2>💡 Recipe Suggestions</h2><ol>');
+suggestions.sort((a,b)=>a.title.localeCompare(b.title)).forEach(s=>{w.document.write('<li>'+esc(s.title)+'</li>');});
+w.document.write('</ol><p style="color:#999;font-size:12px">Printed: '+new Date().toLocaleString()+'</p></body></html>');
+w.document.close();w.print();}
+
+function printToolsShop(){
+var w=window.open('','','width=600,height=600');
+w.document.write('<html><head><title>Tools to Buy</title><style>body{font-family:Segoe UI,sans-serif;padding:20px}h2{margin-bottom:16px}li{padding:6px 0;font-size:14px;border-bottom:1px solid #eee}.cat{color:#999;font-size:12px;margin-left:8px}
+  /* MOBILE RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding:0 12px; height:50px; flex-wrap:nowrap; }
+    nav .logo { font-size:1.1rem; }
+    nav .logo svg { width:22px; height:22px; }
+    nav .nav-right { gap:6px; }
+    nav .search-box input { width:160px; font-size:.8rem; padding:6px 10px 6px 30px; }
+    nav .btn, nav .nav-right .btn { padding:6px 12px; font-size:.8rem; }
+    .tab-bar { padding:0 8px; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+    .tab-bar::-webkit-scrollbar { display:none; }
+    .tab-btn { padding:10px 14px; font-size:.8rem; white-space:nowrap; flex-shrink:0; }
+    .container { padding:14px; }
+    .section-header { flex-wrap:wrap; gap:8px; }
+    .section-header h2 { font-size:1.1rem; }
+    .recipe-card { flex-direction:row; }
+    .card-img { width:50px; min-height:50px; font-size:1.3rem; }
+    .card-body { padding:8px 10px; }
+    .card-body h3 { font-size:.85rem; }
+    .card-meta { font-size:.7rem; gap:8px; }
+    .card-tags .tag { font-size:.65rem; padding:2px 6px; }
+    .add-to-menu-btn { padding:4px 8px; font-size:.7rem; right:6px; }
+    .modal { padding:20px; max-height:95vh; border-radius:12px; }
+    .modal h2 { font-size:1.1rem; }
+    .form-row, .form-row-3 { grid-template-columns:1fr; }
+    .form-group input, .form-group textarea, .form-group select { font-size:16px; }
+    .detail-header h1 { font-size:1.3rem; }
+    .detail-meta { font-size:.8rem; gap:10px; }
+    .detail-section h3 { font-size:1rem; }
+    .detail-section ul li, .detail-section ol li { font-size:.85rem; }
+    .detail-actions { flex-wrap:wrap; }
+    .detail-actions .btn { font-size:.75rem; padding:5px 10px; }
+    .item-card { padding:14px; }
+    .item-card-top { flex-wrap:wrap; gap:8px; }
+    .item-card-top h3 { font-size:.95rem; }
+    .menu-day { padding:12px; }
+    .menu-meal { font-size:.85rem; gap:8px; }
+    .grocery-item { padding:8px 12px; font-size:.85rem; }
+    .suggest-input-row { flex-direction:column; gap:8px; }
+    .suggest-input-row input { width:100%; }
+    .tools-shop-item, .suggest-item, .spice-item, .staple-item { padding:10px 12px; font-size:.85rem; }
+    .filters { gap:6px; margin-bottom:14px; }
+    .filter-chip { padding:5px 12px; font-size:.75rem; }
+    .empty-state { padding:40px 16px; }
+    .empty-state svg { width:60px; height:60px; }
+    .empty-state h2 { font-size:1.1rem; }
+    .grocery-actions { flex-wrap:wrap; }
+    .btn-sm { padding:5px 10px; font-size:.75rem; }
+    .back-btn { font-size:.85rem; }
+    .emoji-picker { gap:4px; }
+    .emoji-opt { font-size:1.3rem; padding:3px 4px; }
+    .confirm-box { padding:20px; margin:0 16px; }
+    .suckit-box h1 { font-size:4rem; }
+  }
+  @media (max-width: 400px) {
+    nav .logo span, nav .logo { font-size:1rem; }
+    nav .search-box input { width:120px; }
+    .tab-btn { padding:8px 10px; font-size:.75rem; }
+    .card-img { width:42px; min-height:42px; font-size:1.1rem; }
+    .suckit-box h1 { font-size:3rem; }
+  }
+</style></head><body>');
+w.document.write('<h2>🛒 Tools to Buy</h2><ul style="list-style:none;padding:0">');
+toolsShopList.sort((a,b)=>a.name.localeCompare(b.name)).forEach(t=>{var q=encodeURIComponent(t.name+' best rated');w.document.write('<li>'+esc(t.name)+(t.category?' <span class="cat">('+esc(t.category)+')</span>':'')+' - <a href="https://www.amazon.com/s?k='+q+'&s=review-rank" target="_blank">Amazon</a></li>');});
+w.document.write('</ul><p style="color:#999;font-size:12px">Printed: '+new Date().toLocaleString()+'</p></body></html>');
+w.document.close();w.print();}
+
+function moveIng(btn,dir){const row=btn.parentElement,list=document.getElementById('ingredientList'),rows=[...list.children],idx=rows.indexOf(row);
+if(dir===-1&&idx>0){list.insertBefore(row,rows[idx-1]);}
+else if(dir===1&&idx<rows.length-1){list.insertBefore(rows[idx+1],row);}}
+
+let spices=[];
+let spicesSearchQuery='';
+function saveSpicesData(){}
+
+function renderSpices(){
+const list=document.getElementById('spicesList'),empty=document.getElementById('spicesEmpty');
+const filtered=spicesSearchQuery?spices.filter(s=>s.name.toLowerCase().includes(spicesSearchQuery)||((s.description||'').toLowerCase().includes(spicesSearchQuery))):spices;
+const sorted=filtered.slice().sort((a,b)=>a.name.localeCompare(b.name));
+document.getElementById('spicesCount').textContent=spices.length+' spice'+(spices.length!==1?'s':'');
+if(sorted.length===0){list.innerHTML='';empty.style.display='block';return;}
+empty.style.display='none';
+list.innerHTML=sorted.map(s=>'<div class="spice-item"><input type="checkbox" data-spice-id="'+s.id+'" '+(s.checked?'checked':'')+' onchange="toggleSpiceCheck(\''+s.id+'\',this.checked)"><div style="flex:1"><span class="spice-name">'+esc(s.name)+'</span>'+(s.description?'<div class="spice-desc">'+esc(s.description)+'</div>':'')+'</div><button class="btn btn-sm btn-spices" onclick="editSpice(\''+s.id+'\')" style="margin-right:4px">\u270F\uFE0F Edit</button><button class="spice-remove" onclick="confirmDeleteItem(\'spice\',\''+s.id+'\')">\u2716</button></div>').join('');}
+
+function toggleSpiceCheck(id,val){const s=spices.find(x=>x.id===id);if(s){s.checked=val;saveSpicesData();}}
+
+function openSpiceModal(){document.getElementById('spiceEditId').value='';document.getElementById('spiceModalTitle').innerHTML='&#127798;&#65039; Add Spice';document.getElementById('saveSpiceBtn').textContent='Save Spice';document.getElementById('spiceForm').reset();document.getElementById('spiceModal').classList.add('open');setTimeout(()=>document.querySelector('#spiceModal .modal').scrollTop=0,0);}
+
+function editSpice(id){const s=spices.find(x=>x.id===id);if(!s)return;document.getElementById('spiceEditId').value=s.id;document.getElementById('spiceModalTitle').innerHTML='&#127798;&#65039; Edit Spice';document.getElementById('saveSpiceBtn').textContent='Update Spice';document.getElementById('spiceName').value=s.name;document.getElementById('spiceDesc').value=s.description||'';document.getElementById('spiceModal').classList.add('open');setTimeout(()=>document.querySelector('#spiceModal .modal').scrollTop=0,0);}
+
+function closeSpiceModal(){document.getElementById('spiceModal').classList.remove('open');}
+
+function saveSpice(e){e.preventDefault();const id=document.getElementById('spiceEditId').value||crypto.randomUUID();
+const data={id:id,name:document.getElementById('spiceName').value.trim(),description:document.getElementById('spiceDesc').value.trim(),checked:false,created:new Date().toISOString()};
+const idx=spices.findIndex(s=>s.id===id);if(idx>=0){data.checked=spices[idx].checked;data.created=spices[idx].created;spices[idx]=data;toast('Spice updated!');}else{spices.push(data);toast('Spice added!');}
+saveSpicesData();closeSpiceModal();renderSpices();}
+
+function addCheckedSpicesToGrocery(){
+const checked=spices.filter(s=>s.checked);
+if(checked.length===0){toast('Check the spices you need first');return;}
+mergeIntoGrocery(checked.map(s=>s.name));
+checked.forEach(s=>{s.checked=false;});
+saveSpicesData();renderSpices();renderGrocery();
+toast('\u{1F6D2} '+checked.length+' spice'+(checked.length!==1?'s':'')+' added to grocery list!');}
+
+let staples=[];
+let staplesSearchQuery='';
+function saveStaplesData(){}
+
+function renderStaples(){
+const list=document.getElementById('staplesList'),empty=document.getElementById('staplesEmpty');
+const filtered=staplesSearchQuery?staples.filter(s=>s.name.toLowerCase().includes(staplesSearchQuery)||((s.description||'').toLowerCase().includes(staplesSearchQuery))):staples;
+const sorted=filtered.slice().sort((a,b)=>a.name.localeCompare(b.name));
+document.getElementById('staplesCount').textContent=staples.length+' staple'+(staples.length!==1?'s':'');
+if(sorted.length===0){list.innerHTML='';empty.style.display='block';return;}
+empty.style.display='none';
+list.innerHTML=sorted.map(s=>'<div class="staple-item"><input type="checkbox" data-staple-id="'+s.id+'" '+(s.checked?'checked':'')+' onchange="toggleStapleCheck(\''+s.id+'\',this.checked)"><div style="flex:1"><span class="staple-name">'+esc(s.name)+'</span>'+(s.description?'<div class="staple-desc">'+esc(s.description)+'</div>':'')+'</div><button class="btn btn-sm btn-staples" onclick="editStaple(\''+s.id+'\')" style="margin-right:4px">\u270F\uFE0F Edit</button><button class="staple-remove" onclick="confirmDeleteItem(\'staple\',\''+s.id+'\')">\u2716</button></div>').join('');}
+
+function toggleStapleCheck(id,val){const s=staples.find(x=>x.id===id);if(s){s.checked=val;saveStaplesData();}}
+
+function openStapleModal(){document.getElementById('stapleEditId').value='';document.getElementById('stapleModalTitle').innerHTML='&#128230; Add Staple';document.getElementById('saveStapleBtn').textContent='Save Staple';document.getElementById('stapleForm').reset();document.getElementById('stapleModal').classList.add('open');setTimeout(()=>document.querySelector('#stapleModal .modal').scrollTop=0,0);}
+
+function editStaple(id){const s=staples.find(x=>x.id===id);if(!s)return;document.getElementById('stapleEditId').value=s.id;document.getElementById('stapleModalTitle').innerHTML='&#128230; Edit Staple';document.getElementById('saveStapleBtn').textContent='Update Staple';document.getElementById('stapleName').value=s.name;document.getElementById('stapleDesc').value=s.description||'';document.getElementById('stapleModal').classList.add('open');setTimeout(()=>document.querySelector('#stapleModal .modal').scrollTop=0,0);}
+
+function closeStapleModal(){document.getElementById('stapleModal').classList.remove('open');}
+
+function saveStaple(e){e.preventDefault();const id=document.getElementById('stapleEditId').value||crypto.randomUUID();
+const data={id:id,name:document.getElementById('stapleName').value.trim(),description:document.getElementById('stapleDesc').value.trim(),checked:false,created:new Date().toISOString()};
+const idx=staples.findIndex(s=>s.id===id);if(idx>=0){data.checked=staples[idx].checked;data.created=staples[idx].created;staples[idx]=data;toast('Staple updated!');}else{staples.push(data);toast('Staple added!');}
+saveStaplesData();closeStapleModal();renderStaples();}
+
+function addCheckedStaplesToGrocery(){
+const checked=staples.filter(s=>s.checked);
+if(checked.length===0){toast('Check the staples you need first');return;}
+mergeIntoGrocery(checked.map(s=>s.name));
+checked.forEach(s=>{s.checked=false;});
+saveStaplesData();renderStaples();renderGrocery();
+toast('\u{1F6D2} '+checked.length+' staple'+(checked.length!==1?'s':'')+' added to grocery list!');}
+
+function addManualGroceryItem(){const inp=document.getElementById('groceryManualInput'),val=inp.value.trim();
+if(!val){toast('Enter an item');return;}
+mergeIntoGrocery([val]);
+inp.value='';renderGrocery();toast('Item added!');}
+
+const DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+let weeklyMenu=JSON.parse(localStorage.getItem('cookbook_weekly_menu')||'{}');
+function saveMenuData(){localStorage.setItem('cookbook_weekly_menu',JSON.stringify(weeklyMenu));}
+
+function addToMenuPrompt(recipeId){
+const r=recipes.find(x=>x.id===recipeId);if(!r)return;
+const html=DAYS.map((d,i)=>'<div style="padding:6px 0"><label style="cursor:pointer;display:flex;align-items:center;gap:10px"><input type="checkbox" id="menuday-'+i+'" style="width:18px;height:18px;accent-color:#1abc9c"> '+d+'</label></div>').join('');
+document.getElementById('prepareIngList').innerHTML=html;
+document.getElementById('prepareModalTitle').textContent='📅 Add "'+r.name+'" to Menu';
+document.querySelector('#prepareModal .modal p').textContent='Select the days to add this recipe:';
+document.querySelector('#prepareModal .form-actions').innerHTML='<button class="btn btn-outline" onclick="closePrepareModal()">Cancel</button><button class="btn btn-menu" onclick="confirmAddToMenu(\''+recipeId+'\')">📅 Add to Menu</button>';
+document.getElementById('prepareModal').classList.add('open');
+setTimeout(()=>document.querySelector('#prepareModal .modal').scrollTop=0,0);}
+
+function confirmAddToMenu(recipeId){
+const r=recipes.find(x=>x.id===recipeId);if(!r)return;
+const selectedDays=[];
+DAYS.forEach((d,i)=>{if(document.getElementById('menuday-'+i).checked)selectedDays.push(d);});
+if(selectedDays.length===0){toast('Select at least one day');return;}
+selectedDays.forEach(day=>{
+if(!weeklyMenu[day])weeklyMenu[day]=[];
+if(!weeklyMenu[day].some(m=>m.id===r.id)){
+weeklyMenu[day].push({id:r.id,name:r.name,emoji:r.emoji||'🍲',servings:r.servings||''});}});
+saveMenuData();
+mergeIntoGrocery(r.ingredients||[]);
+renderGrocery();
+closePrepareModal();
+document.querySelector('#prepareModal .modal p').textContent='Check the items you need to buy, then add them to your grocery list.';
+document.querySelector('#prepareModal .form-actions').innerHTML='<button class="btn btn-outline" onclick="closePrepareModal()">Cancel</button><button class="btn btn-grocery" onclick="addSelectedToGrocery()">🛒 Add to Grocery List</button>';
+renderWeeklyMenu();
+toast('📅 '+r.name+' added to '+selectedDays.length+' day'+(selectedDays.length!==1?'s':'')+' + ingredients to grocery list!');}
+
+function renderWeeklyMenu(){
+const el=document.getElementById('weeklyMenuList');
+el.innerHTML=DAYS.map(day=>{
+const meals=weeklyMenu[day]||[];
+return '<div class="menu-day"><div class="menu-day-header"><span>'+day+'</span><span style="font-size:.8rem;color:var(--muted);font-weight:400">'+meals.length+' meal'+(meals.length!==1?'s':'')+'</span></div>'+(meals.length===0?'<div class="menu-empty-day">No meals planned</div>':meals.map(m=>'<div class="menu-meal"><span class="meal-emoji">'+m.emoji+'</span><span class="meal-name">'+esc(m.name)+'</span>'+(m.servings?'<span class="meal-meta">Serves '+m.servings+'</span>':'')+'<button class="meal-remove" onclick="removeFromMenu(\''+day+"','"+m.id+'\')">✖</button></div>').join(''))+'</div>';}).join('');}
+
+function removeFromMenu(day,recipeId){
+if(weeklyMenu[day])weeklyMenu[day]=weeklyMenu[day].filter(m=>m.id!==recipeId);
+saveMenuData();renderWeeklyMenu();toast('Removed from '+day);}
+
+function clearWeeklyMenu(){weeklyMenu={};saveMenuData();renderWeeklyMenu();toast('Weekly menu cleared');}
+
+
+function openQuickAdd(){document.getElementById('quickAddText').value='';document.getElementById('quickCategory').value='';document.getElementById('quickServings').value='';document.getElementById('quickAddModal').classList.add('open');setTimeout(()=>document.querySelector('#quickAddModal .modal').scrollTop=0,0);}
+function closeQuickAdd(){document.getElementById('quickAddModal').classList.remove('open');}
+
+function parseQuickAdd(){
+  const raw=document.getElementById('quickAddText').value.trim();
+  const cat=document.getElementById('quickCategory').value;
+  const servings=document.getElementById('quickServings').value;
+  if(!raw){toast('Paste your recipe first');return;}
+  if(!cat){toast('Select a category');return;}
+
+  const sections=raw.split(/\n\s*\n/).map(s=>s.trim()).filter(Boolean);
+  if(sections.length<2){toast('Separate name, ingredients, and steps with blank lines');return;}
+
+  let name='',ingredients=[],instructions='';
+
+  if(sections.length===2){
+    name=sections[0].split('\n')[0];
+    const lines=sections[1].split('\n').map(s=>s.trim()).filter(Boolean);
+    const splitIdx=lines.findIndex((l,i)=>i>0&&!l.match(/^[\d\/]/));
+    if(splitIdx>0){
+      ingredients=lines.slice(0,splitIdx);
+      instructions=lines.slice(splitIdx).join('\n');
+    } else {
+      ingredients=lines;
+    }
+  } else {
+    name=sections[0].split('\n')[0];
+    ingredients=sections[1].split('\n').map(s=>s.trim()).filter(Boolean);
+    instructions=sections.slice(2).map(s=>s.split('\n').map(l=>l.trim()).filter(Boolean).join('\n')).join('\n');
+  }
+
+  if(!name){toast('Could not find recipe name');return;}
+  if(ingredients.length===0){toast('Could not find ingredients');return;}
+
+  const data={
+    id:crypto.randomUUID(),
+    name:name,
+    emoji:'🍲',
+    category:cat,
+    cuisine:'',
+    prepTime:'',
+    cookTime:'',
+    servings:servings,
+    ingredients:ingredients,
+    instructions:instructions||'',
+    notes:'',
+    tags:[],
+    favorite:false,
+    created:new Date().toISOString()
+  };
+
+  recipes.unshift(data);
+  saveRecipes();
+  closeQuickAdd();
+  renderFilters();
+  renderGrid();
+  toast('⚡ '+name+' added!');
+}
+
+function createFromSuggestion(suggId){
+  const s=suggestions.find(x=>x.id===suggId);if(!s)return;
+  switchTab('recipes');
+  openAddModal();
+  document.getElementById('recipeName').value=s.title;
+}
+
+function shareApp(){
+  var url=window.location.href;
+  var text="Check out Mike's Cookbook! ";
+  if(navigator.share){
+    navigator.share({title:"Mike's Cookbook",text:text,url:url}).catch(function(){});
+  } else {
+    navigator.clipboard.writeText(url).then(function(){toast('Link copied to clipboard!');}).catch(function(){
+      prompt('Share this link:',url);});
+  }
+}
+
+init();
+
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
+
+fetch('recipes.json?t='+Date.now()).then(r=>r.json()).then(data=>{
+  if(data.recipes)recipes=data.recipes;
+  if(data.tools)tools=data.tools;
+  if(data.spices)spices=data.spices;
+  if(data.staples)staples=data.staples;
+  if(data.skills)skills=data.skills;
+  renderFilters();renderGrid();renderTools();renderToolsShop();renderSkills();renderSpices();renderStaples();renderWeeklyMenu();renderSuggestions();renderGrocery();
+}).catch(()=>{});
+</script>
+
+<div class="suckit-overlay" id="suckitOverlay" onclick="closeSuckit()">
+  <div class="suckit-box">
+    <h1>SUCK IT!</h1>
+    <button class="btn" onclick="closeSuckit()">OK</button>
+  </div>
+</div>
+</body>
+</html>
