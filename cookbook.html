@@ -578,7 +578,7 @@ let skills=[{"id": "4227f725-be2a-4782-90af-fa29e9b6bfe3", "name": "Seasoning wi
 let activeToolFilter='All',toolsSearchQuery='',toolsShopList=[];
 let selectedEmoji='🥩',activeFilter='All',searchQuery='',currentTab='recipes';
 
-function init(){buildEmojiPicker();renderFilters();renderGrid();renderTools();renderToolsShop();renderSkills();renderSpices();renderStaples();renderWeeklyMenu();renderSuggestions();renderGrocery();
+function init(){buildEmojiPicker();filterRemovedSuggestions();renderFilters();renderGrid();renderTools();renderToolsShop();renderSkills();renderSpices();renderStaples();renderWeeklyMenu();renderSuggestions();renderGrocery();
 document.getElementById('searchInput').addEventListener('input',e=>{searchQuery=e.target.value.toLowerCase();renderGrid();});
 document.getElementById('toolsSearchInput').addEventListener('input',e=>{toolsSearchQuery=e.target.value.toLowerCase();renderTools();});
 document.getElementById('spicesSearchInput').addEventListener('input',e=>{spicesSearchQuery=e.target.value.toLowerCase();renderSpices();});
@@ -865,7 +865,7 @@ var q=encodeURIComponent(s.name+' best rated');
 return '<div class="tools-shop-item"><span>'+esc(s.name)+'<a class="amazon-link" href="https://www.amazon.com/s?k='+q+'&s=review-rank" target="_blank" rel="noopener">\u{1F6D2} Shop Amazon</a></span><span class="shop-cat">'+(s.category||'')+'</span><button class="shop-remove" onclick="removeToolShop(\''+s.id+'\')">\u2716</button></div>';}).join('');}
 
 let suggestions=[{"id": "0a60553e-58c5-4b60-9ddb-ff89a325860d", "title": "Beef jerky"}, {"id": "63eb1ef2-a579-4e1e-bfac-b3eedfde254f", "title": "Bratwurst"}, {"id": "c32d8ddd-c24b-48c9-a41b-e83cbd1aec2a", "title": "Carbonara"}, {"id": "ee89b765-e547-4544-bd4d-94d81bf75ad8", "title": "Chicken noodle soup"}, {"id": "ac454354-5b85-48f5-a366-57e4a9bdd5ed", "title": "Chicken salad"}, {"id": "05d2c28e-2c22-4091-9aa5-06d9b1630589", "title": "Chicken stock"}, {"id": "89235d81-f45c-43e7-9bd6-961092be78bb", "title": "Drunken tenderloin"}, {"id": "57178d43-8a54-452b-ae0a-ba61cf058dc5", "title": "French dip sandwiches"}, {"id": "ff29704b-925e-4d8e-93d6-6a9ff45e1fec", "title": "Hunt camp beans"}, {"id": "bdd310ab-b673-49e9-b448-4a76850d6886", "title": "Mayo"}, {"id": "7f60c4d7-f25d-4c24-8a8d-8c09bc9d4bff", "title": "Pork ribs"}, {"id": "0a729280-abd4-49c9-a1cb-68c4e0943a8b", "title": "Red beans and rice"}, {"id": "7d0f244a-830f-440a-b67d-fd6cece450f0", "title": "Sausage"}, {"id": "df590d4a-f924-4d08-b163-828658ce4dfe", "title": "Smoked brisket"}, {"id": "9f6100ca-c019-498a-93d4-a803d1c942b1", "title": "Smoked chicken"}, {"id": "89059c7a-bcbc-4d8f-96dd-810e7f2d47a9", "title": "Stir fry"}, {"id": "58286a17-0b45-40de-bc46-ac509f7b868f", "title": "Stroganoff"}, {"id": "45912f07-a8d0-4a49-aea5-b594a9e0f156", "title": "Summer sausage"}, {"id": "56096377-37fa-4a1c-a30f-e61bbe074632", "title": "Twice baked potatoes"}];
-function saveSuggestions(){}
+function saveSuggestions(){const allIds=suggestions.map(s=>s.id);localStorage.setItem('cookbook_kept_suggestions',JSON.stringify(allIds));}
 
 function addSuggestion(){const inp=document.getElementById('suggestInput'),val=inp.value.trim();
 if(!val){toast('Enter a recipe title');return;}
@@ -1107,6 +1107,11 @@ function exportRecipes(){
   a.click();URL.revokeObjectURL(a.href);
   toast('Recipes exported!');}
 
+function filterRemovedSuggestions(){
+  const kept=localStorage.getItem('cookbook_kept_suggestions');
+  if(kept){const keptIds=JSON.parse(kept);suggestions=suggestions.filter(s=>keptIds.includes(s.id));}
+}
+
 init();
 
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
@@ -1118,7 +1123,7 @@ fetch('recipes.json?t='+Date.now()).then(r=>r.json()).then(data=>{
   if(data.staples)staples=data.staples;
   if(data.skills)skills=data.skills;
   if(data.suggestions)suggestions=data.suggestions;
-  renderFilters();renderGrid();renderTools();renderToolsShop();renderSkills();renderSpices();renderStaples();renderWeeklyMenu();renderSuggestions();renderGrocery();
+  filterRemovedSuggestions();renderFilters();renderGrid();renderTools();renderToolsShop();renderSkills();renderSpices();renderStaples();renderWeeklyMenu();renderSuggestions();renderGrocery();
 }).catch(()=>{});
 </script>
 
