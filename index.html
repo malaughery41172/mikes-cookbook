@@ -330,6 +330,7 @@
 </div>
 <div class="tab-panel active" id="panel-recipes">
   <div class="container" id="mainView">
+    <div class="section-header" style="margin-bottom:16px"><h2 style="color:var(--accent)">&#127869; Recipes</h2><span class="section-count" id="recipesCount">0 recipes</span></div>
     <div class="filters" id="filterBar"></div>
     <div class="suggest-input-row" style="margin-bottom:20px"><input type="text" id="suggestInput" placeholder="Suggest a recipe title..." onkeydown="if(event.key==='Enter')addSuggestion()"><button class="btn btn-suggest" onclick="addSuggestion()">&#128161; Suggest</button></div>
     <div class="recipe-grid" id="recipeGrid"></div>
@@ -623,6 +624,7 @@ function getFiltered(){return recipes.filter(r=>{if(activeFilter!=='All'&&r.cate
 function renderGrid(){const filtered=getFiltered(),grid=document.getElementById('recipeGrid'),empty=document.getElementById('emptyState');
 if(filtered.length===0){grid.style.display='none';empty.style.display='block';if(recipes.length===0){empty.querySelector('h2').textContent='No recipes yet';empty.querySelector('p').innerHTML='Click <strong>+ Add Recipe</strong> to get started!';}else{empty.querySelector('h2').textContent='No matches';empty.querySelector('p').textContent='Try a different search or filter.';}return;}
 grid.style.display='grid';empty.style.display='none';
+document.getElementById('recipesCount').textContent=recipes.length+' recipe'+(recipes.length!==1?'s':'');
 filtered.sort((a,b)=>a.name.localeCompare(b.name));
 grid.innerHTML=filtered.map(r=>{const total=(parseInt(r.prepTime)||0)+(parseInt(r.cookTime)||0),ff=r.favorite?'#e94560':'none',fs=r.favorite?'#e94560':'#fff';
 return '<div class="recipe-card" onclick="viewRecipe(\''+r.id+'\')"><div class="card-img">'+(r.emoji||'🍲')+'<button class="fav-btn" onclick="event.stopPropagation();toggleFav(\''+r.id+'\')"><svg viewBox="0 0 24 24" fill="'+ff+'" stroke="'+fs+'" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></button></div><div class="card-body"><h3>'+esc(r.name)+'</h3><div class="card-meta">'+(r.category?'<span>'+r.category+'</span>':'')+(total?'<span>⏱ '+total+' min</span>':'')+(r.servings?'<span>🍽 '+r.servings+' servings</span>':'')+'</div><div class="card-tags">'+(r.tags||[]).slice(0,4).map(t=>'<span class="tag">'+esc(t)+'</span>').join('')+'</div></div><button class="add-to-menu-btn" onclick="event.stopPropagation();addToMenuPrompt(\''+r.id+'\')">📅 + Menu</button></div>';}).join('');}
