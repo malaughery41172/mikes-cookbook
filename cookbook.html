@@ -193,6 +193,12 @@
   .menu-empty-day { color:var(--muted); font-size:.85rem; font-style:italic; padding:8px 0; }
   .add-to-menu-btn { position:absolute; top:50%; right:10px; transform:translateY(-50%); background:rgba(26,188,156,.85); border:none; border-radius:8px; padding:6px 10px; color:#fff; font-size:.75rem; font-weight:600; cursor:pointer; transition:background .2s; z-index:2; }
   .add-to-menu-btn:hover { background:rgba(26,188,156,1); }
+  .review-section { margin-bottom:20px; }
+  .review-section h3 { font-size:1rem; color:var(--accent); margin-bottom:8px; border-bottom:1px solid var(--border); padding-bottom:6px; }
+  .review-list { list-style:none; padding:0; }
+  .review-list li { padding:6px 0; border-bottom:1px solid var(--border); font-size:.9rem; display:flex; align-items:center; gap:8px; }
+  .review-list li .review-num { color:var(--accent); font-weight:700; min-width:24px; }
+  .review-list li .review-dot { width:6px; height:6px; border-radius:50%; background:var(--accent); flex-shrink:0; }
   .quick-add-divider { text-align:center; color:var(--muted); font-size:.8rem; margin:12px 0; position:relative; }
   .quick-add-divider::before, .quick-add-divider::after { content:''; position:absolute; top:50%; width:40%; height:1px; background:var(--border); }
   .quick-add-divider::before { left:0; }
@@ -533,6 +539,19 @@ Bake at 400F for 15 minutes</div>
     <button class="btn" onclick="parseQuickAdd()">&#9889; Add Recipe</button>
   </div>
 </div></div>
+
+<!-- REVIEW MODAL -->
+<div class="modal-overlay" id="reviewModal"><div class="modal">
+  <button class="close-btn" onclick="closeReviewModal()">&times;</button>
+  <h2>&#128270; Review Recipe</h2>
+  <p style="color:var(--muted);margin-bottom:16px;font-size:.9rem">Ingredients and steps have been reorganized. Review below, then confirm or go back to edit.</p>
+  <div id="reviewContent"></div>
+  <div class="form-actions" style="margin-top:20px">
+    <button class="btn btn-outline" onclick="closeReviewAndEdit()">&#9998; Edit</button>
+    <button class="btn" onclick="confirmSaveRecipe()">&#9989; Confirm &amp; Save</button>
+  </div>
+</div></div>
+
 <!-- PREPARE MODAL -->
 <div class="modal-overlay" id="prepareModal"><div class="modal">
   <button class="close-btn" onclick="closePrepareModal()">&times;</button>
@@ -644,11 +663,93 @@ function openEditModal(id){const r=recipes.find(x=>x.id===id);if(!r)return;docum
 
 function closeModal(){document.getElementById('recipeModal').classList.remove('open');}
 
-function saveRecipe(e){e.preventDefault();const ingredients=getIngredients();if(ingredients.length===0){toast('Add at least one ingredient');return;}
-const id=document.getElementById('editId').value||crypto.randomUUID();
-const data={id:id,name:document.getElementById('recipeName').value.trim(),emoji:selectedEmoji,category:document.getElementById('recipeCategory').value,cuisine:document.getElementById('recipeCuisine').value.trim(),prepTime:document.getElementById('prepTime').value,cookTime:document.getElementById('cookTime').value,servings:document.getElementById('servings').value,ingredients:ingredients,instructions:document.getElementById('instructions').value.trim(),notes:document.getElementById('notes').value.trim(),tags:document.getElementById('tags').value.split(',').map(t=>t.trim()).filter(Boolean),favorite:false,created:new Date().toISOString()};
-const idx=recipes.findIndex(r=>r.id===id);if(idx>=0){data.favorite=recipes[idx].favorite;data.created=recipes[idx].created;recipes[idx]=data;toast('Recipe updated!');}else{recipes.unshift(data);toast('Recipe added!');}
-saveRecipes();closeModal();renderFilters();renderGrid();if(document.getElementById('detailView').style.display!=='none')viewRecipe(id);}
+var pendingRecipe=null;
+
+function organizeIngredients(ingredients){
+  var categories={proteins:[],produce:[],dairy:[],grains:[],spices:[],liquids:[],other:[]};
+  var proteinWords=['chicken','beef','pork','steak','meat','sausage','bacon','turkey','lamb','fish','shrimp','tenderloin','brisket','roast'];
+  var produceWords=['onion','garlic','carrot','celery','potato','tomato','pepper','lettuce','broccoli','asparagus','mushroom','ginger','lime','lemon','herb','thyme','basil','cilantro','parsley','scallion','jalap','chili','vegetable'];
+  var dairyWords=['butter','cheese','cream','milk','egg','yogurt','sour cream','mozzarella','provolone','parmesan'];
+  var grainWords=['flour','bread','rice','noodle','pasta','crumb','tortilla','roll','bun','cracker'];
+  var spiceWords=['salt','pepper','cumin','paprika','oregano','cinnamon','sugar','powder','seasoning','rub','bay leaf','bay leaves'];
+  var liquidWords=['oil','vinegar','sauce','stock','broth','wine','bourbon','water','juice','soy','worstershire','mirin','hoisin'];
+  ingredients.forEach(function(ing){
+    var low=ing.toLowerCase();
+    if(proteinWords.some(function(w){return low.includes(w);}))categories.proteins.push(ing);
+    else if(produceWords.some(function(w){return low.includes(w);}))categories.produce.push(ing);
+    else if(dairyWords.some(function(w){return low.includes(w);}))categories.dairy.push(ing);
+    else if(grainWords.some(function(w){return low.includes(w);}))categories.grains.push(ing);
+    else if(spiceWords.some(function(w){return low.includes(w);}))categories.spices.push(ing);
+    else if(liquidWords.some(function(w){return low.includes(w);}))categories.liquids.push(ing);
+    else categories.other.push(ing);
+  });
+  var result=[];
+  ['proteins','produce','dairy','grains','liquids','spices','other'].forEach(function(cat){
+    result=result.concat(categories[cat]);
+  });
+  return result;
+}
+
+function organizeSteps(instructions){
+  var steps=instructions.split(/\r?\n/).map(function(s){return s.trim();}).filter(Boolean);
+  var prepSteps=[],cookSteps=[],finishSteps=[];
+  var cookWords=['bake','cook','fry','grill','roast','broil','simmer','boil','sear','smoke','braise','saute'];
+  var finishWords=['serve','garnish','plate','cool','rest','let stand','refrigerate','chill','sprinkle on top','top with'];
+  steps.forEach(function(step){
+    var low=step.toLowerCase();
+    if(finishWords.some(function(w){return low.includes(w);}))finishSteps.push(step);
+    else if(cookWords.some(function(w){return low.includes(w);}))cookSteps.push(step);
+    else prepSteps.push(step);
+  });
+  return prepSteps.concat(cookSteps).concat(finishSteps);
+}
+
+function saveRecipe(e){e.preventDefault();var ingredients=getIngredients();if(ingredients.length===0){toast('Add at least one ingredient');return;}
+  var id=document.getElementById('editId').value||crypto.randomUUID();
+  var organized=organizeIngredients(ingredients);
+  var rawInstructions=document.getElementById('instructions').value.trim();
+  var organizedSteps=organizeSteps(rawInstructions);
+  pendingRecipe={id:id,name:document.getElementById('recipeName').value.trim(),emoji:selectedEmoji,category:document.getElementById('recipeCategory').value,cuisine:document.getElementById('recipeCuisine').value.trim(),prepTime:document.getElementById('prepTime').value,cookTime:document.getElementById('cookTime').value,servings:document.getElementById('servings').value,ingredients:organized,instructions:organizedSteps.join('\n'),notes:document.getElementById('notes').value.trim(),tags:document.getElementById('tags').value.split(',').map(function(t){return t.trim();}).filter(Boolean),favorite:false,created:new Date().toISOString()};
+  var existing=recipes.findIndex(function(r){return r.id===id;});
+  if(existing>=0){pendingRecipe.favorite=recipes[existing].favorite;pendingRecipe.created=recipes[existing].created;pendingRecipe._editIdx=existing;}
+  showReviewModal();
+}
+
+function showReviewModal(){
+  var r=pendingRecipe;if(!r)return;
+  var html='<div class="review-section"><h3>'+esc(r.emoji)+' '+esc(r.name)+'</h3></div>';
+  html+='<div class="review-section"><h3>Ingredients</h3><ul class="review-list">';
+  r.ingredients.forEach(function(ing){html+='<li><span class="review-dot"></span>'+esc(ing)+'</li>';});
+  html+='</ul></div>';
+  var steps=r.instructions.split('\n').filter(function(s){return s.trim();});
+  html+='<div class="review-section"><h3>Steps</h3><ol class="review-list">';
+  steps.forEach(function(s,i){html+='<li><span class="review-num">'+(i+1)+'.</span>'+esc(s)+'</li>';});
+  html+='</ol></div>';
+  document.getElementById('reviewContent').innerHTML=html;
+  document.getElementById('reviewModal').classList.add('open');
+  setTimeout(function(){document.querySelector('#reviewModal .modal').scrollTop=0;},0);
+}
+
+function closeReviewModal(){document.getElementById('reviewModal').classList.remove('open');pendingRecipe=null;}
+
+function closeReviewAndEdit(){
+  document.getElementById('reviewModal').classList.remove('open');
+  if(pendingRecipe){
+    document.getElementById('ingredientsBulk').value=pendingRecipe.ingredients.join('\n');
+    document.getElementById('instructions').value=pendingRecipe.instructions;
+  }
+  pendingRecipe=null;
+}
+
+function confirmSaveRecipe(){
+  if(!pendingRecipe)return;
+  var data=pendingRecipe;
+  if(data._editIdx>=0&&data._editIdx!==undefined){recipes[data._editIdx]=data;toast('Recipe updated!');}
+  else{recipes.unshift(data);toast('Recipe added!');}
+  delete data._editIdx;
+  saveRecipes();closeReviewModal();closeModal();renderFilters();renderGrid();
+  if(document.getElementById('detailView').style.display!=='none')viewRecipe(data.id);
+}
 
 function renderToolsFilter(){
 const cats=['All',...[...new Set(tools.map(t=>t.category).filter(Boolean))].sort()];
