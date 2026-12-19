@@ -881,68 +881,7 @@ list.innerHTML=suggestions.sort((a,b)=>a.title.localeCompare(b.title)).map(s=>'<
 
 function printSuggestions(){
 var w=window.open('','','width=600,height=600');
-w.document.write('<html><head><title>Recipe Suggestions</title><style>body{font-family:Segoe UI,sans-serif;padding:20px}h2{margin-bottom:16px}li{padding:6px 0;font-size:14px;border-bottom:1px solid #eee}
-  /* MOBILE RESPONSIVE */
-  @media (max-width: 768px) {
-    nav { padding:0 12px; height:50px; flex-wrap:nowrap; }
-    nav .logo { font-size:1.1rem; }
-    nav .logo svg { width:22px; height:22px; }
-    nav .nav-right { gap:6px; }
-    nav .search-box input { width:160px; font-size:.8rem; padding:6px 10px 6px 30px; }
-    nav .btn, nav .nav-right .btn { padding:6px 12px; font-size:.8rem; }
-    .tab-bar { padding:0 8px; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
-    .tab-bar::-webkit-scrollbar { display:none; }
-    .tab-btn { padding:10px 14px; font-size:.8rem; white-space:nowrap; flex-shrink:0; }
-    .container { padding:14px; }
-    .section-header { flex-wrap:wrap; gap:8px; }
-    .section-header h2 { font-size:1.1rem; }
-    .recipe-card { flex-direction:row; }
-    .card-img { width:50px; min-height:50px; font-size:1.3rem; }
-    .card-body { padding:8px 10px; }
-    .card-body h3 { font-size:.85rem; }
-    .card-meta { font-size:.7rem; gap:8px; }
-    .card-tags .tag { font-size:.65rem; padding:2px 6px; }
-    .add-to-menu-btn { padding:4px 8px; font-size:.7rem; right:6px; }
-    .modal { padding:20px; max-height:95vh; border-radius:12px; }
-    .modal h2 { font-size:1.1rem; }
-    .form-row, .form-row-3 { grid-template-columns:1fr; }
-    .form-group input, .form-group textarea, .form-group select { font-size:16px; }
-    .detail-header h1 { font-size:1.3rem; }
-    .detail-meta { font-size:.8rem; gap:10px; }
-    .detail-section h3 { font-size:1rem; }
-    .detail-section ul li, .detail-section ol li { font-size:.85rem; }
-    .detail-actions { flex-wrap:wrap; }
-    .detail-actions .btn { font-size:.75rem; padding:5px 10px; }
-    .item-card { padding:14px; }
-    .item-card-top { flex-wrap:wrap; gap:8px; }
-    .item-card-top h3 { font-size:.95rem; }
-    .menu-day { padding:12px; }
-    .menu-meal { font-size:.85rem; gap:8px; }
-    .grocery-item { padding:8px 12px; font-size:.85rem; }
-    .suggest-input-row { flex-direction:column; gap:8px; }
-    .suggest-input-row input { width:100%; }
-    .tools-shop-item, .suggest-item, .spice-item, .staple-item { padding:10px 12px; font-size:.85rem; }
-    .filters { gap:6px; margin-bottom:14px; }
-    .filter-chip { padding:5px 12px; font-size:.75rem; }
-    .empty-state { padding:40px 16px; }
-    .empty-state svg { width:60px; height:60px; }
-    .empty-state h2 { font-size:1.1rem; }
-    .grocery-actions { flex-wrap:wrap; }
-    .btn-sm { padding:5px 10px; font-size:.75rem; }
-    .back-btn { font-size:.85rem; }
-    .emoji-picker { gap:4px; }
-    .emoji-opt { font-size:1.3rem; padding:3px 4px; }
-    .confirm-box { padding:20px; margin:0 16px; }
-    .suckit-box h1 { font-size:4rem; }
-  }
-  @media (max-width: 400px) {
-    nav .logo span, nav .logo { font-size:1rem; }
-    nav .search-box input { width:120px; }
-    .tab-btn { padding:8px 10px; font-size:.75rem; }
-    .card-img { width:42px; min-height:42px; font-size:1.1rem; }
-    .suckit-box h1 { font-size:3rem; }
-  }
-</style></head><body>');
+w.document.write('<html><head><title>Recipe Suggestions</title><style>body{font-family:Segoe UI,sans-serif;padding:20px}h2{margin-bottom:16px}li{padding:6px 0;font-size:14px;border-bottom:1px solid #eee}</head><body>');
 w.document.write('<h2>💡 Recipe Suggestions</h2><ol>');
 suggestions.sort((a,b)=>a.title.localeCompare(b.title)).forEach(s=>{w.document.write('<li>'+esc(s.title)+'</li>');});
 w.document.write('</ol><p style="color:#999;font-size:12px">Printed: '+new Date().toLocaleString()+'</p></body></html>');
@@ -950,68 +889,7 @@ w.document.close();w.print();}
 
 function printToolsShop(){
 var w=window.open('','','width=600,height=600');
-w.document.write('<html><head><title>Tools to Buy</title><style>body{font-family:Segoe UI,sans-serif;padding:20px}h2{margin-bottom:16px}li{padding:6px 0;font-size:14px;border-bottom:1px solid #eee}.cat{color:#999;font-size:12px;margin-left:8px}
-  /* MOBILE RESPONSIVE */
-  @media (max-width: 768px) {
-    nav { padding:0 12px; height:50px; flex-wrap:nowrap; }
-    nav .logo { font-size:1.1rem; }
-    nav .logo svg { width:22px; height:22px; }
-    nav .nav-right { gap:6px; }
-    nav .search-box input { width:160px; font-size:.8rem; padding:6px 10px 6px 30px; }
-    nav .btn, nav .nav-right .btn { padding:6px 12px; font-size:.8rem; }
-    .tab-bar { padding:0 8px; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
-    .tab-bar::-webkit-scrollbar { display:none; }
-    .tab-btn { padding:10px 14px; font-size:.8rem; white-space:nowrap; flex-shrink:0; }
-    .container { padding:14px; }
-    .section-header { flex-wrap:wrap; gap:8px; }
-    .section-header h2 { font-size:1.1rem; }
-    .recipe-card { flex-direction:row; }
-    .card-img { width:50px; min-height:50px; font-size:1.3rem; }
-    .card-body { padding:8px 10px; }
-    .card-body h3 { font-size:.85rem; }
-    .card-meta { font-size:.7rem; gap:8px; }
-    .card-tags .tag { font-size:.65rem; padding:2px 6px; }
-    .add-to-menu-btn { padding:4px 8px; font-size:.7rem; right:6px; }
-    .modal { padding:20px; max-height:95vh; border-radius:12px; }
-    .modal h2 { font-size:1.1rem; }
-    .form-row, .form-row-3 { grid-template-columns:1fr; }
-    .form-group input, .form-group textarea, .form-group select { font-size:16px; }
-    .detail-header h1 { font-size:1.3rem; }
-    .detail-meta { font-size:.8rem; gap:10px; }
-    .detail-section h3 { font-size:1rem; }
-    .detail-section ul li, .detail-section ol li { font-size:.85rem; }
-    .detail-actions { flex-wrap:wrap; }
-    .detail-actions .btn { font-size:.75rem; padding:5px 10px; }
-    .item-card { padding:14px; }
-    .item-card-top { flex-wrap:wrap; gap:8px; }
-    .item-card-top h3 { font-size:.95rem; }
-    .menu-day { padding:12px; }
-    .menu-meal { font-size:.85rem; gap:8px; }
-    .grocery-item { padding:8px 12px; font-size:.85rem; }
-    .suggest-input-row { flex-direction:column; gap:8px; }
-    .suggest-input-row input { width:100%; }
-    .tools-shop-item, .suggest-item, .spice-item, .staple-item { padding:10px 12px; font-size:.85rem; }
-    .filters { gap:6px; margin-bottom:14px; }
-    .filter-chip { padding:5px 12px; font-size:.75rem; }
-    .empty-state { padding:40px 16px; }
-    .empty-state svg { width:60px; height:60px; }
-    .empty-state h2 { font-size:1.1rem; }
-    .grocery-actions { flex-wrap:wrap; }
-    .btn-sm { padding:5px 10px; font-size:.75rem; }
-    .back-btn { font-size:.85rem; }
-    .emoji-picker { gap:4px; }
-    .emoji-opt { font-size:1.3rem; padding:3px 4px; }
-    .confirm-box { padding:20px; margin:0 16px; }
-    .suckit-box h1 { font-size:4rem; }
-  }
-  @media (max-width: 400px) {
-    nav .logo span, nav .logo { font-size:1rem; }
-    nav .search-box input { width:120px; }
-    .tab-btn { padding:8px 10px; font-size:.75rem; }
-    .card-img { width:42px; min-height:42px; font-size:1.1rem; }
-    .suckit-box h1 { font-size:3rem; }
-  }
-</style></head><body>');
+w.document.write('<html><head><title>Tools to Buy</title><style>body{font-family:Segoe UI,sans-serif;padding:20px}h2{margin-bottom:16px}li{padding:6px 0;font-size:14px;border-bottom:1px solid #eee}.cat{color:#999;font-size:12px;margin-left:8px}</head><body>');
 w.document.write('<h2>🛒 Tools to Buy</h2><ul style="list-style:none;padding:0">');
 toolsShopList.sort((a,b)=>a.name.localeCompare(b.name)).forEach(t=>{var q=encodeURIComponent(t.name+' best rated');w.document.write('<li>'+esc(t.name)+(t.category?' <span class="cat">('+esc(t.category)+')</span>':'')+' - <a href="https://www.amazon.com/s?k='+q+'&s=review-rank" target="_blank">Amazon</a></li>');});
 w.document.write('</ul><p style="color:#999;font-size:12px">Printed: '+new Date().toLocaleString()+'</p></body></html>');
