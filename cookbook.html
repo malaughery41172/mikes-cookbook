@@ -453,7 +453,8 @@
     <div class="form-group"><label>Icon</label><div class="emoji-picker" id="emojiPicker"></div></div>
     <div class="form-row">
       <div class="form-group"><label>Category *</label><select id="recipeCategory" required><option value="">Select...</option><option>Appetizer</option><option>Beverage</option><option>Breakfast</option><option>Dessert</option><option>Dinner</option><option>Lunch</option><option>Salad</option><option>Sauce</option><option>Side Dish</option><option>Snack</option><option>Soup</option><option>Other</option></select></div>
-      <div class="form-group"><label>Cuisine</label><input type="text" id="recipeCuisine" placeholder="e.g. Italian, Mexican"></div>
+      <div class="form-group"><label>Cuisine</label><input type="text" id="recipeCuisine" list="cuisineList" placeholder="Select or type new...">
+        <datalist id="cuisineList"></datalist></div>
     </div>
     <div class="form-row-3">
       <div class="form-group"><label>Prep Time (min)</label><input type="number" id="prepTime" min="0" placeholder="15"></div>
@@ -598,7 +599,7 @@ let skills=[{"id": "4227f725-be2a-4782-90af-fa29e9b6bfe3", "name": "Seasoning wi
 let activeToolFilter='All',toolsSearchQuery='',toolsShopList=[];
 let selectedEmoji='🥩',activeFilter='All',searchQuery='',currentTab='recipes';
 
-function init(){buildEmojiPicker();filterRemovedSuggestions();renderFilters();renderGrid();renderTools();renderToolsShop();renderSkills();renderSpices();renderStaples();renderWeeklyMenu();renderSuggestions();renderGrocery();
+function init(){buildEmojiPicker();buildCuisineList();buildCuisineList();filterRemovedSuggestions();renderFilters();renderGrid();renderTools();renderToolsShop();renderSkills();renderSpices();renderStaples();renderWeeklyMenu();renderSuggestions();renderGrocery();
 document.getElementById('searchInput').addEventListener('input',e=>{searchQuery=e.target.value.toLowerCase();renderGrid();});
 document.getElementById('toolsSearchInput').addEventListener('input',e=>{toolsSearchQuery=e.target.value.toLowerCase();renderTools();});
 document.getElementById('spicesSearchInput').addEventListener('input',e=>{spicesSearchQuery=e.target.value.toLowerCase();renderSpices();});
@@ -741,7 +742,7 @@ function closeReviewAndEdit(){
   pendingRecipe=null;
 }
 
-function confirmSaveRecipe(){
+function confirmSaveRecipe(){if(pendingRecipe&&pendingRecipe.cuisine)saveCuisineIfNew(pendingRecipe.cuisine);
   if(!pendingRecipe)return;
   var data=pendingRecipe;
   if(data._editIdx>=0&&data._editIdx!==undefined){recipes[data._editIdx]=data;toast('Recipe updated!');}
@@ -1218,6 +1219,31 @@ function filterRemovedSuggestions(){
   saveSuggestions();
 }
 
+var defaultCuisines=['American','Chinese','French','Indian','Italian','Japanese','Korean','Mexican','Southern','Thai'];
+var customCuisines=JSON.parse(localStorage.getItem('cookbook_custom_cuisines')||'[]');
+
+function getAllCuisines(){
+  var all=new Set(defaultCuisines.concat(customCuisines));
+  recipes.forEach(function(r){if(r.cuisine)all.add(r.cuisine);});
+  return Array.from(all).sort();
+}
+
+function buildCuisineList(){
+  var dl=document.getElementById('cuisineList');
+  if(!dl)return;
+  dl.innerHTML=getAllCuisines().map(function(c){return '<option value="'+esc(c)+'">';}).join('');
+}
+
+function saveCuisineIfNew(cuisine){
+  if(!cuisine)return;
+  var all=getAllCuisines();
+  if(!all.some(function(c){return c.toLowerCase()===cuisine.toLowerCase();})){
+    customCuisines.push(cuisine);
+    localStorage.setItem('cookbook_custom_cuisines',JSON.stringify(customCuisines));
+    buildCuisineList();
+  }
+}
+
 init();
 
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
@@ -1229,7 +1255,7 @@ fetch('recipes.json?t='+Date.now()).then(r=>r.json()).then(data=>{
   if(data.staples)staples=data.staples;
   if(data.skills)skills=data.skills;
   if(data.suggestions)suggestions=data.suggestions;
-  filterRemovedSuggestions();renderFilters();renderGrid();renderTools();renderToolsShop();renderSkills();renderSpices();renderStaples();renderWeeklyMenu();renderSuggestions();renderGrocery();
+  buildCuisineList();filterRemovedSuggestions();renderFilters();renderGrid();renderTools();renderToolsShop();renderSkills();renderSpices();renderStaples();renderWeeklyMenu();renderSuggestions();renderGrocery();
 }).catch(()=>{});
 </script>
 
