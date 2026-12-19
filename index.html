@@ -427,13 +427,6 @@
 </div>
 
 <div class="tab-panel" id="panel-feedback">
-  <div class="container">
-    <div class="section-header"><h2 class="hd-feedback">&#128172; Feedback</h2></div>
-    <div class="form-group"><label>We value your feedback!</label>
-      <textarea id="feedbackText" placeholder="Tell us what you think..." style="min-height:200px"></textarea>
-    </div>
-    <button class="btn btn-feedback" onclick="submitFeedback()">Submit Feedback</button>
-  </div>
 </div>
 
 <!-- RECIPE MODAL -->
@@ -600,6 +593,7 @@ else if(tab==='staples'){btn.textContent='';btn.style.display='none';sw.style.di
 else if(tab==='toolshop'){btn.textContent='';btn.style.display='none';sw.style.display='none';}
 else if(tab==='suggestions'){btn.textContent='';btn.style.display='none';sw.style.display='none';}
 else if(tab==='grocery'){btn.textContent='';btn.style.display='none';sw.style.display='none';}
+else if(tab==='feedback'){btn.textContent='';btn.style.display='none';sw.style.display='none';document.getElementById('suckitOverlay').classList.add('open');}
 else{btn.textContent='';btn.style.display='none';sw.style.display='none';}}
 
 function saveRecipes(){}
