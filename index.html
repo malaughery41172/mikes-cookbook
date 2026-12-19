@@ -743,6 +743,7 @@ function closeReviewAndEdit(){
 }
 
 function confirmSaveRecipe(){if(pendingRecipe&&pendingRecipe.cuisine)saveCuisineIfNew(pendingRecipe.cuisine);
+  if(pendingRecipe){var pName=pendingRecipe.name.toLowerCase();suggestions=suggestions.filter(function(s){return s.title.toLowerCase()!==pName;});saveSuggestions();renderSuggestions();}
   if(!pendingRecipe)return;
   var data=pendingRecipe;
   if(data._editIdx>=0&&data._editIdx!==undefined){recipes[data._editIdx]=data;toast('Recipe updated!');}
