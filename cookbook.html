@@ -977,7 +977,8 @@ function esc(s){const d=document.createElement('div');d.textContent=s;return d.i
 
 
 // === GROCERY LIST ===
-let groceryList=[];
+let groceryList=(function(){try{return JSON.parse(localStorage.getItem('cookbook_grocery_v2')||'[]');}catch(e){return [];}})();
+function saveGroceryList(){try{localStorage.setItem('cookbook_grocery_v2',JSON.stringify(groceryList));}catch(e){}}
 let prepareRecipeId=null;
 
 function parseQty(raw){
@@ -1100,7 +1101,7 @@ function addSelectedToGrocery(){
   switchTab('recipes');
 }
 
-function renderGrocery(){const items=document.getElementById('groceryItems'),empty=document.getElementById('groceryEmpty'),acts=document.getElementById('groceryActions'),sources=document.getElementById('grocerySources'),prog=document.getElementById('groceryProgress');
+function renderGrocery(){saveGroceryList();const items=document.getElementById('groceryItems'),empty=document.getElementById('groceryEmpty'),acts=document.getElementById('groceryActions'),sources=document.getElementById('grocerySources'),prog=document.getElementById('groceryProgress');
 document.getElementById('groceryCount').textContent=groceryList.length+' item'+(groceryList.length!==1?'s':'');
 if(groceryList.length===0){items.innerHTML='';sources.innerHTML='';prog.innerHTML='';acts.style.display='none';empty.style.display='block';return;}
 acts.style.display='flex';empty.style.display='none';
@@ -1690,7 +1691,7 @@ init();
 
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
 
-var APP_BUILD='20261219200557';
+var APP_BUILD='20261220125925';
 var sharedStamp='', lastSharedText='';
 function renderAllShared(){buildCuisineList();mergeLocalData();filterRemovedSuggestions();renderFilters();renderGrid();renderTools();renderToolsShop();renderSkills();renderSpices();renderStaples();renderWeeklyMenu();renderSuggestions();renderGrocery();}
 function applyShared(data){
@@ -1715,13 +1716,13 @@ function syncShared(first){
   });
 }
 function checkAppUpdate(){
-  if(anyModalOpen())return;
+  if(anyModalOpen()||currentTab==='grocery')return;
   fetch('index.html?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(h){
     var m=h.match(/var APP_BUILD='(\d+)'/);
     if(m&&m[1]!==APP_BUILD&&!anyModalOpen()){toast('Updating app...');setTimeout(function(){location.reload();},800);}
   }).catch(function(){});
 }
-function autoSync(){if(document.visibilityState!=='visible')return;syncShared(false).catch(function(){});checkAppUpdate();}
+function autoSync(e){if(document.visibilityState!=='visible')return;syncShared(false).catch(function(){});if(e&&e.type==='visibilitychange')checkAppUpdate();}
 syncShared(true).catch(function(){renderAllShared();});
 document.addEventListener('visibilitychange',autoSync);
 window.addEventListener('focus',autoSync);
