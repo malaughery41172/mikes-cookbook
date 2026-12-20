@@ -1,6 +1,31 @@
 {
   "recipes": [
     {
+      "id": "dc2e7f73-20f7-44d8-a900-5df4fbf0608c",
+      "name": "Pork ribs",
+      "emoji": "🥓",
+      "category": "Dinner",
+      "cuisine": "American",
+      "prepTime": "30",
+      "cookTime": "240",
+      "servings": "2",
+      "ingredients": [
+        "1 rack of baby back pork ribs",
+        "Butter",
+        "Spray bottle of apple cider vinegar",
+        "Aluminum foil",
+        "BBQ rub of choice",
+        "Optional brown sugar",
+        "Optional yellow mustard slather",
+        "Optional Rib Candy glaze"
+      ],
+      "instructions": "Preparation of the rack is the key to this recipe.  First, picking them.  When you look at a rack you are looking for bones that are as straight as possible.  If there is a membrane on the underside remove it.  Gloves and a paper towel help.  Trim any unnecessary fat off the top and square the ribs up.  I take the last one of the big end and the last maybe 2 of the small end.  Next, take your thumb and run it along the vein on the underside next to each bone.  You will get a drop of blood out of most of them.\nIf you choose, and I really do recommend holding your breath and doing this, slather them with good old fashioned, disgusting, yellow mustard.\nApply a liberal amount of rub of your choice on all sides.  You will know you have enough when you can no longer see the mustard.\nPut them on a sheet tray with a rack so the air can get all the way around and dry brine them uncovered in the refrigerator overnight.  You can leave them to brine for another couple days if you want.\nTo wrap: pull off two sheets of heavy duty foil.  Put about 4 pats of butter on the foil, add the brown sugar and a drizzle of rib candy if you are using it.  Use this opportunity to add rub where necessary.  Put the ribs meat side toward the butter (down) and wrap tightly with the foil.  Wrap in such a way that they are easy to open for temping purposes.  Return to heat, meat side down in the foil.\nUnwrap and carefully transfer to a wire rack, trying not to break them.  Again, top up the rub wherever it needs it.\nTake them out about an hour before you start the cook.\nSet your smoker to your desired temp. Anywhere from 225F to 275F. Hotter is faster but colder gets more smoke.\nYou will see things like the 3-2-1 method and any number of shortcuts.  Those are all crap.  Always cook by temp so get an instant read thermometer.\nCook them meat side up.  I cannot give you times because I do not know your cooking temp, so when the meat between the bones reaches ~170F, pull them for the wrap.  Spritz with cider vinegar whenever they start to look dry.\nWhen the meat between the bones reads between 195F and 202F pull them off the heat.  They should be probe tender at this point.  You can overcook ribs so be careful with this step.  No way to explain it until you do it a few times and get the feel for it.\nReturn to the smoker and brush with BBQ sauce, if desired.  You should have the sauce in a little pan on the heat already so it brushes easily.  If you are going for presentation, drizzle instead of brush on the sauce.  You will want about 10 minutes on the heat to tack up the sauce.  You can put sauce on more than once if you want it thicker,\nRemove from heat, tent and rest down to ~140F.  Serve immediately.",
+      "notes": "When you put them on the smoker remember when they come off they will look the same shape as when they went on.  So take some care to square them up and maybe squeeze them together a little bit.  Wehn carving, doing it from the bone side makes it easier because you can see where you are going.",
+      "tags": [],
+      "favorite": false,
+      "created": "2026-12-20T20:42:33.130Z"
+    },
+    {
       "id": "de8afb21-1e8f-4a06-b1b6-f2564992217e",
       "name": "Beef jerky",
       "emoji": "🥩",
@@ -1689,13 +1714,13 @@
   ],
   "skills": [
     {
-      "id": "4227f725-be2a-4782-90af-fa29e9b6bfe3",
-      "name": "Seasoning with salt",
+      "id": "71af31e5-428f-40d9-a745-a51f6f20382c",
+      "name": "Butchering Poultry",
       "difficulty": "Intermediate",
-      "description": "I made this intermediate because it takes a little practice",
-      "howTo": "Salt makes things taste better.  If used too liberally, salt also makes things taste like salt.  Most cooks use too little salt.  The trick I use is to keep adding it as I cook a little at a time until I think the dish has gotten as tasty as it can get without just tasting like salt.  Every palate is different so again, practice.",
-      "tips": "",
-      "created": "2026-12-01T01:01:17.502Z"
+      "description": "How to break down a chicken",
+      "howTo": "Start by thawing the chicken and patting it dry with paper towels.  Grab a boning knife.\n\nTo spatchcock, cut down from the top on either side of the spine until you meet resistance.  Then cut up from the tail until you meet resistance.  The tail side will be stopped at the hip joint and you can cut around it.  Once there you can continue in either direction, up or down, working through the ribs and joints until the spine is free.  Fip the bird over and press down on the breast to crack it so it lays flat.\n\nTo quarter, cut between the breast and thigh, staying as close to the spine as you can so you don't leave the oyster on the back of the bird until you reach the hip ball joint.  Cut around it and then stay as close as you can to the back as you work out to leave as little meat on the backbone as possible.  Repeat on the other thigh.  Place the breast meat side down and cut right through the middle of the breastbone.  This takes pressure and the wishbone will give you resistance.  Sometimes a butcher knife is required for some heft.",
+      "tips": "Take your time.",
+      "created": "2026-12-20T02:29:06.178Z"
     },
     {
       "id": "8c7f4ea3-b301-413e-8d53-0613b59c480c",
@@ -1705,6 +1730,15 @@
       "howTo": "Cook your food.  As you do the food will naturally brown and bits called fond will stick to the bottom of the pan.  With the pan still at temperature slash a small amount of liquid (water, stock, wine, bourbon) into the pan.  It will immediately bubble.  use the steam to scrape the fond off the bottom of the pan.  This fond will make your food taste better and make cleaning the pan easier.",
       "tips": "",
       "created": "2026-11-29T18:06:05.660Z"
+    },
+    {
+      "id": "130cc12d-bedc-486d-849d-1ea9d2814771",
+      "name": "Dry brining anything",
+      "difficulty": "Beginner",
+      "description": "Makes meat taste better",
+      "howTo": "Dry the meat with paper towels.  Season liberally with kosher salt.  Put meat on a tray with a rack so air can get all the way around.  store in the fridge until you need it.  Up to a couple days is fine.",
+      "tips": "",
+      "created": "2026-12-20T02:34:48.867Z"
     },
     {
       "id": "324ffdc5-1edd-41d7-b8f3-147efb943e9e",
@@ -1725,6 +1759,24 @@
       "created": "2026-11-29T17:48:54.505Z"
     },
     {
+      "id": "4227f725-be2a-4782-90af-fa29e9b6bfe3",
+      "name": "Seasoning with salt",
+      "difficulty": "Intermediate",
+      "description": "I made this intermediate because it takes a little practice",
+      "howTo": "Salt makes things taste better.  If used too liberally, salt also makes things taste like salt.  Most cooks use too little salt.  The trick I use is to keep adding it as I cook a little at a time until I think the dish has gotten as tasty as it can get without just tasting like salt.  Every palate is different so again, practice.",
+      "tips": "",
+      "created": "2026-12-01T01:01:17.502Z"
+    },
+    {
+      "id": "6a0dfa1e-f514-4242-b28e-89df54a6495c",
+      "name": "Wet brining poultry",
+      "difficulty": "Beginner",
+      "description": "Makes chicken and turkey juicy",
+      "howTo": "Mix the brine.  A brine is salt, water, spices (maybe a little sugar but unnecessary.)  Bring ingredients to a boil with about half as much as you need.  Go with enough salt to double the water and have it not get too diluted.  This is a feel thing for me.  Once boiling and all is dissolved, remove from heat and add ice just until the ice stops melting.  Submerge bird overnight and then pat dry and continue cooking.",
+      "tips": "For bigger birds like turkeys, inject the brine directly into the larger meat muscles while brining.",
+      "created": "2026-12-20T02:33:11.560Z"
+    },
+    {
       "id": "12a8af10-34e1-44a1-8d26-1d491aaa5e23",
       "name": "Wielding a knife",
       "difficulty": "Intermediate",
@@ -1743,8 +1795,6 @@
       "created": "2026-11-29T18:14:15.966Z"
     }
   ],
-  "version": "1.0.5",
-  "lastUpdated": "2026-12-20T01:44:00.000Z",
   "suggestions": [
     {
       "id": "63eb1ef2-a579-4e1e-bfac-b3eedfde254f",
@@ -1778,5 +1828,7 @@
       "id": "45912f07-a8d0-4a49-aea5-b594a9e0f156",
       "title": "Summer sausage"
     }
-  ]
+  ],
+  "version": "auto",
+  "lastUpdated": "2026-12-20T20:55:54.210Z"
 }
