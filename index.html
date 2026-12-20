@@ -1536,9 +1536,21 @@ function openTokenModal(reason){
 }
 function closeTokenModal(){document.getElementById('tokenModal').classList.remove('open');if(window._ghCallback){toast('Not saved yet. Your recipe is kept on this phone. Tap Retry when ready.');renderPendingBanner();}}
 function testGHToken(token){
-  return fetch('https://api.github.com/repos/'+GH_REPO,{headers:{'Authorization':'token '+token,'Accept':'application/vnd.github+json'}}).then(function(r){
+  var H={'Authorization':'token '+token,'Accept':'application/vnd.github+json'};
+  return fetch('https://api.github.com/user',{headers:H}).then(function(r){
     if(r.status===401)throw new Error('GitHub says this key is not valid. Make sure you copied the whole key, and that you did not regenerate it afterward.');
-    return r.json().then(function(j){if(!j.permissions||!j.permissions.push)throw new Error('This key works but cannot save. Make a new one with the public_repo box checked (the pre-filled link does this).');return true;});
+    var scopes=r.headers.get('x-oauth-scopes');
+    return r.json().then(function(u){
+      var owner=GH_REPO.split('/')[0];
+      if(u.login&&u.login.toLowerCase()!==owner.toLowerCase())throw new Error('This key belongs to the GitHub account "'+u.login+'". Sign in to GitHub as '+owner+' and make the key there.');
+      if(/^github_pat_/.test(token)){
+        return fetch('https://api.github.com/repos/'+GH_REPO,{headers:H}).then(function(r2){return r2.json();}).then(function(j){
+          if(!j.permissions||!j.permissions.push)throw new Error('This is a fine-grained key (starts with github_pat_) that can only read. Easiest fix: make a new key with the "Open GitHub (pre-filled)" link above. It makes a classic key that starts with ghp_.');
+          return true;});
+      }
+      if(scopes!==null&&!/(^|,\s*)(public_repo|repo)(\s*,|$)/.test(scopes))throw new Error('This key is missing the public_repo checkbox (it has: '+(scopes||'nothing checked')+'). Make a new key with the "Open GitHub (pre-filled)" link above and leave the public_repo box checked.');
+      return true;
+    });
   },function(){throw new Error('Could not reach GitHub. Check your connection.');});
 }
 function saveGHToken(){
@@ -1802,7 +1814,7 @@ init();
 
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
 
-var APP_BUILD='20261220141811';
+var APP_BUILD='20261220144646';
 var sharedStamp='', lastSharedText='';
 function renderAllShared(){buildCuisineList();mergeLocalData();filterRemovedSuggestions();renderFilters();renderGrid();renderTools();renderToolsShop();renderSkills();renderSpices();renderStaples();renderWeeklyMenu();renderSuggestions();renderGrocery();}
 function applyShared(data){
