@@ -13,13 +13,13 @@
         "2 eggs",
         "1 1/2 cups milk (whole is preferred)",
         "4 tbsp unsalted butter, melted",
+        "1/2 tsp vanilla extract",
         "2 cups AP flour",
         "1 tsp salt",
         "1 1/2 tsp baking powder",
         "1 tbsp sugar (or brown sugar)",
         "1/2 tsp cinnamon",
         "Maple syrup and optional powdered sugar for topping",
-        "1/2 tsp vanilla extract",
         "Optional fruit of choice (fresh preferred)"
       ],
       "instructions": "Mix and whisk dry ingredients in a bowl.\nAdd remaining wet ingredients to egg yolks and mix thoroughly.\nAdd wet ingredients (excluding egg whites) to dry ingredients and mix until there are no lumps.\nWith an immersion blender or in a stand mixer with whisk attachment, or with an electric hand mixer, whip egg whites until they are a méringue.  Stiff peaks is what you are after.\nGently fold whipped whites into batter until incorporated.\nAdd optional fruit to batter if desired.\nContinue until batter is gone.\nI generally don't use non-stick pans, but this is one recipe where I do.  Heat pan to medium heat and ladle 1/4 cup batter into pan.  Cook until slightly cooked around the top edges and bubbles form on top.  Flip and cook through.  Do not press down.  Let the pancake rise naturally.\nAs you cook, raise and lower the heat based on how dark they are getting.  I find\nSeparate egg yolks and egg whites into two bowls.  Reserve whites for later.  Make sure they are in a clean, dry bowl or this doesn't work.\nOnce cooked through, remove and put on a plate.  Rinse and repeat until you have a serving on a plate.\nServe each serving immediately with a pat of butter and syrup or powdered sugar (or both if you are feeling it.)",
@@ -1891,6 +1891,10 @@
       "title": "Red beans and rice"
     },
     {
+      "id": "78551b4e-7974-49d2-9c2b-226931ff7933",
+      "title": "salsa"
+    },
+    {
       "id": "7d0f244a-830f-440a-b67d-fd6cece450f0",
       "title": "Sausage"
     },
@@ -1904,5 +1908,5 @@
     }
   ],
   "version": "auto",
-  "lastUpdated": "2026-12-20T22:24:41.068Z"
+  "lastUpdated": "2026-12-20T23:10:33.342Z"
 }
