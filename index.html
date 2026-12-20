@@ -567,6 +567,20 @@ Bake at 400F for 15 minutes</div>
   <div class="form-actions"><button class="btn" onclick="saveGHToken()">Save Token</button></div>
 </div></div>
 
+
+<!-- SHARE MODAL -->
+<div class="modal-overlay" id="shareModal"><div class="modal" style="max-width:380px">
+  <button class="close-btn" onclick="document.getElementById('shareModal').classList.remove('open')">&times;</button>
+  <h2>Share Mike's Cookbook</h2>
+  <p style="color:var(--muted);font-size:.85rem;margin-bottom:14px;word-break:break-all">https://malaughery41172.github.io/mikes-cookbook/</p>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <button class="btn" onclick="shareVia('text')">💬 Text message</button>
+    <button class="btn" style="background:#3498db" onclick="shareVia('email')">✉️ Email</button>
+    <button class="btn" style="background:#27ae60" onclick="shareVia('copy')">📋 Copy link</button>
+    <button class="btn" style="background:#7f8c8d" onclick="shareVia('more')" id="shareMoreBtn">📤 More options</button>
+  </div>
+</div></div>
+
 <!-- PREPARE MODAL -->
 <div class="modal-overlay" id="prepareModal"><div class="modal">
   <button class="close-btn" onclick="closePrepareModal()">&times;</button>
@@ -613,7 +627,7 @@ let skills=[{"id": "4227f725-be2a-4782-90af-fa29e9b6bfe3", "name": "Seasoning wi
 let activeToolFilter='All',toolsSearchQuery='',toolsShopList=[];
 let selectedEmoji='🥩',activeFilter='All',searchQuery='',currentTab='recipes';
 
-function init(){buildEmojiPicker();buildCuisineList();buildCuisineList();filterRemovedSuggestions();renderFilters();renderGrid();renderTools();renderToolsShop();renderSkills();renderSpices();renderStaples();renderWeeklyMenu();renderSuggestions();renderGrocery();
+function init(){if(!navigator.share){var smb=document.getElementById('shareMoreBtn');if(smb)smb.style.display='none';}buildEmojiPicker();buildCuisineList();buildCuisineList();filterRemovedSuggestions();renderFilters();renderGrid();renderTools();renderToolsShop();renderSkills();renderSpices();renderStaples();renderWeeklyMenu();renderSuggestions();renderGrocery();
 document.getElementById('searchInput').addEventListener('input',e=>{searchQuery=e.target.value.toLowerCase();renderGrid();});
 document.getElementById('toolsSearchInput').addEventListener('input',e=>{toolsSearchQuery=e.target.value.toLowerCase();renderTools();});
 document.getElementById('spicesSearchInput').addEventListener('input',e=>{spicesSearchQuery=e.target.value.toLowerCase();renderSpices();});
@@ -1210,15 +1224,15 @@ function createFromSuggestion(suggId){
   document.getElementById('recipeName').value=s.title;
 }
 
-function shareApp(){
-  var url=window.location.href;
-  var text="Check out Mike's Cookbook! ";
-  if(navigator.share){
-    navigator.share({title:"Mike's Cookbook",text:text,url:url}).catch(function(){});
-  } else {
-    navigator.clipboard.writeText(url).then(function(){toast('Link copied to clipboard!');}).catch(function(){
-      prompt('Share this link:',url);});
-  }
+var APP_URL='https://malaughery41172.github.io/mikes-cookbook/';
+function shareApp(){document.getElementById('shareModal').classList.add('open');}
+function shareVia(how){
+  var msg="Check out Mike's Cookbook! Open this link, then tap Share > Add to Home Screen: "+APP_URL;
+  if(how==='text'){var sep=/iPhone|iPad|Mac/.test(navigator.userAgent)?'&':'?';window.location.href='sms:'+sep+'body='+encodeURIComponent(msg);}
+  else if(how==='email'){window.location.href='mailto:?subject='+encodeURIComponent("Mike's Cookbook")+'&body='+encodeURIComponent(msg);}
+  else if(how==='copy'){(navigator.clipboard?navigator.clipboard.writeText(APP_URL):Promise.reject()).then(function(){toast('Link copied - paste it into a text');}).catch(function(){prompt('Copy this link:',APP_URL);});}
+  else if(how==='more'&&navigator.share){navigator.share({title:"Mike's Cookbook",text:msg,url:APP_URL}).catch(function(){});}
+  document.getElementById('shareModal').classList.remove('open');
 }
 
 function exportRecipes(){
