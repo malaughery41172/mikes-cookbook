@@ -1,6 +1,32 @@
 {
   "recipes": [
     {
+      "id": "616b3219-9665-49c8-a903-13507f820e91",
+      "name": "Carbonara",
+      "emoji": "🍝",
+      "category": "Dinner",
+      "cuisine": "Italian",
+      "prepTime": "30",
+      "cookTime": "30",
+      "servings": "",
+      "ingredients": [
+        "1/4 cup salty pork meat.  Guanciale, pancetta, bacon.  Really, any of these work.",
+        "1 medium onion, finely diced",
+        "2 cloves of garlic, finely diced or grated",
+        "Finely ground black pepper",
+        "Optional red chili flakes",
+        "Optional finely chopped green garnish (chives, basil, parsley, etc.)",
+        "5 egg yolks.",
+        "1/2 cup parmesan cheese, finely grated.  Alternatively, pecorino romano also works.",
+        "Enough homemade pasta for 4 servings.  Alternatively, dried pasta works just fine."
+      ],
+      "instructions": "Prep all the ingredients before starting.  This comes together fast.\nGrate the cheese. Dice the onion and garlic.  Dice the meat.  Get the (salted) pasta water started.\nTurn the heat up to medium high.  Add onion and sauté until soft.  Add garlic for the last 30 seconds. Turn heat down to low to keep warm.\nCombine egg yolks and cheese in a bowl and mix together.\nDrain pasta and add to a new bowl.\nTemper the egg and cheese mixture by drizzling pasta water into the mixture while continuously whisking.  You don't want scrambled eggs.  Once it is creamy it is ready.\nPut the onion, garlic and meat into the pasta.  Add the egg/cheese sauce into the bowl and mix with tongs until incorporated.  If it tightens up, add pasta water until it is a creamy texture.  This is the part that takes practice so keep at it.\nCook the diced meat over medium heat until rendered and crispy.  Remove meat but leave the rendered fat in the pan.\nCook pasta.  When the pasta is cooked reserve 2 cups of pasta water before draining.\nServe immediately.",
+      "notes": "This one is a tough one to explain strictly with words.  All I can say is when you get it right you know it and when you come up short you also know it.  This is up there with brisket in terms of practice makes perfect.",
+      "tags": [],
+      "favorite": false,
+      "created": "2026-12-20T21:33:49.649Z"
+    },
+    {
       "id": "f4be4360-0150-4013-87e2-10d0d8e4d192",
       "name": "The Original Rice Krispies Treats Recipe",
       "emoji": "🥞",
@@ -1821,10 +1847,6 @@
       "title": "Bratwurst"
     },
     {
-      "id": "c32d8ddd-c24b-48c9-a41b-e83cbd1aec2a",
-      "title": "Carbonara"
-    },
-    {
       "id": "ac454354-5b85-48f5-a366-57e4a9bdd5ed",
       "title": "Chicken salad"
     },
@@ -1846,5 +1868,5 @@
     }
   ],
   "version": "auto",
-  "lastUpdated": "2026-12-20T21:00:59.206Z"
+  "lastUpdated": "2026-12-20T21:33:54.923Z"
 }
