@@ -405,6 +405,14 @@
     body #stickyHeader nav #quickAddBtn{font-size:0 !important;width:40px;padding:0 !important;}
     body #stickyHeader nav #quickAddBtn::before{content:'⚡';font-size:1rem;}
   }
+
+  /* Phone: keep every popup below the clock/battery bar and inside the screen */
+  @media (max-width:768px){
+    .modal-overlay{align-items:flex-start !important;padding:calc(env(safe-area-inset-top, 0px) + 12px) 8px calc(env(safe-area-inset-bottom, 0px) + 12px) !important;}
+    .modal-overlay .modal{max-height:calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 24px) !important;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;margin:0 auto;}
+    .confirm-overlay{padding:calc(env(safe-area-inset-top, 0px) + 12px) 12px calc(env(safe-area-inset-bottom, 0px) + 12px);box-sizing:border-box;}
+    .modal .close-btn{position:sticky;top:0;float:right;z-index:5;background:var(--surface);border-radius:50%;}
+  }
 </style>
 </head>
 <body>
@@ -1745,7 +1753,7 @@ init();
 
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
 
-var APP_BUILD='20261220130428';
+var APP_BUILD='20261220132116';
 var sharedStamp='', lastSharedText='';
 function renderAllShared(){buildCuisineList();mergeLocalData();filterRemovedSuggestions();renderFilters();renderGrid();renderTools();renderToolsShop();renderSkills();renderSpices();renderStaples();renderWeeklyMenu();renderSuggestions();renderGrocery();}
 function applyShared(data){
