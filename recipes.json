@@ -1,6 +1,26 @@
 {
   "recipes": [
     {
+      "id": "f4be4360-0150-4013-87e2-10d0d8e4d192",
+      "name": "The Original Rice Krispies Treats Recipe",
+      "emoji": "🥞",
+      "category": "Dessert",
+      "cuisine": "American",
+      "prepTime": "30",
+      "cookTime": "",
+      "servings": "12",
+      "ingredients": [
+        "3 Tbsp Butter",
+        "6 Cups Kellogg's Rice Krispies cereal",
+        "40 large JET-PUFFED Marshmallows (OR 5 1/2 cups mini JET-PUFFED Marshmallows)"
+      ],
+      "instructions": "In large saucepan melt butter over low heat. Add marshmallows and stir until completely melted. Remove from heat.\nAdd Kellogg's Rice Krispies cereal. Stir until well coated.\nUsing buttered spatula or wax paper, evenly press mixture into 13 x 9 x 2-inch pan coated with cooking spray.\nCool. Cut. Decorate. Serve.",
+      "notes": "Source: Kellogg's Rice Krispies cereal box. Total time listed: 30 mins. Scan the QR code on the box for more recipes.",
+      "tags": [],
+      "favorite": false,
+      "created": "2026-12-20T21:00:55.854Z"
+    },
+    {
       "id": "dc2e7f73-20f7-44d8-a900-5df4fbf0608c",
       "name": "Pork ribs",
       "emoji": "🥓",
@@ -1809,10 +1829,6 @@
       "title": "Chicken salad"
     },
     {
-      "id": "7f60c4d7-f25d-4c24-8a8d-8c09bc9d4bff",
-      "title": "Pork ribs"
-    },
-    {
       "id": "0a729280-abd4-49c9-a1cb-68c4e0943a8b",
       "title": "Red beans and rice"
     },
@@ -1830,5 +1846,5 @@
     }
   ],
   "version": "auto",
-  "lastUpdated": "2026-12-20T20:55:54.210Z"
+  "lastUpdated": "2026-12-20T21:00:59.206Z"
 }
