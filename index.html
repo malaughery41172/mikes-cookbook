@@ -554,6 +554,17 @@ Bake at 400F for 15 minutes</div>
   </div>
 </div></div>
 
+
+<!-- GITHUB TOKEN MODAL -->
+<div class="modal-overlay" id="tokenModal"><div class="modal" style="max-width:500px">
+  <button class="close-btn" onclick="document.getElementById('tokenModal').classList.remove('open')">&times;</button>
+  <h2>&#128273; GitHub Setup</h2>
+  <p style="color:var(--muted);margin-bottom:12px;font-size:.9rem">To save recipes for all devices, enter a GitHub Personal Access Token with <strong>repo</strong> scope.</p>
+  <p style="color:var(--muted);margin-bottom:16px;font-size:.85rem">Go to <a href="https://github.com/settings/tokens/new" target="_blank" style="color:var(--accent)">github.com/settings/tokens/new</a> → check <strong>repo</strong> → Generate → copy the token here.</p>
+  <div class="form-group"><label>GitHub Token</label><input type="password" id="ghTokenInput" placeholder="ghp_..."></div>
+  <div class="form-actions"><button class="btn" onclick="saveGHToken()">Save Token</button></div>
+</div></div>
+
 <!-- PREPARE MODAL -->
 <div class="modal-overlay" id="prepareModal"><div class="modal">
   <button class="close-btn" onclick="closePrepareModal()">&times;</button>
@@ -625,7 +636,7 @@ else if(tab==='grocery'){btn.textContent='';btn.style.display='none';sw.style.di
 else if(tab==='feedback'){btn.textContent='';btn.style.display='none';sw.style.display='none';}
 else{btn.textContent='';btn.style.display='none';sw.style.display='none';}window.scrollTo(0,0);}
 
-function saveRecipes(){localStorage.setItem('cookbook_recipes',JSON.stringify(recipes));}
+function saveRecipes(){}
 function saveToolsData(){localStorage.setItem('cookbook_tools',JSON.stringify(tools));}
 function saveSkillsData(){localStorage.setItem('cookbook_skills',JSON.stringify(skills));}
 
@@ -746,15 +757,21 @@ function closeReviewAndEdit(){
   pendingRecipe=null;
 }
 
-function confirmSaveRecipe(){if(pendingRecipe&&pendingRecipe.cuisine)saveCuisineIfNew(pendingRecipe.cuisine);
-  if(pendingRecipe){var pName=pendingRecipe.name.toLowerCase();suggestions=suggestions.filter(function(s){return s.title.toLowerCase()!==pName;});saveSuggestions();renderSuggestions();}
+function confirmSaveRecipe(){
   if(!pendingRecipe)return;
+  if(pendingRecipe.cuisine)saveCuisineIfNew(pendingRecipe.cuisine);
+  var pName=pendingRecipe.name.toLowerCase();
+  suggestions=suggestions.filter(function(s){return s.title.toLowerCase()!==pName;});
+  saveSuggestions();renderSuggestions();
   var data=pendingRecipe;
-  if(data._editIdx>=0&&data._editIdx!==undefined){recipes[data._editIdx]=data;toast('Recipe updated!');}
-  else{recipes.unshift(data);toast('Recipe added!');}
+  if(data._editIdx>=0&&data._editIdx!==undefined){recipes[data._editIdx]=data;}
+  else{recipes.unshift(data);}
   delete data._editIdx;
-  saveRecipes();closeReviewModal();closeModal();renderFilters();renderGrid();
-  if(document.getElementById('detailView').style.display!=='none')viewRecipe(data.id);
+  pushToGitHub(function(){
+    toast('Recipe saved!');
+    closeReviewModal();closeModal();renderFilters();renderGrid();
+    if(document.getElementById('detailView').style.display!=='none')viewRecipe(data.id);
+  });
 }
 
 function renderToolsFilter(){
@@ -1281,6 +1298,44 @@ function mergeLocalData(){
   localSkills.forEach(function(ls){if(!skills.some(function(s){return s.id===ls.id||s.name.toLowerCase()===ls.name.toLowerCase();})){skills.push(ls);}});
   var localSuggestions=JSON.parse(localStorage.getItem('cookbook_suggestions')||'[]');
   localSuggestions.forEach(function(ls){if(!suggestions.some(function(s){return s.id===ls.id||s.title.toLowerCase()===ls.title.toLowerCase();})){suggestions.push(ls);}});
+}
+
+var GH_REPO='malaughery41172/mikes-cookbook';
+var GH_FILE='recipes.json';
+
+function getGHToken(){return localStorage.getItem('gh_token')||'';}
+
+function saveGHToken(){
+  var token=document.getElementById('ghTokenInput').value.trim();
+  if(!token){toast('Enter a token');return;}
+  localStorage.setItem('gh_token',token);
+  document.getElementById('tokenModal').classList.remove('open');
+  toast('Token saved!');
+  if(window._ghCallback){window._ghCallback();window._ghCallback=null;}
+}
+
+function pushToGitHub(callback){
+  var token=getGHToken();
+  if(!token){
+    window._ghCallback=function(){pushToGitHub(callback);};
+    document.getElementById('tokenModal').classList.add('open');
+    return;
+  }
+  toast('Saving to cloud...');
+  var shared={recipes:recipes,tools:tools,spices:spices,staples:staples,skills:skills,suggestions:suggestions,version:'auto',lastUpdated:new Date().toISOString()};
+  var newContent=btoa(unescape(encodeURIComponent(JSON.stringify(shared,null,2))));
+  fetch('https://api.github.com/repos/'+GH_REPO+'/contents/'+GH_FILE,{
+    headers:{'Authorization':'token '+token,'Accept':'application/vnd.github.v3+json'}
+  }).then(function(r){return r.json();}).then(function(file){
+    return fetch('https://api.github.com/repos/'+GH_REPO+'/contents/'+GH_FILE,{
+      method:'PUT',
+      headers:{'Authorization':'token '+token,'Content-Type':'application/json'},
+      body:JSON.stringify({message:'Update from app',content:newContent,sha:file.sha})
+    });
+  }).then(function(r){
+    if(r.ok){if(callback)callback();}
+    else{r.json().then(function(e){toast('Save failed: '+e.message);});}
+  }).catch(function(e){toast('Save failed: '+e.message);});
 }
 
 init();
