@@ -320,6 +320,7 @@
     <button class="btn" id="addBtn" onclick="openAddModal()">+ Add Recipe</button>
     <button class="btn" id="shareBtn" style="background:#3498db;padding:8px 12px" onclick="shareApp()" title="Share this app">🔗</button>
     <button class="btn" id="exportBtn" style="background:#27ae60;padding:8px 12px" onclick="exportRecipes()" title="Export recipes backup">💾</button>
+    <button class="btn" id="refreshBtn" style="background:#8e44ad;padding:8px 12px" onclick="forceRefresh()" title="Check for updates">🔄</button>
   </div>
 </nav>
 <div class="tab-bar">
@@ -622,7 +623,7 @@ else if(tab==='toolshop'){btn.textContent='';btn.style.display='none';sw.style.d
 else if(tab==='suggestions'){btn.textContent='';btn.style.display='none';sw.style.display='none';}
 else if(tab==='grocery'){btn.textContent='';btn.style.display='none';sw.style.display='none';}
 else if(tab==='feedback'){btn.textContent='';btn.style.display='none';sw.style.display='none';}
-else{btn.textContent='';btn.style.display='none';sw.style.display='none';}}
+else{btn.textContent='';btn.style.display='none';sw.style.display='none';}window.scrollTo(0,0);}
 
 function saveRecipes(){}
 function saveToolsData(){}
@@ -1243,6 +1244,21 @@ function saveCuisineIfNew(cuisine){
     localStorage.setItem('cookbook_custom_cuisines',JSON.stringify(customCuisines));
     buildCuisineList();
   }
+}
+
+function forceRefresh(){
+  if('serviceWorker' in navigator){
+    navigator.serviceWorker.getRegistrations().then(function(regs){
+      regs.forEach(function(r){r.unregister();});
+    });
+  }
+  if('caches' in window){
+    caches.keys().then(function(keys){
+      keys.forEach(function(k){caches.delete(k);});
+    });
+  }
+  toast('Updating...');
+  setTimeout(function(){window.location.reload(true);},500);
 }
 
 init();
