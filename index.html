@@ -379,6 +379,26 @@
   .tools-shop-item .shop-check{width:22px;height:22px;flex:0 0 auto;margin-right:10px;accent-color:#e67e22;cursor:pointer;}
   .tools-shop-item .shop-name{flex:1 1 auto;}
   .tools-shop-item.shop-done{opacity:.4;transition:opacity .4s;}
+
+  .cook-label{font-weight:700;margin:14px 0 8px;font-size:.95rem;}
+  .cook-days{display:flex;flex-wrap:wrap;gap:6px;}
+  .cook-day{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:18px;padding:7px 12px;font-size:.85rem;cursor:pointer;}
+  .cook-day.wkend{border-color:#1abc9c66;}
+  .cook-day.on{background:#1abc9c;border-color:#1abc9c;color:#fff;font-weight:700;}
+  .cook-day.wkend-all{border-style:dashed;}
+  .cook-ings{display:flex;flex-direction:column;gap:2px;max-height:38vh;overflow-y:auto;border:1px solid var(--border);border-radius:10px;padding:6px 10px;}
+  .cook-ing{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:.9rem;cursor:pointer;border-bottom:1px solid var(--border);}
+  .cook-ing:last-child{border-bottom:none;}
+  .cook-ing input{width:20px;height:20px;flex:0 0 auto;accent-color:#e67e22;}
+  #cookGoBtn:disabled{opacity:.5;}
+  .menu-toolbar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;}
+  .menu-day.tonight{border:2px solid #1abc9c;}
+  .menu-day-header{display:flex;justify-content:space-between;align-items:center;}
+  .menu-add{background:none;border:1px solid #1abc9c;color:#1abc9c;border-radius:14px;padding:3px 10px;font-size:.8rem;cursor:pointer;font-weight:600;}
+  .menu-meal .meal-name{cursor:pointer;text-decoration:underline;text-decoration-color:var(--border);}
+  .menu-meal .meal-done{background:#1abc9c;color:#fff;border:none;border-radius:50%;width:28px;height:28px;cursor:pointer;margin-left:auto;margin-right:6px;font-weight:700;}
+  .tonight-bar{gap:8px;flex-wrap:wrap;align-items:center;background:#1abc9c14;border:1px solid #1abc9c55;border-radius:10px;padding:8px 12px;margin-bottom:12px;font-weight:600;font-size:.9rem;}
+  .tonight-bar a{color:#138d75;cursor:pointer;text-decoration:underline;}
 </style>
 </head>
 <body>
@@ -397,7 +417,7 @@
 </nav>
 <div class="tab-bar">
   <button class="tab-btn active" data-tab="recipes" onclick="switchTab('recipes')"><span class="ti">&#127869;</span><span class="tl"> Recipes</span><span class="ts">Recipes</span></button>
-  <button class="tab-btn t-menu" data-tab="menu" onclick="switchTab('menu')"><span class="ti">&#128197;</span><span class="tl"> Weekly Menu</span><span class="ts">Menu</span></button>
+  <button class="tab-btn t-menu" data-tab="menu" onclick="switchTab('menu')"><span class="ti">&#128197;</span><span class="tl"> Menu</span><span class="ts">Menu</span></button>
   <button class="tab-btn t-spices" data-tab="spices" onclick="switchTab('spices')"><span class="ti">&#127798;&#65039;</span><span class="tl"> Essential Spices</span><span class="ts">Spices</span></button>
   <button class="tab-btn t-staples" data-tab="staples" onclick="switchTab('staples')"><span class="ti">&#128230;</span><span class="tl"> Staples</span><span class="ts">Staples</span></button>
   <button class="tab-btn t-grocery" data-tab="grocery" onclick="switchTab('grocery')"><span class="ti">&#128722;</span><span class="tl"> Grocery List</span><span class="ts">Grocery</span></button>
@@ -412,6 +432,7 @@
 <div class="tab-panel active" id="panel-recipes">
   <div class="container" id="mainView">
     <div class="section-header" style="margin-bottom:16px"><h2 style="color:var(--accent)">&#127869; Recipes</h2><span class="section-count" id="recipesCount">0 recipes</span></div>
+    <div id="tonightBar" class="tonight-bar" style="display:none"></div>
     <div class="filters" id="filterBar"></div>
     <div class="suggest-input-row" style="margin-bottom:20px"><input type="text" id="suggestInput" placeholder="Suggest a recipe title..." onkeydown="if(event.key==='Enter')addSuggestion()"><button class="btn btn-suggest" onclick="addSuggestion()">&#128161; Suggest</button></div>
     <div class="recipe-grid" id="recipeGrid"></div>
@@ -424,8 +445,7 @@
 </div>
 <div class="tab-panel" id="panel-menu">
   <div class="container">
-    <div class="section-header"><h2 style="color:#1abc9c">&#128197; Weekly Menu</h2>
-      <div style="display:flex;gap:10px"><button class="btn btn-sm btn-outline" onclick="clearWeeklyMenu()">Clear Menu</button></div>
+    <div class="section-header"><h2 style="color:#1abc9c">&#127869;&#65039; Menu</h2>
     </div>
     <div id="weeklyMenuList"></div>
   </div>
@@ -654,6 +674,18 @@ Bake at 400F for 15 minutes</div>
   </div>
 </div></div>
 
+
+<!-- COOK MODAL -->
+<div class="modal-overlay" id="cookModal"><div class="modal" style="max-width:520px">
+  <button class="close-btn" onclick="closeCook()">&times;</button>
+  <h2 id="cookTitle">🍽️ Cook</h2>
+  <div class="cook-label">When?</div>
+  <div id="cookDays" class="cook-days"></div>
+  <div class="cook-label" style="display:flex;justify-content:space-between;align-items:center">Need to buy anything? <span style="font-weight:400;font-size:.8rem"><a onclick="cookSelectAll(true)" style="color:var(--accent);cursor:pointer">All</a> · <a onclick="cookSelectAll(false)" style="color:var(--accent);cursor:pointer">None</a></span></div>
+  <div id="cookIngList" class="cook-ings"></div>
+  <div class="form-actions" style="margin-top:16px"><button class="btn btn-outline" onclick="closeCook()">Cancel</button><button class="btn btn-menu" id="cookGoBtn" onclick="confirmCook()">✅ Add</button></div>
+</div></div>
+
 <!-- PREPARE MODAL -->
 <div class="modal-overlay" id="prepareModal"><div class="modal">
   <button class="close-btn" onclick="closePrepareModal()">&times;</button>
@@ -700,7 +732,7 @@ let skills=[{"id": "4227f725-be2a-4782-90af-fa29e9b6bfe3", "name": "Seasoning wi
 let activeToolFilter='All',toolsSearchQuery='',toolsShopList=[];
 let selectedEmoji='🥩',activeFilter='All',searchQuery='',currentTab='recipes';
 
-function init(){if(!navigator.share){var smb=document.getElementById('shareMoreBtn');if(smb)smb.style.display='none';}buildEmojiPicker();buildCuisineList();buildCuisineList();filterRemovedSuggestions();renderFilters();renderGrid();renderTools();renderToolsShop();renderSkills();renderSpices();renderStaples();renderWeeklyMenu();renderSuggestions();renderGrocery();
+function init(){setTimeout(function(){renderWeeklyMenu();renderTonightBar();},0);if(!navigator.share){var smb=document.getElementById('shareMoreBtn');if(smb)smb.style.display='none';}buildEmojiPicker();buildCuisineList();buildCuisineList();filterRemovedSuggestions();renderFilters();renderGrid();renderTools();renderToolsShop();renderSkills();renderSpices();renderStaples();renderWeeklyMenu();renderSuggestions();renderGrocery();
 document.getElementById('searchInput').addEventListener('input',e=>{searchQuery=e.target.value.toLowerCase();if(currentTab!=='recipes'){var v=e.target.value;switchTab('recipes');e.target.value=v;searchQuery=v.toLowerCase();e.target.focus();}else if(document.getElementById('detailView').style.display!=='none'){backToGrid();}renderGrid();});
 document.getElementById('toolsSearchInput').addEventListener('input',e=>{toolsSearchQuery=e.target.value.toLowerCase();renderTools();});
 document.getElementById('spicesSearchInput').addEventListener('input',e=>{spicesSearchQuery=e.target.value.toLowerCase();renderSpices();});
@@ -748,14 +780,14 @@ grid.style.display='grid';empty.style.display='none';
 document.getElementById('recipesCount').textContent=recipes.length+' recipe'+(recipes.length!==1?'s':'');
 filtered.sort((a,b)=>a.name.localeCompare(b.name));
 grid.innerHTML=filtered.map(r=>{const total=(parseInt(r.prepTime)||0)+(parseInt(r.cookTime)||0),ff=r.favorite?'#e94560':'none',fs=r.favorite?'#e94560':'#fff';
-return '<div class="recipe-card" onclick="viewRecipe(\''+r.id+'\')"><div class="card-img">'+(r.emoji||'🍲')+'<button class="fav-btn" onclick="event.stopPropagation();toggleFav(\''+r.id+'\')"><svg viewBox="0 0 24 24" fill="'+ff+'" stroke="'+fs+'" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></button></div><div class="card-body"><h3>'+esc(r.name)+'</h3><div class="card-meta">'+(r.category?'<span>'+r.category+'</span>':'')+(total?'<span>⏱ '+total+' min</span>':'')+(r.servings?'<span>🍽 '+r.servings+' servings</span>':'')+'</div><div class="card-tags">'+(r.tags||[]).slice(0,4).map(t=>'<span class="tag">'+esc(t)+'</span>').join('')+'</div></div><button class="add-to-menu-btn" onclick="event.stopPropagation();addToMenuPrompt(\''+r.id+'\')">📅 + Menu</button></div>';}).join('');}
+return '<div class="recipe-card" onclick="viewRecipe(\''+r.id+'\')"><div class="card-img">'+(r.emoji||'🍲')+'<button class="fav-btn" onclick="event.stopPropagation();toggleFav(\''+r.id+'\')"><svg viewBox="0 0 24 24" fill="'+ff+'" stroke="'+fs+'" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></button></div><div class="card-body"><h3>'+esc(r.name)+'</h3><div class="card-meta">'+(r.category?'<span>'+r.category+'</span>':'')+(total?'<span>⏱ '+total+' min</span>':'')+(r.servings?'<span>🍽 '+r.servings+' servings</span>':'')+'</div><div class="card-tags">'+(r.tags||[]).slice(0,4).map(t=>'<span class="tag">'+esc(t)+'</span>').join('')+'</div></div><button class="add-to-menu-btn" onclick="event.stopPropagation();openCook(\''+r.id+'\')">🍽️ Cook</button></div>';}).join('');}
 
 function toggleFav(id){const r=recipes.find(x=>x.id===id);if(r){r.favorite=!r.favorite;saveRecipes();renderGrid();}}
 
 function viewRecipe(id){window.currentRecipeId=id;var _as=document.getElementById('appScroll');if(_as)setTimeout(function(){_as.scrollTop=0;},0);const r=recipes.find(x=>x.id===id);if(!r)return;
 document.getElementById('mainView').style.display='none';const dv=document.getElementById('detailView');dv.style.display='block';
 const total=(parseInt(r.prepTime)||0)+(parseInt(r.cookTime)||0),steps=r.instructions.split(/\r?\n/).filter(s=>s.trim());
-dv.innerHTML='<button class="back-btn" onclick="backToGrid()">\u2190 Back to recipes</button><div class="detail-header"><h1>'+(r.emoji||'🍲')+' '+esc(r.name)+'</h1><div class="detail-meta">'+(r.category?'<span>📂 '+r.category+'</span>':'')+(r.cuisine?'<span>🌍 '+esc(r.cuisine)+'</span>':'')+(r.prepTime?'<span>🔪 Prep: '+r.prepTime+' min</span>':'')+(r.cookTime?'<span>🔥 Cook: '+r.cookTime+' min</span>':'')+(total?'<span>⏱ Total: '+total+' min</span>':'')+(r.servings?'<span>🍽 Serves: '+r.servings+'</span>':'')+'</div><div class="detail-tags">'+(r.tags||[]).map(t=>'<span class="tag">'+esc(t)+'</span>').join('')+'</div><div class="detail-actions"><button class="btn btn-sm" onclick="openEditModal(\''+r.id+'\')">\u270F\uFE0F Edit</button><button class="btn btn-sm btn-outline" onclick="confirmDeleteItem(\'recipe\',\''+r.id+'\')">🗑 Delete</button><button class="btn btn-sm btn-grocery" onclick="prepareRecipe(\''+r.id+'\')">🛒 Prepare</button></div></div><div class="detail-section"><h3>Ingredients</h3><ul>'+(r.ingredients||[]).map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul></div><div class="detail-section"><h3>Instructions</h3><ol>'+steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol></div>'+(r.notes?'<div class="detail-section"><h3>Notes</h3><div class="notes-text">'+esc(r.notes)+'</div></div>':'');}
+dv.innerHTML='<button class="back-btn" onclick="backToGrid()">\u2190 Back to recipes</button><div class="detail-header"><h1>'+(r.emoji||'🍲')+' '+esc(r.name)+'</h1><div class="detail-meta">'+(r.category?'<span>📂 '+r.category+'</span>':'')+(r.cuisine?'<span>🌍 '+esc(r.cuisine)+'</span>':'')+(r.prepTime?'<span>🔪 Prep: '+r.prepTime+' min</span>':'')+(r.cookTime?'<span>🔥 Cook: '+r.cookTime+' min</span>':'')+(total?'<span>⏱ Total: '+total+' min</span>':'')+(r.servings?'<span>🍽 Serves: '+r.servings+'</span>':'')+'</div><div class="detail-tags">'+(r.tags||[]).map(t=>'<span class="tag">'+esc(t)+'</span>').join('')+'</div><div class="detail-actions"><button class="btn btn-sm" onclick="openEditModal(\''+r.id+'\')">\u270F\uFE0F Edit</button><button class="btn btn-sm btn-outline" onclick="confirmDeleteItem(\'recipe\',\''+r.id+'\')">🗑 Delete</button><button class="btn btn-sm btn-menu" onclick="openCook(\''+r.id+'\')">🍽️ Cook this</button><button class="btn btn-sm btn-grocery" onclick="prepareRecipe(\''+r.id+'\')">🛒 Prepare</button></div></div><div class="detail-section"><h3>Ingredients</h3><ul>'+(r.ingredients||[]).map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul></div><div class="detail-section"><h3>Instructions</h3><ol>'+steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol></div>'+(r.notes?'<div class="detail-section"><h3>Notes</h3><div class="notes-text">'+esc(r.notes)+'</div></div>':'');}
 
 function backToGrid(){document.getElementById('detailView').style.display='none';document.getElementById('mainView').style.display='block';renderFilters();renderGrid();}
 
@@ -1192,7 +1224,7 @@ const DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunda
 let weeklyMenu=JSON.parse(localStorage.getItem('cookbook_weekly_menu')||'{}');
 function saveMenuData(){localStorage.setItem('cookbook_weekly_menu',JSON.stringify(weeklyMenu));}
 
-function addToMenuPrompt(recipeId){
+function _old_addToMenuPrompt(recipeId){
 const r=recipes.find(x=>x.id===recipeId);if(!r)return;
 const html=DAYS.map((d,i)=>'<div style="padding:6px 0"><label style="cursor:pointer;display:flex;align-items:center;gap:10px"><input type="checkbox" id="menuday-'+i+'" style="width:18px;height:18px;accent-color:#1abc9c"> '+d+'</label></div>').join('');
 document.getElementById('prepareIngList').innerHTML=html;
@@ -1220,17 +1252,17 @@ document.querySelector('#prepareModal .form-actions').innerHTML='<button class="
 renderWeeklyMenu();
 toast('📅 '+r.name+' added to '+selectedDays.length+' day'+(selectedDays.length!==1?'s':'')+' + ingredients to grocery list!');}
 
-function renderWeeklyMenu(){
+function _old_renderWeeklyMenu(){
 const el=document.getElementById('weeklyMenuList');
 el.innerHTML=DAYS.map(day=>{
 const meals=weeklyMenu[day]||[];
 return '<div class="menu-day"><div class="menu-day-header"><span>'+day+'</span><span style="font-size:.8rem;color:var(--muted);font-weight:400">'+meals.length+' meal'+(meals.length!==1?'s':'')+'</span></div>'+(meals.length===0?'<div class="menu-empty-day">No meals planned</div>':meals.map(m=>'<div class="menu-meal"><span class="meal-emoji">'+m.emoji+'</span><span class="meal-name">'+esc(m.name)+'</span>'+(m.servings?'<span class="meal-meta">Serves '+m.servings+'</span>':'')+'<button class="meal-remove" onclick="removeFromMenu(\''+day+"','"+m.id+'\')">✖</button></div>').join(''))+'</div>';}).join('');}
 
-function removeFromMenu(day,recipeId){
+function _old_removeFromMenu(day,recipeId){
 if(weeklyMenu[day])weeklyMenu[day]=weeklyMenu[day].filter(m=>m.id!==recipeId);
 saveMenuData();renderWeeklyMenu();toast('Removed from '+day);}
 
-function clearWeeklyMenu(){weeklyMenu={};saveMenuData();renderWeeklyMenu();toast('Weekly menu cleared');}
+function _old_clearWeeklyMenu(){weeklyMenu={};saveMenuData();renderWeeklyMenu();toast('Weekly menu cleared');}
 
 
 function openQuickAdd(){document.getElementById('quickAddText').value='';document.getElementById('quickCategory').value='';document.getElementById('quickServings').value='';document.getElementById('quickAddModal').classList.add('open');setTimeout(()=>document.querySelector('#quickAddModal .modal').scrollTop=0,0);}
@@ -1453,11 +1485,98 @@ function handleImport(input){
   input.value='';
 }
 
+// ===== Cook / Menu planner (date-based) =====
+function _pad(n){return (n<10?'0':'')+n;}
+function dateKey(d){return d.getFullYear()+'-'+_pad(d.getMonth()+1)+'-'+_pad(d.getDate());}
+function keyToDate(k){var p=k.split('-');return new Date(+p[0],+p[1]-1,+p[2]);}
+function todayKey(){return dateKey(new Date());}
+function addDays(d,n){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()+n);return x;}
+function dayLabel(k){var t=todayKey(),tm=dateKey(addDays(new Date(),1));if(k===t)return 'Tonight';if(k===tm)return 'Tomorrow';return keyToDate(k).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});}
+var menuPlan=JSON.parse(localStorage.getItem('cookbook_menu_plan')||'null');
+(function migrateMenu(){
+  if(menuPlan)return;menuPlan={};
+  var old=JSON.parse(localStorage.getItem('cookbook_weekly_menu')||'{}');var now=new Date();
+  for(var i=0;i<7;i++){var d=addDays(now,i);var name=DAYS[(d.getDay()+6)%7];if(old[name]&&old[name].length)menuPlan[dateKey(d)]=old[name];}
+  saveMenuPlan();
+})();
+function pruneMenu(){var t=todayKey();Object.keys(menuPlan).forEach(function(k){if(k<t||!menuPlan[k]||!menuPlan[k].length)delete menuPlan[k];});}
+function saveMenuPlan(){localStorage.setItem('cookbook_menu_plan',JSON.stringify(menuPlan));}
+var cookRecipeId=null,cookDays={};
+function openCook(id){
+  var r=recipes.find(function(x){return x.id===id;});if(!r)return;cookRecipeId=id;cookDays={};cookDays[todayKey()]=true;
+  document.getElementById('cookTitle').textContent=(r.emoji||'🍽️')+' '+r.name;
+  renderCookDays();
+  document.getElementById('cookIngList').innerHTML=(r.ingredients||[]).map(function(ing,i){return '<label class="cook-ing"><input type="checkbox" data-ing="'+esc(ing).replace(/"/g,'&quot;')+'" onchange="updateCookBtn()"><span>'+esc(ing)+'</span></label>';}).join('')||'<p style="color:var(--muted)">No ingredients listed.</p>';
+  updateCookBtn();
+  document.getElementById('cookModal').classList.add('open');
+  setTimeout(function(){document.querySelector('#cookModal .modal').scrollTop=0;},0);
+}
+function addToMenuPrompt(id){openCook(id);}
+function renderCookDays(){
+  var now=new Date(),html='';
+  for(var i=0;i<7;i++){var d=addDays(now,i),k=dateKey(d),wk=(d.getDay()===0||d.getDay()===6);
+    var lbl=i===0?'Tonight':i===1?'Tomorrow':d.toLocaleDateString(undefined,{weekday:'short'})+' '+d.getDate();
+    html+='<button type="button" class="cook-day'+(cookDays[k]?' on':'')+(wk?' wkend':'')+'" onclick="toggleCookDay(\''+k+'\')">'+lbl+'</button>';}
+  html+='<button type="button" class="cook-day wkend-all" onclick="pickWeekend()">🗓️ This weekend</button>';
+  document.getElementById('cookDays').innerHTML=html;
+}
+function toggleCookDay(k){if(cookDays[k])delete cookDays[k];else cookDays[k]=true;renderCookDays();updateCookBtn();}
+function pickWeekend(){var now=new Date(),ks=[];for(var i=0;i<7;i++){var d=addDays(now,i);if(d.getDay()===6||d.getDay()===0)ks.push(dateKey(d));}
+  var allOn=ks.every(function(k){return cookDays[k];});cookDays={};if(!allOn)ks.forEach(function(k){cookDays[k]=true;});renderCookDays();updateCookBtn();}
+function cookSelectAll(v){document.querySelectorAll('#cookIngList input').forEach(function(cb){cb.checked=v;});updateCookBtn();}
+function updateCookBtn(){
+  var days=Object.keys(cookDays).sort(),n=document.querySelectorAll('#cookIngList input:checked').length;
+  var when=days.length===0?'':days.length===1?dayLabel(days[0]):days.length+' days';
+  var txt=days.length?('Add to '+when):(n?'':'Pick a day');
+  if(n)txt+=(txt?' + ':'')+n+' to grocery list';
+  if(!days.length&&n)txt='Add '+n+' to grocery list';
+  var b=document.getElementById('cookGoBtn');b.textContent='✅ '+txt;b.disabled=!days.length&&!n;
+}
+function confirmCook(){
+  var r=recipes.find(function(x){return x.id===cookRecipeId;});if(!r)return;
+  var days=Object.keys(cookDays).sort();
+  var items=[].slice.call(document.querySelectorAll('#cookIngList input:checked')).map(function(cb){return cb.getAttribute('data-ing');});
+  days.forEach(function(k){if(!menuPlan[k])menuPlan[k]=[];if(!menuPlan[k].some(function(m){return m.id===r.id;}))menuPlan[k].push({id:r.id,name:r.name,emoji:r.emoji||'🍲',servings:r.servings||''});});
+  saveMenuPlan();
+  if(items.length){mergeIntoGrocery(items);renderGrocery();}
+  document.getElementById('cookModal').classList.remove('open');
+  renderWeeklyMenu();renderTonightBar();
+  var msg=[];if(days.length)msg.push(r.name+' → '+(days.length===1?dayLabel(days[0]):days.length+' days'));if(items.length)msg.push(items.length+' item'+(items.length!==1?'s':'')+' to grocery list');
+  toast(msg.join(' · '));
+}
+function closeCook(){document.getElementById('cookModal').classList.remove('open');}
+var showFullWeek=false;
+function renderWeeklyMenu(){
+  pruneMenu();saveMenuPlan();
+  var el=document.getElementById('weeklyMenuList');if(!el)return;
+  var t=todayKey(),now=new Date(),keys=[];
+  if(showFullWeek){for(var i=0;i<7;i++)keys.push(dateKey(addDays(now,i)));}
+  else{keys=Object.keys(menuPlan).sort();if(keys.indexOf(t)<0)keys.unshift(t);}
+  var later=Object.keys(menuPlan).filter(function(k){return k>dateKey(addDays(now,6));}).sort();
+  if(showFullWeek)keys=keys.concat(later);
+  el.innerHTML='<div class="menu-toolbar"><button class="btn btn-sm btn-outline" onclick="showFullWeek=!showFullWeek;renderWeeklyMenu()">'+(showFullWeek?'Show planned only':'📅 Plan the week')+'</button>'+(Object.keys(menuPlan).length?'<button class="btn btn-sm btn-outline" onclick="clearWeeklyMenu()">Clear</button>':'')+'</div>'+
+  keys.map(function(k){var meals=menuPlan[k]||[],tonight=k===t;
+    return '<div class="menu-day'+(tonight?' tonight':'')+'"><div class="menu-day-header"><span>'+(tonight?'🌙 ':'')+dayLabel(k)+'</span><button class="menu-add" onclick="pickForDay(\''+k+'\')">+ Add</button></div>'+
+    (meals.length===0?'<div class="menu-empty-day">'+(tonight?'Nothing yet — tap <b>+ Add</b> or <b>🍽️ Cook</b> on any recipe':'Nothing planned')+'</div>':
+     meals.map(function(m){return '<div class="menu-meal"><span class="meal-emoji">'+m.emoji+'</span><span class="meal-name" onclick="openMenuRecipe(\''+m.id+'\')">'+esc(m.name)+'</span><button class="meal-done" title="Cooked it" onclick="removeFromMenu(\''+k+'\',\''+m.id+'\',true)">✓</button><button class="meal-remove" title="Remove" onclick="removeFromMenu(\''+k+'\',\''+m.id+'\')">✖</button></div>';}).join(''))+'</div>';}).join('');
+}
+function openMenuRecipe(id){switchTab('recipes');viewRecipe(id);}
+var pickDayKey=null;
+function pickForDay(k){pickDayKey=k;switchTab('recipes');toast('Tap 🍽️ Cook on a recipe for '+dayLabel(k));}
+var _openCook=openCook;openCook=function(id){_openCook(id);if(pickDayKey){cookDays={};cookDays[pickDayKey]=true;pickDayKey=null;renderCookDays();updateCookBtn();}};
+function removeFromMenu(k,id,cooked){if(menuPlan[k])menuPlan[k]=menuPlan[k].filter(function(m){return m.id!==id;});saveMenuPlan();renderWeeklyMenu();renderTonightBar();toast(cooked?'Nice! Marked as cooked':'Removed from '+dayLabel(k));}
+function clearWeeklyMenu(){menuPlan={};saveMenuPlan();renderWeeklyMenu();renderTonightBar();toast('Menu cleared');}
+function renderTonightBar(){
+  var bar=document.getElementById('tonightBar');if(!bar)return;var meals=menuPlan[todayKey()]||[];
+  if(!meals.length){bar.style.display='none';return;}
+  bar.style.display='flex';bar.innerHTML='<span>🌙 Tonight:</span>'+meals.map(function(m){return '<a onclick="viewRecipe(\''+m.id+'\')">'+m.emoji+' '+esc(m.name)+'</a>';}).join('');
+}
+
 init();
 
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
 
-var APP_BUILD='20261219195008';
+var APP_BUILD='20261219195459';
 var sharedStamp='', lastSharedText='';
 function renderAllShared(){buildCuisineList();mergeLocalData();filterRemovedSuggestions();renderFilters();renderGrid();renderTools();renderToolsShop();renderSkills();renderSpices();renderStaples();renderWeeklyMenu();renderSuggestions();renderGrocery();}
 function applyShared(data){
