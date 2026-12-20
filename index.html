@@ -748,7 +748,7 @@ return '<div class="recipe-card" onclick="viewRecipe(\''+r.id+'\')"><div class="
 
 function toggleFav(id){const r=recipes.find(x=>x.id===id);if(r){r.favorite=!r.favorite;saveRecipes();renderGrid();}}
 
-function viewRecipe(id){var _as=document.getElementById('appScroll');if(_as)setTimeout(function(){_as.scrollTop=0;},0);const r=recipes.find(x=>x.id===id);if(!r)return;
+function viewRecipe(id){window.currentRecipeId=id;var _as=document.getElementById('appScroll');if(_as)setTimeout(function(){_as.scrollTop=0;},0);const r=recipes.find(x=>x.id===id);if(!r)return;
 document.getElementById('mainView').style.display='none';const dv=document.getElementById('detailView');dv.style.display='block';
 const total=(parseInt(r.prepTime)||0)+(parseInt(r.cookTime)||0),steps=r.instructions.split(/\r?\n/).filter(s=>s.trim());
 dv.innerHTML='<button class="back-btn" onclick="backToGrid()">\u2190 Back to recipes</button><div class="detail-header"><h1>'+(r.emoji||'🍲')+' '+esc(r.name)+'</h1><div class="detail-meta">'+(r.category?'<span>📂 '+r.category+'</span>':'')+(r.cuisine?'<span>🌍 '+esc(r.cuisine)+'</span>':'')+(r.prepTime?'<span>🔪 Prep: '+r.prepTime+' min</span>':'')+(r.cookTime?'<span>🔥 Cook: '+r.cookTime+' min</span>':'')+(total?'<span>⏱ Total: '+total+' min</span>':'')+(r.servings?'<span>🍽 Serves: '+r.servings+'</span>':'')+'</div><div class="detail-tags">'+(r.tags||[]).map(t=>'<span class="tag">'+esc(t)+'</span>').join('')+'</div><div class="detail-actions"><button class="btn btn-sm" onclick="openEditModal(\''+r.id+'\')">\u270F\uFE0F Edit</button><button class="btn btn-sm btn-outline" onclick="confirmDeleteItem(\'recipe\',\''+r.id+'\')">🗑 Delete</button><button class="btn btn-sm btn-grocery" onclick="prepareRecipe(\''+r.id+'\')">🛒 Prepare</button></div></div><div class="detail-section"><h3>Ingredients</h3><ul>'+(r.ingredients||[]).map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul></div><div class="detail-section"><h3>Instructions</h3><ol>'+steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol></div>'+(r.notes?'<div class="detail-section"><h3>Notes</h3><div class="notes-text">'+esc(r.notes)+'</div></div>':'');}
@@ -1404,7 +1404,7 @@ function pushToGitHub(callback){
     return;
   }
   toast('Saving to cloud...');
-  var shared={recipes:recipes,tools:tools,spices:spices,staples:staples,skills:skills,suggestions:suggestions,version:'auto',lastUpdated:new Date().toISOString()};
+  var shared={recipes:recipes,tools:tools,spices:spices,staples:staples,skills:skills,suggestions:suggestions,version:'auto',lastUpdated:new Date().toISOString()};sharedStamp=shared.lastUpdated;
   var newContent=btoa(unescape(encodeURIComponent(JSON.stringify(shared,null,2))));
   fetch('https://api.github.com/repos/'+GH_REPO+'/contents/'+GH_FILE,{
     headers:{'Authorization':'token '+token,'Accept':'application/vnd.github.v3+json'}
@@ -1451,15 +1451,43 @@ init();
 
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
 
-fetch('recipes.json?t='+Date.now()).then(r=>r.json()).then(data=>{
-  if(data.recipes)recipes=data.recipes;
-  if(data.tools)tools=data.tools;
-  if(data.spices)spices=data.spices;
-  if(data.staples)staples=data.staples;
-  if(data.skills)skills=data.skills;
-  if(data.suggestions)suggestions=data.suggestions;
-  buildCuisineList();mergeLocalData();filterRemovedSuggestions();renderFilters();renderGrid();renderTools();renderToolsShop();renderSkills();renderSpices();renderStaples();renderWeeklyMenu();renderSuggestions();renderGrocery();
-}).catch(()=>{mergeLocalData();renderFilters();renderGrid();renderTools();renderToolsShop();renderSkills();renderSpices();renderStaples();renderWeeklyMenu();renderSuggestions();renderGrocery();});
+var APP_BUILD='20261219194318';
+var sharedStamp='', lastSharedText='';
+function renderAllShared(){buildCuisineList();mergeLocalData();filterRemovedSuggestions();renderFilters();renderGrid();renderTools();renderToolsShop();renderSkills();renderSpices();renderStaples();renderWeeklyMenu();renderSuggestions();renderGrocery();}
+function applyShared(data){
+  if(data.recipes)recipes=data.recipes;if(data.tools)tools=data.tools;if(data.spices)spices=data.spices;
+  if(data.staples)staples=data.staples;if(data.skills)skills=data.skills;if(data.suggestions)suggestions=data.suggestions;
+  renderAllShared();
+  var dv=document.getElementById('detailView');
+  if(dv&&dv.style.display!=='none'&&window.currentRecipeId&&recipes.some(function(r){return r.id===window.currentRecipeId;}))viewRecipe(window.currentRecipeId);
+}
+function anyModalOpen(){return !!document.querySelector('.modal-overlay.open');}
+// Auto-sync: pull shared recipes and app updates without the user tapping anything
+function syncShared(first){
+  return fetch('recipes.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(txt){
+    if(txt===lastSharedText)return;
+    var data=JSON.parse(txt);var stamp=data.lastUpdated||'';
+    if(!first&&stamp<sharedStamp)return; // CDN still serving an older copy than what this device just saved
+    var changed=!first&&lastSharedText!=='';
+    lastSharedText=txt;sharedStamp=stamp>sharedStamp?stamp:sharedStamp;
+    if(!first&&anyModalOpen()){setTimeout(function(){syncShared(false);},15000);lastSharedText='';return;}
+    applyShared(data);
+    if(changed)toast('Cookbook updated');
+  });
+}
+function checkAppUpdate(){
+  if(anyModalOpen())return;
+  fetch('index.html?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(h){
+    var m=h.match(/var APP_BUILD='(\d+)'/);
+    if(m&&m[1]!==APP_BUILD&&!anyModalOpen()){toast('Updating app...');setTimeout(function(){location.reload();},800);}
+  }).catch(function(){});
+}
+function autoSync(){if(document.visibilityState!=='visible')return;syncShared(false).catch(function(){});checkAppUpdate();}
+syncShared(true).catch(function(){renderAllShared();});
+document.addEventListener('visibilitychange',autoSync);
+window.addEventListener('focus',autoSync);
+window.addEventListener('online',autoSync);
+setInterval(autoSync,60000);
 </script>
 
 <div class="suckit-overlay" id="suckitOverlay" onclick="closeSuckit()">
