@@ -251,6 +251,31 @@
       "created": "2026-11-28T18:48:04.480Z"
     },
     {
+      "id": "31764d6d-c1b7-4d89-8c71-79d1335ac4eb",
+      "name": "Hunt camp beans",
+      "emoji": "🥫",
+      "category": "Side Dish",
+      "cuisine": "American",
+      "prepTime": "",
+      "cookTime": "",
+      "servings": "",
+      "ingredients": [
+        "2 cans pork and beans",
+        "1 medium onion, finely diced",
+        "1 garlic clove, finely diced or grated",
+        "1/4 cup light brown sugar",
+        "1 large squirt of BBQ sauce of your choice",
+        "1 small squirt of yellow or brown mustard",
+        "1 large dash of worcestershire",
+        "salt and pepper to taste"
+      ],
+      "instructions": "Mix all ingredients in a foil half pan.  Stir and cover with foil.\nBake at 275F until ready to serve.\nUncover for final hour of baking.\nRemove from oven, stir, and serve hot.",
+      "notes": "",
+      "tags": [],
+      "favorite": false,
+      "created": "2026-12-19T18:45:00.000Z"
+    },
+    {
       "id": "98316afe-0a79-4b85-a53e-e047a2f0b7c2",
       "name": "Mayo",
       "emoji": "🫙",
@@ -1732,10 +1757,6 @@
     {
       "id": "ac454354-5b85-48f5-a366-57e4a9bdd5ed",
       "title": "Chicken salad"
-    },
-    {
-      "id": "ff29704b-925e-4d8e-93d6-6a9ff45e1fec",
-      "title": "Hunt camp beans"
     },
     {
       "id": "7f60c4d7-f25d-4c24-8a8d-8c09bc9d4bff",
