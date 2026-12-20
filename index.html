@@ -344,6 +344,28 @@
 
   #stickyHeader{padding-top:env(safe-area-inset-top);}
   @media (max-width:768px){ nav .search-box{display:block !important;} }
+
+  .tab-btn .ts{display:none;}
+  /* ===== MOBILE APP SHELL: fixed header, only page content scrolls ===== */
+  @media (max-width:768px){
+    html,body{height:100%;overflow:hidden !important;margin:0;}
+    body{display:flex;flex-direction:column;height:100vh;height:100dvh;}
+    body #stickyHeader{flex:0 0 auto;position:relative !important;top:auto;z-index:150;padding-top:env(safe-area-inset-top);}
+    body #appScroll{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:env(safe-area-inset-bottom);}
+    body #stickyHeader nav{display:flex !important;flex-wrap:wrap !important;align-items:center;height:auto !important;padding:6px 8px !important;gap:6px !important;}
+    body #stickyHeader nav .nav-right{display:contents !important;}
+    body #stickyHeader nav .logo{order:0;flex:1 1 auto !important;font-size:1.05rem !important;}
+    body #stickyHeader nav .logo svg{width:20px;height:20px;}
+    body #stickyHeader nav #shareBtn,body #stickyHeader nav #exportBtn,body #stickyHeader nav #importBtn,body #stickyHeader nav #refreshBtn{order:1;flex:0 0 auto !important;width:36px;height:32px;padding:0 !important;font-size:.95rem !important;}
+    body #stickyHeader nav .search-box{order:2;flex:1 1 120px !important;display:block !important;}
+    body #stickyHeader nav .search-box input{width:100% !important;height:34px;box-sizing:border-box;font-size:16px !important;padding:4px 8px 4px 30px !important;}
+    body #stickyHeader nav #addBtn,body #stickyHeader nav #quickAddBtn{order:3;flex:0 0 auto !important;height:34px;padding:0 10px !important;font-size:.8rem !important;margin:0 !important;white-space:nowrap;}
+    body #stickyHeader .tab-bar{display:grid !important;grid-template-columns:repeat(5,1fr);gap:0 !important;padding:0 2px !important;overflow:visible !important;}
+    body #stickyHeader .tab-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 2px !important;font-size:.68rem !important;line-height:1.1;border-bottom-width:3px;min-width:0;}
+    body #stickyHeader .tab-btn .ti{font-size:1.05rem;line-height:1.2;}
+    body #stickyHeader .tab-btn .tl{display:none;}
+    body #stickyHeader .tab-btn .ts{display:block;white-space:nowrap;}
+  }
 </style>
 </head>
 <body>
@@ -361,18 +383,19 @@
   </div>
 </nav>
 <div class="tab-bar">
-  <button class="tab-btn active" data-tab="recipes" onclick="switchTab('recipes')">&#127869; Recipes</button>
-  <button class="tab-btn t-menu" data-tab="menu" onclick="switchTab('menu')">&#128197; Weekly Menu</button>
-  <button class="tab-btn t-spices" data-tab="spices" onclick="switchTab('spices')">&#127798;&#65039; Essential Spices</button>
-  <button class="tab-btn t-staples" data-tab="staples" onclick="switchTab('staples')">&#128230; Staples</button>
-  <button class="tab-btn t-grocery" data-tab="grocery" onclick="switchTab('grocery')">&#128722; Grocery List</button>
-  <button class="tab-btn t-tools" data-tab="tools" onclick="switchTab('tools')">&#128295; Kitchen Tools</button>
-  <button class="tab-btn t-toolshop" data-tab="toolshop" onclick="switchTab('toolshop')">&#128736; Tools to Buy</button>
-  <button class="tab-btn t-skills" data-tab="skills" onclick="switchTab('skills')">&#129489;&#8205;&#127859; Kitchen Skills</button>
-  <button class="tab-btn t-suggest" data-tab="suggestions" onclick="switchTab('suggestions')">&#128161; Suggested Recipes</button>
-  <button class="tab-btn t-feedback" data-tab="feedback" onclick="switchTab('feedback')">&#128172; Feedback</button>
+  <button class="tab-btn active" data-tab="recipes" onclick="switchTab('recipes')"><span class="ti">&#127869;</span><span class="tl"> Recipes</span><span class="ts">Recipes</span></button>
+  <button class="tab-btn t-menu" data-tab="menu" onclick="switchTab('menu')"><span class="ti">&#128197;</span><span class="tl"> Weekly Menu</span><span class="ts">Menu</span></button>
+  <button class="tab-btn t-spices" data-tab="spices" onclick="switchTab('spices')"><span class="ti">&#127798;&#65039;</span><span class="tl"> Essential Spices</span><span class="ts">Spices</span></button>
+  <button class="tab-btn t-staples" data-tab="staples" onclick="switchTab('staples')"><span class="ti">&#128230;</span><span class="tl"> Staples</span><span class="ts">Staples</span></button>
+  <button class="tab-btn t-grocery" data-tab="grocery" onclick="switchTab('grocery')"><span class="ti">&#128722;</span><span class="tl"> Grocery List</span><span class="ts">Grocery</span></button>
+  <button class="tab-btn t-tools" data-tab="tools" onclick="switchTab('tools')"><span class="ti">&#128295;</span><span class="tl"> Kitchen Tools</span><span class="ts">Tools</span></button>
+  <button class="tab-btn t-toolshop" data-tab="toolshop" onclick="switchTab('toolshop')"><span class="ti">&#128736;</span><span class="tl"> Tools to Buy</span><span class="ts">To Buy</span></button>
+  <button class="tab-btn t-skills" data-tab="skills" onclick="switchTab('skills')"><span class="ti">&#129489;&#8205;&#127859;</span><span class="tl"> Kitchen Skills</span><span class="ts">Skills</span></button>
+  <button class="tab-btn t-suggest" data-tab="suggestions" onclick="switchTab('suggestions')"><span class="ti">&#128161;</span><span class="tl"> Suggested Recipes</span><span class="ts">Ideas</span></button>
+  <button class="tab-btn t-feedback" data-tab="feedback" onclick="switchTab('feedback')"><span class="ti">&#128172;</span><span class="tl"> Feedback</span><span class="ts">Feedback</span></button>
 </div>
 </div><!-- /stickyHeader -->
+<div id="appScroll">
 <div class="tab-panel active" id="panel-recipes">
   <div class="container" id="mainView">
     <div class="section-header" style="margin-bottom:16px"><h2 style="color:var(--accent)">&#127869; Recipes</h2><span class="section-count" id="recipesCount">0 recipes</span></div>
@@ -482,6 +505,7 @@
   </div>
 </div>
 
+</div><!-- /appScroll -->
 <!-- RECIPE MODAL -->
 <div class="modal-overlay" id="recipeModal"><div class="modal">
   <button class="close-btn" onclick="closeModal()">&times;</button>
@@ -686,7 +710,7 @@ else if(tab==='toolshop'){btn.textContent='';btn.style.display='none';sw.style.d
 else if(tab==='suggestions'){btn.textContent='';btn.style.display='none';sw.style.display='';}
 else if(tab==='grocery'){btn.textContent='';btn.style.display='none';sw.style.display='';}
 else if(tab==='feedback'){btn.textContent='';btn.style.display='none';sw.style.display='';}
-else{btn.textContent='';btn.style.display='none';sw.style.display='';}window.scrollTo(0,0);}
+else{btn.textContent='';btn.style.display='none';sw.style.display='';}window.scrollTo(0,0);var as=document.getElementById('appScroll');if(as)as.scrollTop=0;}
 
 function saveRecipes(){}
 function saveToolsData(){localStorage.setItem('cookbook_tools',JSON.stringify(tools));}
@@ -715,7 +739,7 @@ return '<div class="recipe-card" onclick="viewRecipe(\''+r.id+'\')"><div class="
 
 function toggleFav(id){const r=recipes.find(x=>x.id===id);if(r){r.favorite=!r.favorite;saveRecipes();renderGrid();}}
 
-function viewRecipe(id){const r=recipes.find(x=>x.id===id);if(!r)return;
+function viewRecipe(id){var _as=document.getElementById('appScroll');if(_as)setTimeout(function(){_as.scrollTop=0;},0);const r=recipes.find(x=>x.id===id);if(!r)return;
 document.getElementById('mainView').style.display='none';const dv=document.getElementById('detailView');dv.style.display='block';
 const total=(parseInt(r.prepTime)||0)+(parseInt(r.cookTime)||0),steps=r.instructions.split(/\r?\n/).filter(s=>s.trim());
 dv.innerHTML='<button class="back-btn" onclick="backToGrid()">\u2190 Back to recipes</button><div class="detail-header"><h1>'+(r.emoji||'🍲')+' '+esc(r.name)+'</h1><div class="detail-meta">'+(r.category?'<span>📂 '+r.category+'</span>':'')+(r.cuisine?'<span>🌍 '+esc(r.cuisine)+'</span>':'')+(r.prepTime?'<span>🔪 Prep: '+r.prepTime+' min</span>':'')+(r.cookTime?'<span>🔥 Cook: '+r.cookTime+' min</span>':'')+(total?'<span>⏱ Total: '+total+' min</span>':'')+(r.servings?'<span>🍽 Serves: '+r.servings+'</span>':'')+'</div><div class="detail-tags">'+(r.tags||[]).map(t=>'<span class="tag">'+esc(t)+'</span>').join('')+'</div><div class="detail-actions"><button class="btn btn-sm" onclick="openEditModal(\''+r.id+'\')">\u270F\uFE0F Edit</button><button class="btn btn-sm btn-outline" onclick="confirmDeleteItem(\'recipe\',\''+r.id+'\')">🗑 Delete</button><button class="btn btn-sm btn-grocery" onclick="prepareRecipe(\''+r.id+'\')">🛒 Prepare</button></div></div><div class="detail-section"><h3>Ingredients</h3><ul>'+(r.ingredients||[]).map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul></div><div class="detail-section"><h3>Instructions</h3><ol>'+steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol></div>'+(r.notes?'<div class="detail-section"><h3>Notes</h3><div class="notes-text">'+esc(r.notes)+'</div></div>':'');}
