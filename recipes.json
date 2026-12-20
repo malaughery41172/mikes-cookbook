@@ -1,6 +1,34 @@
 {
   "recipes": [
     {
+      "id": "1239cb97-7a49-4ed2-b25f-2b342248c12e",
+      "name": "Pancakes",
+      "emoji": "🥞",
+      "category": "Breakfast",
+      "cuisine": "American",
+      "prepTime": "20",
+      "cookTime": "30",
+      "servings": "",
+      "ingredients": [
+        "2 eggs",
+        "1 1/2 cups milk (whole is preferred)",
+        "4 tbsp unsalted butter, melted",
+        "2 cups AP flour",
+        "1 tsp salt",
+        "1 1/2 tsp baking powder",
+        "1 tbsp sugar (or brown sugar)",
+        "1/2 tsp cinnamon",
+        "Maple syrup and optional powdered sugar for topping",
+        "1/2 tsp vanilla extract",
+        "Optional fruit of choice (fresh preferred)"
+      ],
+      "instructions": "Mix and whisk dry ingredients in a bowl.\nAdd remaining wet ingredients to egg yolks and mix thoroughly.\nAdd wet ingredients (excluding egg whites) to dry ingredients and mix until there are no lumps.\nWith an immersion blender or in a stand mixer with whisk attachment, or with an electric hand mixer, whip egg whites until they are a méringue.  Stiff peaks is what you are after.\nGently fold whipped whites into batter until incorporated.\nAdd optional fruit to batter if desired.\nContinue until batter is gone.\nI generally don't use non-stick pans, but this is one recipe where I do.  Heat pan to medium heat and ladle 1/4 cup batter into pan.  Cook until slightly cooked around the top edges and bubbles form on top.  Flip and cook through.  Do not press down.  Let the pancake rise naturally.\nAs you cook, raise and lower the heat based on how dark they are getting.  I find\nSeparate egg yolks and egg whites into two bowls.  Reserve whites for later.  Make sure they are in a clean, dry bowl or this doesn't work.\nOnce cooked through, remove and put on a plate.  Rinse and repeat until you have a serving on a plate.\nServe each serving immediately with a pat of butter and syrup or powdered sugar (or both if you are feeling it.)",
+      "notes": "Lots of folks want to sit down and eat together.  These can all be done and kept warm in an over set to warm for simultaneous service.  In my experience they are best served absolutely immediately which is why growing up you all ate sequentially.  I think they lose something in the oven.  So if you have 4 pans running or a griddle going you can get them all on the table at once.  I've always been too lazy for that.",
+      "tags": [],
+      "favorite": false,
+      "created": "2026-12-20T22:24:29.798Z"
+    },
+    {
       "id": "616b3219-9665-49c8-a903-13507f820e91",
       "name": "Carbonara",
       "emoji": "🍝",
@@ -550,6 +578,14 @@
     }
   ],
   "tools": [
+    {
+      "id": "f718aaa2-f898-4cd9-bad7-026e13b8acc9",
+      "name": "chamber vacuum sealer",
+      "category": "Appliances",
+      "description": "Makes the food saver look like it's drawing with crayons.",
+      "care": "",
+      "created": "2026-12-20T21:41:51.463Z"
+    },
     {
       "id": "57a2cc06-5e0a-42ef-ba86-48d6268b1a0f",
       "name": "Airtight storage bins",
@@ -1868,5 +1904,5 @@
     }
   ],
   "version": "auto",
-  "lastUpdated": "2026-12-20T21:33:54.923Z"
+  "lastUpdated": "2026-12-20T22:24:41.068Z"
 }
