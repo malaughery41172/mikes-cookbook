@@ -508,6 +508,7 @@
       <button class="btn btn-sm btn-outline" onclick="removeUncheckedGrocery()">Remove Unchecked</button>
       <button class="btn btn-sm btn-outline" style="border-color:#e74c3c;color:#e74c3c" onclick="clearGroceryList()">Clear All</button>
       <button class="btn btn-sm btn-grocery" onclick="saveGroceryListFile()">&#128190; Save List</button>
+      <button class="btn btn-sm" style="background:#007aff" onclick="openRemindersExport()">&#128242; Send to Reminders</button>
     </div>
     <div class="grocery-progress" id="groceryProgress"></div>
     <div class="grocery-sources" id="grocerySources"></div>
@@ -711,6 +712,35 @@ Bake at 400F for 15 minutes</div>
   <div class="form-actions"><button class="btn btn-outline" onclick="closePhotoSetup()">Cancel</button><button class="btn" onclick="saveClaudeKey()">Save &amp; test</button></div>
 </div></div>
 <div class="confirm-overlay" id="photoBusy"><div class="confirm-box"><p style="font-size:2rem;margin-bottom:6px">📷</p><p id="photoBusyMsg">Reading your photo...</p><p style="color:var(--muted);font-size:.8rem">This takes 10–30 seconds.</p></div></div>
+
+
+<!-- REMINDERS EXPORT MODAL -->
+<div class="modal-overlay" id="remindersModal"><div class="modal" style="max-width:520px">
+  <button class="close-btn" onclick="closeRemindersExport()">&times;</button>
+  <h2>&#128242; Send to Reminders</h2>
+  <p style="color:var(--muted);font-size:.9rem;margin-bottom:14px">Send your <b id="remCount"></b> to the grocery list in Apple Reminders. Each item becomes its own reminder.</p>
+  <div id="remShortcutBlock">
+    <button class="btn" style="background:#007aff;width:100%;margin-bottom:6px" onclick="sendToRemindersShortcut()">&#9889; Send with one tap</button>
+    <p style="font-size:.8rem;color:var(--muted);margin-bottom:10px">Needs a one-time Shortcut. <a onclick="toggleRemSetup()" style="color:var(--accent);cursor:pointer;text-decoration:underline">First time? Set it up (2 minutes)</a></p>
+    <div id="remSetup" style="display:none;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 14px;font-size:.88rem;line-height:1.55;margin-bottom:12px">
+      <b>One-time setup on your iPhone:</b>
+      <ol style="padding-left:20px;margin-top:6px">
+        <li>Open the <b>Shortcuts</b> app and tap <b>+</b>.</li>
+        <li>Tap the name at the top and rename it exactly: <b>Cookbook Groceries</b></li>
+        <li>Add the action <b>Split Text</b>. Tap its first blue word and choose <b>Shortcut Input</b>. Set the separator to <b>New Lines</b>.</li>
+        <li>Add the action <b>Repeat with Each</b>. It should repeat with each item in <b>Split Text</b>.</li>
+        <li>Inside the repeat, add <b>Add New Reminder</b>. Set the reminder text to <b>Repeat Item</b>, and set the list to your grocery list (e.g. <b>Groceries</b>).</li>
+        <li>If you see <b>Receive … input from Nowhere</b> at the top, tap it and choose <b>Text</b>.</li>
+        <li>Tap <b>Done</b>. Come back here and tap <b>Send with one tap</b>.</li>
+      </ol>
+      <p style="color:var(--muted);font-size:.8rem;margin-top:6px">If iPhone asks to allow the shortcut to access Reminders, tap <b>Always Allow</b>. A Reminders list set up as a Grocery list sorts items into aisles automatically.</p>
+    </div>
+    <div style="text-align:center;color:var(--muted);font-size:.8rem;margin:10px 0">or, with no setup</div>
+  </div>
+  <p id="remNotApple" style="display:none;font-size:.85rem;color:var(--muted);margin-bottom:10px">Apple Reminders is on iPhone, iPad and Mac. On this device you can copy the list and paste it into any notes or list app.</p>
+  <button class="btn btn-outline" style="width:100%" onclick="copyForReminders()">&#128203; Copy list</button>
+  <p style="font-size:.8rem;color:var(--muted);margin-top:6px">Then open Reminders, go to your grocery list, tap <b>New Reminder</b>, and paste. Each line becomes its own item.</p>
+</div></div>
 
 <!-- PREPARE MODAL -->
 <div class="modal-overlay" id="prepareModal"><div class="modal">
@@ -1687,11 +1717,35 @@ function handlePhotos(input){
 }
 function cats_ok(c){return ['Appetizer','Beverage','Breakfast','Dessert','Dinner','Lunch','Salad','Sauce','Side Dish','Snack','Soup','Other'].indexOf(c)>=0;}
 
+// ===== Export grocery list to Apple Reminders =====
+var REMINDER_SHORTCUT='Cookbook Groceries';
+function groceryLines(){return groceryList.filter(function(g){return !g.checked;}).map(function(g){return g.display.charAt(0).toUpperCase()+g.display.slice(1);});}
+function openRemindersExport(){
+  var n=groceryLines().length;if(!n){toast('Grocery list is empty');return;}
+  document.getElementById('remCount').textContent=n+' item'+(n!==1?'s':'');
+  var apple=/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
+  document.getElementById('remShortcutBlock').style.display=apple?'':'none';
+  document.getElementById('remNotApple').style.display=apple?'none':'';
+  document.getElementById('remindersModal').classList.add('open');
+  setTimeout(function(){document.querySelector('#remindersModal .modal').scrollTop=0;},0);
+}
+function closeRemindersExport(){document.getElementById('remindersModal').classList.remove('open');}
+function sendToRemindersShortcut(){
+  var text=groceryLines().join('\n');
+  localStorage.setItem('cookbook_reminders_used','1');
+  window.location.href='shortcuts://run-shortcut?name='+encodeURIComponent(REMINDER_SHORTCUT)+'&input=text&text='+encodeURIComponent(text);
+}
+function copyForReminders(){
+  var text=groceryLines().join('\n');
+  (navigator.clipboard?navigator.clipboard.writeText(text):Promise.reject()).then(function(){toast('Copied! Paste it into your Reminders grocery list');}).catch(function(){prompt('Copy this list:',text);});
+}
+function toggleRemSetup(){var s=document.getElementById('remSetup');s.style.display=s.style.display==='none'?'':'none';}
+
 init();
 
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
 
-var APP_BUILD='20261220130230';
+var APP_BUILD='20261220130428';
 var sharedStamp='', lastSharedText='';
 function renderAllShared(){buildCuisineList();mergeLocalData();filterRemovedSuggestions();renderFilters();renderGrid();renderTools();renderToolsShop();renderSkills();renderSpices();renderStaples();renderWeeklyMenu();renderSuggestions();renderGrocery();}
 function applyShared(data){
