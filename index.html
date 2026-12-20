@@ -6,7 +6,7 @@
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Mike's Cookbook</title>
 <meta name="apple-mobile-web-app-title" content="Mike's Cookbook">
@@ -359,7 +359,7 @@
   @media (max-width:768px){
     html,body{height:100%;overflow:hidden !important;margin:0;}
     body{display:flex;flex-direction:column;height:100vh;height:100dvh;}
-    body #stickyHeader{flex:0 0 auto;position:relative !important;top:auto;z-index:150;padding-top:env(safe-area-inset-top);}
+    body #stickyHeader{flex:0 0 auto;position:relative !important;top:auto;z-index:150;padding-top:calc(env(safe-area-inset-top, 0px) + 12px) !important;}
     body #appScroll{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:env(safe-area-inset-bottom);}
     body #stickyHeader nav{display:flex !important;flex-wrap:wrap !important;align-items:center;height:auto !important;padding:6px 8px !important;gap:6px !important;}
     body #stickyHeader nav .nav-right{display:contents !important;}
