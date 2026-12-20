@@ -1296,7 +1296,7 @@ function createFromSuggestion(suggId){
 var APP_URL='https://malaughery41172.github.io/mikes-cookbook/';
 function shareApp(){document.getElementById('shareModal').classList.add('open');}
 function shareVia(how){
-  var msg="Check out Mike's Cookbook! Open this link, then tap Share > Add to Home Screen: "+APP_URL;
+  var msg="Check out Mike's Cookbook! "+APP_URL+"\n\nTo add it to your home screen:\niPhone: open the link in Safari, tap the Share button (square with arrow), then Add to Home Screen.\nAndroid: open the link in Chrome, tap the 3-dot menu, then Add to Home screen (or Install app).";
   if(how==='text'){var sep=/iPhone|iPad|Mac/.test(navigator.userAgent)?'&':'?';window.location.href='sms:'+sep+'body='+encodeURIComponent(msg);}
   else if(how==='email'){window.location.href='mailto:?subject='+encodeURIComponent("Mike's Cookbook")+'&body='+encodeURIComponent(msg);}
   else if(how==='copy'){(navigator.clipboard?navigator.clipboard.writeText(APP_URL):Promise.reject()).then(function(){toast('Link copied - paste it into a text');}).catch(function(){prompt('Copy this link:',APP_URL);});}
