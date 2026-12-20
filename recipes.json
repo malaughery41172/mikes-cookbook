@@ -251,6 +251,27 @@
       "created": "2026-11-28T18:48:04.480Z"
     },
     {
+      "id": "98316afe-0a79-4b85-a53e-e047a2f0b7c2",
+      "name": "Mayo",
+      "emoji": "🫙",
+      "category": "Other",
+      "cuisine": "American",
+      "prepTime": "",
+      "cookTime": "",
+      "servings": "",
+      "ingredients": [
+        "1 egg",
+        "Juice of 1/2 lemon",
+        "pinch of salt",
+        "1 cup neutral oil (dealer's choice)"
+      ],
+      "instructions": "Crack egg into a 2 cup vessel\nAdd juice and salt.\nPour in oil.\nUsing an immersion blender, plunge to the bottom of the vessel, start blending and slowly raise the blender until the mayo is emulsified.  Chill and serve.",
+      "notes": "",
+      "tags": [],
+      "favorite": false,
+      "created": "2026-12-19T18:45:00.000Z"
+    },
+    {
       "id": "41323683-0402-4454-b369-d053e8527df9",
       "name": "Meatballs",
       "emoji": "🍝",
@@ -346,6 +367,27 @@
       "tags": [],
       "favorite": false,
       "created": "2026-12-06T20:04:28.403Z"
+    },
+    {
+      "id": "372710fb-b591-4986-be9b-cbcdc47da26e",
+      "name": "Smoked Chicken",
+      "emoji": "🍗",
+      "category": "Dinner",
+      "cuisine": "American",
+      "prepTime": "",
+      "cookTime": "",
+      "servings": "",
+      "ingredients": [
+        "1 whole chicken, butchered and quartered",
+        "Optional mayo, butter, or neutral oil slather",
+        "BBQ rub of choice",
+        "Optional aluminum foil for wrapping"
+      ],
+      "instructions": "Dry it thoroughly with paper towels.  Butcher and quarter chicken.  Dry again once quartered.\nSlather and coat liberally with rub.  Try to get rub under the skin without removing the skin.\nDry brine in the refrigerator overnight\nRemove from fridge and smoke (using any smoker method) at between 225F and 275F (I find 250F the sweet spot) until the internal temp in the deepest part of the breast reads 155F using an instant read thermometer.\nRemove from heat and rest, lightly tented, until temperature drops to ~140F.\nServe immediately.",
+      "notes": "Three variations here.\n1) Do the bird whole.  You'll need space in the fridge for a whole bird.\n2) Spatchcock the bird (skills section)\n3) Take an extra day and wet brine the bird first (again, skills).  Then pat dry and pick up at the either butchery or slather steps above depending on if you are doing a bird whole or in quarters.",
+      "tags": [],
+      "favorite": false,
+      "created": "2026-12-19T18:45:00.000Z"
     },
     {
       "id": "a2f85abb-f447-4acf-8bd4-05a2e0ef8fcd",
@@ -1696,10 +1738,6 @@
       "title": "Hunt camp beans"
     },
     {
-      "id": "bdd310ab-b673-49e9-b448-4a76850d6886",
-      "title": "Mayo"
-    },
-    {
       "id": "7f60c4d7-f25d-4c24-8a8d-8c09bc9d4bff",
       "title": "Pork ribs"
     },
@@ -1710,10 +1748,6 @@
     {
       "id": "7d0f244a-830f-440a-b67d-fd6cece450f0",
       "title": "Sausage"
-    },
-    {
-      "id": "9f6100ca-c019-498a-93d4-a803d1c942b1",
-      "title": "Smoked chicken"
     },
     {
       "id": "58286a17-0b45-40de-bc46-ac509f7b868f",
