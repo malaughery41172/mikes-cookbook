@@ -724,14 +724,10 @@ function saveRecipe(e){e.preventDefault();var ingredients=getIngredients();if(in
   var organized=organizeIngredients(ingredients);
   var rawInstructions=document.getElementById('instructions').value.trim();
   var organizedSteps=organizeSteps(rawInstructions);
-  var data={id:id,name:document.getElementById('recipeName').value.trim(),emoji:selectedEmoji,category:document.getElementById('recipeCategory').value,cuisine:document.getElementById('recipeCuisine').value.trim(),prepTime:document.getElementById('prepTime').value,cookTime:document.getElementById('cookTime').value,servings:document.getElementById('servings').value,ingredients:organized,instructions:organizedSteps.join('\n'),notes:document.getElementById('notes').value.trim(),tags:document.getElementById('tags').value.split(',').map(function(t){return t.trim();}).filter(Boolean),favorite:false,created:new Date().toISOString()};
-  if(data.cuisine)saveCuisineIfNew(data.cuisine);
-  var pName=data.name.toLowerCase();suggestions=suggestions.filter(function(s){return s.title.toLowerCase()!==pName;});saveSuggestions();renderSuggestions();
+  pendingRecipe={id:id,name:document.getElementById('recipeName').value.trim(),emoji:selectedEmoji,category:document.getElementById('recipeCategory').value,cuisine:document.getElementById('recipeCuisine').value.trim(),prepTime:document.getElementById('prepTime').value,cookTime:document.getElementById('cookTime').value,servings:document.getElementById('servings').value,ingredients:organized,instructions:organizedSteps.join('\n'),notes:document.getElementById('notes').value.trim(),tags:document.getElementById('tags').value.split(',').map(function(t){return t.trim();}).filter(Boolean),favorite:false,created:new Date().toISOString()};
   var existing=recipes.findIndex(function(r){return r.id===id;});
-  if(existing>=0){data.favorite=recipes[existing].favorite;data.created=recipes[existing].created;recipes[existing]=data;toast('Recipe updated!');}
-  else{recipes.unshift(data);toast('Recipe added!');}
-  saveRecipes();closeModal();renderFilters();renderGrid();
-  if(document.getElementById('detailView').style.display!=='none')viewRecipe(id);}
+  if(existing>=0){pendingRecipe.favorite=recipes[existing].favorite;pendingRecipe.created=recipes[existing].created;pendingRecipe._editIdx=existing;}
+  showReviewModal();}
 
 function showReviewModal(){
   var r=pendingRecipe;if(!r)return;
@@ -743,6 +739,7 @@ function showReviewModal(){
   html+='<div class="review-section"><h3>Steps</h3><ol class="review-list">';
   steps.forEach(function(s,i){html+='<li><span class="review-num">'+(i+1)+'.</span>'+esc(s)+'</li>';});
   html+='</ol></div>';
+  if(r.notes){html+='<div class="review-section"><h3>Notes</h3><div style="background:var(--input-bg);border-radius:10px;padding:12px;font-size:.9rem;line-height:1.6;white-space:pre-wrap;color:var(--muted)">'+esc(r.notes)+'</div></div>';}
   document.getElementById('reviewContent').innerHTML=html;
   document.getElementById('reviewModal').classList.add('open');
   setTimeout(function(){document.querySelector('#reviewModal .modal').scrollTop=0;},0);
