@@ -341,6 +341,9 @@
     #stickyHeader nav .logo{flex:1 1 auto;font-size:.95rem !important;}
     #stickyHeader nav .nav-right .btn{padding:6px 4px !important;}
   }
+
+  #stickyHeader{padding-top:env(safe-area-inset-top);}
+  @media (max-width:768px){ nav .search-box{display:block !important;} }
 </style>
 </head>
 <body>
@@ -661,7 +664,7 @@ let activeToolFilter='All',toolsSearchQuery='',toolsShopList=[];
 let selectedEmoji='🥩',activeFilter='All',searchQuery='',currentTab='recipes';
 
 function init(){if(!navigator.share){var smb=document.getElementById('shareMoreBtn');if(smb)smb.style.display='none';}buildEmojiPicker();buildCuisineList();buildCuisineList();filterRemovedSuggestions();renderFilters();renderGrid();renderTools();renderToolsShop();renderSkills();renderSpices();renderStaples();renderWeeklyMenu();renderSuggestions();renderGrocery();
-document.getElementById('searchInput').addEventListener('input',e=>{searchQuery=e.target.value.toLowerCase();renderGrid();});
+document.getElementById('searchInput').addEventListener('input',e=>{searchQuery=e.target.value.toLowerCase();if(currentTab!=='recipes'){var v=e.target.value;switchTab('recipes');e.target.value=v;searchQuery=v.toLowerCase();e.target.focus();}else if(document.getElementById('detailView').style.display!=='none'){backToGrid();}renderGrid();});
 document.getElementById('toolsSearchInput').addEventListener('input',e=>{toolsSearchQuery=e.target.value.toLowerCase();renderTools();});
 document.getElementById('spicesSearchInput').addEventListener('input',e=>{spicesSearchQuery=e.target.value.toLowerCase();renderSpices();});
 document.getElementById('staplesSearchInput').addEventListener('input',e=>{staplesSearchQuery=e.target.value.toLowerCase();renderStaples();});}
@@ -672,18 +675,18 @@ document.querySelector('.tab-btn[data-tab="'+tab+'"]').classList.add('active');
 document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
 document.getElementById('panel-'+tab).classList.add('active');
 const btn=document.getElementById('addBtn'),sw=document.getElementById('searchWrap');
-btn.style.display='';var qb2=document.getElementById('quickAddBtn');if(qb2)qb2.style.display='none';if(tab==='menu'){btn.textContent='';btn.style.display='none';sw.style.display='none';}
+btn.style.display='';var qb2=document.getElementById('quickAddBtn');if(qb2)qb2.style.display='none';if(tab==='menu'){btn.textContent='';btn.style.display='none';sw.style.display='';}
 else if(tab==='recipes'){btn.textContent='+ Add Recipe';btn.className='btn';btn.onclick=openAddModal;sw.style.display='';backToGrid();
 var qb=document.getElementById('quickAddBtn');if(!qb){qb=document.createElement('button');qb.id='quickAddBtn';qb.className='btn';qb.style.cssText='background:#f39c12;margin-left:8px';qb.textContent='⚡ Quick Add';qb.onclick=openQuickAdd;btn.parentElement.appendChild(qb);}qb.style.display='';}
-else if(tab==='tools'){btn.textContent='+ Add Tool';btn.className='btn btn-tools';btn.onclick=openToolModal;sw.style.display='none';}
-else if(tab==='skills'){btn.textContent='+ Add Skill';btn.className='btn btn-skills';btn.onclick=openSkillModal;sw.style.display='none';}
-else if(tab==='spices'){btn.textContent='';btn.style.display='none';sw.style.display='none';}
-else if(tab==='staples'){btn.textContent='';btn.style.display='none';sw.style.display='none';}
-else if(tab==='toolshop'){btn.textContent='';btn.style.display='none';sw.style.display='none';}
-else if(tab==='suggestions'){btn.textContent='';btn.style.display='none';sw.style.display='none';}
-else if(tab==='grocery'){btn.textContent='';btn.style.display='none';sw.style.display='none';}
-else if(tab==='feedback'){btn.textContent='';btn.style.display='none';sw.style.display='none';}
-else{btn.textContent='';btn.style.display='none';sw.style.display='none';}window.scrollTo(0,0);}
+else if(tab==='tools'){btn.textContent='+ Add Tool';btn.className='btn btn-tools';btn.onclick=openToolModal;sw.style.display='';}
+else if(tab==='skills'){btn.textContent='+ Add Skill';btn.className='btn btn-skills';btn.onclick=openSkillModal;sw.style.display='';}
+else if(tab==='spices'){btn.textContent='';btn.style.display='none';sw.style.display='';}
+else if(tab==='staples'){btn.textContent='';btn.style.display='none';sw.style.display='';}
+else if(tab==='toolshop'){btn.textContent='';btn.style.display='none';sw.style.display='';}
+else if(tab==='suggestions'){btn.textContent='';btn.style.display='none';sw.style.display='';}
+else if(tab==='grocery'){btn.textContent='';btn.style.display='none';sw.style.display='';}
+else if(tab==='feedback'){btn.textContent='';btn.style.display='none';sw.style.display='';}
+else{btn.textContent='';btn.style.display='none';sw.style.display='';}window.scrollTo(0,0);}
 
 function saveRecipes(){}
 function saveToolsData(){localStorage.setItem('cookbook_tools',JSON.stringify(tools));}
