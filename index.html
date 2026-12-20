@@ -625,9 +625,9 @@ else if(tab==='grocery'){btn.textContent='';btn.style.display='none';sw.style.di
 else if(tab==='feedback'){btn.textContent='';btn.style.display='none';sw.style.display='none';}
 else{btn.textContent='';btn.style.display='none';sw.style.display='none';}window.scrollTo(0,0);}
 
-function saveRecipes(){}
-function saveToolsData(){}
-function saveSkillsData(){}
+function saveRecipes(){localStorage.setItem('cookbook_recipes',JSON.stringify(recipes));}
+function saveToolsData(){localStorage.setItem('cookbook_tools',JSON.stringify(tools));}
+function saveSkillsData(){localStorage.setItem('cookbook_skills',JSON.stringify(skills));}
 
 const EMOJI_LABELS={"🥩":"Beef","🍗":"Poultry","🥓":"Pork","🍲":"Soup","🫙":"Condiment","🍞":"Bread","🥘":"Casserole","🍕":"Pizza","🍝":"Pasta","🥫":"Sauce","🥪":"Sandwich","🥞":"Pancake","🥚":"Egg","🌶️":"Spice","🥦":"Vegetable","🥔":"Potato","🍜":"Wok","🥗":"Sides"};
 function buildEmojiPicker(){document.getElementById('emojiPicker').innerHTML=EMOJIS.map(e=>'<span class="emoji-opt'+(e===selectedEmoji?' selected':'')+'" title="'+(EMOJI_LABELS[e]||'')+'" onclick="pickEmoji(this,\''+e+'\')">'+e+'</span>').join('');}
@@ -711,11 +711,14 @@ function saveRecipe(e){e.preventDefault();var ingredients=getIngredients();if(in
   var organized=organizeIngredients(ingredients);
   var rawInstructions=document.getElementById('instructions').value.trim();
   var organizedSteps=organizeSteps(rawInstructions);
-  pendingRecipe={id:id,name:document.getElementById('recipeName').value.trim(),emoji:selectedEmoji,category:document.getElementById('recipeCategory').value,cuisine:document.getElementById('recipeCuisine').value.trim(),prepTime:document.getElementById('prepTime').value,cookTime:document.getElementById('cookTime').value,servings:document.getElementById('servings').value,ingredients:organized,instructions:organizedSteps.join('\n'),notes:document.getElementById('notes').value.trim(),tags:document.getElementById('tags').value.split(',').map(function(t){return t.trim();}).filter(Boolean),favorite:false,created:new Date().toISOString()};
+  var data={id:id,name:document.getElementById('recipeName').value.trim(),emoji:selectedEmoji,category:document.getElementById('recipeCategory').value,cuisine:document.getElementById('recipeCuisine').value.trim(),prepTime:document.getElementById('prepTime').value,cookTime:document.getElementById('cookTime').value,servings:document.getElementById('servings').value,ingredients:organized,instructions:organizedSteps.join('\n'),notes:document.getElementById('notes').value.trim(),tags:document.getElementById('tags').value.split(',').map(function(t){return t.trim();}).filter(Boolean),favorite:false,created:new Date().toISOString()};
+  if(data.cuisine)saveCuisineIfNew(data.cuisine);
+  var pName=data.name.toLowerCase();suggestions=suggestions.filter(function(s){return s.title.toLowerCase()!==pName;});saveSuggestions();renderSuggestions();
   var existing=recipes.findIndex(function(r){return r.id===id;});
-  if(existing>=0){pendingRecipe.favorite=recipes[existing].favorite;pendingRecipe.created=recipes[existing].created;pendingRecipe._editIdx=existing;}
-  showReviewModal();
-}
+  if(existing>=0){data.favorite=recipes[existing].favorite;data.created=recipes[existing].created;recipes[existing]=data;toast('Recipe updated!');}
+  else{recipes.unshift(data);toast('Recipe added!');}
+  saveRecipes();closeModal();renderFilters();renderGrid();
+  if(document.getElementById('detailView').style.display!=='none')viewRecipe(id);}
 
 function showReviewModal(){
   var r=pendingRecipe;if(!r)return;
@@ -971,7 +974,7 @@ var q=encodeURIComponent(s.name+' best rated');
 return '<div class="tools-shop-item"><span>'+esc(s.name)+'<a class="amazon-link" href="https://www.amazon.com/s?k='+q+'&s=review-rank" target="_blank" rel="noopener">\u{1F6D2} Shop Amazon</a></span><span class="shop-cat">'+(s.category||'')+'</span><button class="shop-remove" onclick="removeToolShop(\''+s.id+'\')">\u2716</button></div>';}).join('');}
 
 let suggestions=[{"id": "0a60553e-58c5-4b60-9ddb-ff89a325860d", "title": "Beef jerky"}, {"id": "63eb1ef2-a579-4e1e-bfac-b3eedfde254f", "title": "Bratwurst"}, {"id": "c32d8ddd-c24b-48c9-a41b-e83cbd1aec2a", "title": "Carbonara"}, {"id": "ee89b765-e547-4544-bd4d-94d81bf75ad8", "title": "Chicken noodle soup"}, {"id": "ac454354-5b85-48f5-a366-57e4a9bdd5ed", "title": "Chicken salad"}, {"id": "05d2c28e-2c22-4091-9aa5-06d9b1630589", "title": "Chicken stock"}, {"id": "89235d81-f45c-43e7-9bd6-961092be78bb", "title": "Drunken tenderloin"}, {"id": "57178d43-8a54-452b-ae0a-ba61cf058dc5", "title": "French dip sandwiches"}, {"id": "ff29704b-925e-4d8e-93d6-6a9ff45e1fec", "title": "Hunt camp beans"}, {"id": "bdd310ab-b673-49e9-b448-4a76850d6886", "title": "Mayo"}, {"id": "7f60c4d7-f25d-4c24-8a8d-8c09bc9d4bff", "title": "Pork ribs"}, {"id": "0a729280-abd4-49c9-a1cb-68c4e0943a8b", "title": "Red beans and rice"}, {"id": "7d0f244a-830f-440a-b67d-fd6cece450f0", "title": "Sausage"}, {"id": "df590d4a-f924-4d08-b163-828658ce4dfe", "title": "Smoked brisket"}, {"id": "9f6100ca-c019-498a-93d4-a803d1c942b1", "title": "Smoked chicken"}, {"id": "89059c7a-bcbc-4d8f-96dd-810e7f2d47a9", "title": "Stir fry"}, {"id": "58286a17-0b45-40de-bc46-ac509f7b868f", "title": "Stroganoff"}, {"id": "45912f07-a8d0-4a49-aea5-b594a9e0f156", "title": "Summer sausage"}, {"id": "56096377-37fa-4a1c-a30f-e61bbe074632", "title": "Twice baked potatoes"}];
-function saveSuggestions(){const allIds=suggestions.map(s=>s.id);localStorage.setItem('cookbook_kept_suggestions',JSON.stringify(allIds));}
+function saveSuggestions(){localStorage.setItem('cookbook_suggestions',JSON.stringify(suggestions));}
 
 function addSuggestion(){const inp=document.getElementById('suggestInput'),val=inp.value.trim();
 if(!val){toast('Enter a recipe title');return;}
@@ -1009,7 +1012,7 @@ else if(dir===1&&idx<rows.length-1){list.insertBefore(rows[idx+1],row);}}
 
 let spices=[{"id": "8f0c5d54-a02c-41d2-b7cb-a8aa12551454", "name": "Basil", "description": "", "checked": false, "created": "2026-11-29T19:51:41.848Z"}, {"id": "cc44ed90-df2e-48c1-9f45-5982bbf56a7f", "name": "Bay leaves", "description": "", "checked": false, "created": "2026-11-29T19:51:53.188Z"}, {"id": "f83a6c4c-5a98-4d5b-9b84-5fde81471351", "name": "Cinnamon", "description": "", "checked": false, "created": "2026-11-29T19:52:01.890Z"}, {"id": "4ae7f90e-3c71-46f5-88f0-7c2ef8d1c9c0", "name": "Cumin", "description": "", "checked": false, "created": "2026-11-29T19:52:19.978Z"}, {"id": "63c64031-4af0-45a8-a0c1-f281351656a0", "name": "Cayenne pepper", "description": "", "checked": false, "created": "2026-11-29T19:52:28.633Z"}, {"id": "aafc480d-a066-4007-a7e9-f1affa7df5d5", "name": "Oregano", "description": "", "checked": false, "created": "2026-11-29T19:52:48.257Z"}, {"id": "5b12b37d-c295-4345-b57e-98764bead492", "name": "Thyme", "description": "", "checked": false, "created": "2026-11-29T19:52:55.070Z"}, {"id": "9e6a37ec-d652-4287-bd54-6145d7aa44bf", "name": "Paprika", "description": "", "checked": false, "created": "2026-11-29T19:54:44.686Z"}, {"id": "ece0336b-e6c1-47a4-b005-20c9198f17a4", "name": "AP seasoning", "description": "This is salt, pepper and garlic powder.  If mixing your own use equal parts of each.  If buying I recommend the HowToBBQRight AP seasoning.", "checked": false, "created": "2026-11-29T19:56:40.158Z"}, {"id": "b3e412ac-b343-4870-a673-c7bd8148278c", "name": "BBQ rub", "description": "Can't go wrong with the Meat Church stuff.", "checked": false, "created": "2026-11-29T19:57:00.257Z"}, {"id": "973ca71f-3b99-4c76-a923-739ba850c296", "name": "Table salt", "description": "", "checked": false, "created": "2026-11-29T19:57:17.967Z"}, {"id": "80ccc14a-b49f-4e68-a6c1-d18bb142bdb8", "name": "Kosher salt", "description": "", "checked": false, "created": "2026-11-29T19:57:24.580Z"}, {"id": "fee9635a-4114-4217-8246-6e7718d11242", "name": "Flaky finishing salt", "description": "Maldon's", "checked": false, "created": "2026-11-29T19:57:39.650Z"}, {"id": "32461f5c-b2f4-4a4b-9b22-b313da5467cc", "name": "Dill", "description": "", "checked": false, "created": "2026-11-29T20:01:30.683Z"}, {"id": "2b587cdc-d026-46f1-a556-508f1d92ebc9", "name": "Red chili flake", "description": "", "checked": false, "created": "2026-11-29T20:02:00.218Z"}, {"id": "5541f444-7952-4d89-8861-2709ec37ece9", "name": "Baking powder", "description": "", "checked": false, "created": "2026-11-29T20:05:13.094Z"}, {"id": "9a8684d0-d895-491e-b798-7115a246f8db", "name": "Brown sugar", "description": "", "checked": false, "created": "2026-11-29T20:05:23.967Z"}, {"id": "0ef90702-ab47-4da8-8193-0a192aedff22", "name": "White sugar", "description": "", "checked": false, "created": "2026-11-29T20:05:32.371Z"}, {"id": "abf41523-8740-4311-a9b3-09c9702b2b79", "name": "Garlic powder", "description": "", "checked": false, "created": "2026-11-29T20:19:34.583Z"}, {"id": "3a1e9bea-bc1a-48cf-a540-64f72fc7fef3", "name": "Onion powder", "description": "", "checked": false, "created": "2026-11-29T20:19:42.245Z"}, {"id": "81b23cfb-39fa-4122-b0b8-056bfb7a7b82", "name": "Chili powder", "description": "", "checked": false, "created": "2026-11-29T20:19:51.244Z"}, {"id": "617bf5c3-1762-4db6-9997-13d189b4d75e", "name": "Baking soda", "description": "", "checked": false, "created": "2026-11-29T20:23:26.175Z"}, {"id": "54c176c9-5f94-4a05-96ce-3e81d5856194", "name": "Course cracked black pepper", "description": "", "checked": false, "created": "2026-11-29T20:24:10.429Z"}, {"id": "84e78ec1-5855-4a72-ace5-4ab3e6480301", "name": "Fine grouns black pepper", "description": "", "checked": false, "created": "2026-11-29T20:24:21.299Z"}, {"id": "39b91ddd-b2eb-489e-8b91-1946890fd4e2", "name": "Whole peppercorns", "description": "", "checked": false, "created": "2026-11-29T20:24:31.851Z"}, {"id": "9390247e-26e3-49e9-8ec8-77a03e5e7592", "name": "Ground ginger", "description": "", "checked": false, "created": "2026-11-29T20:33:42.202Z"}, {"id": "be7e114b-f9e6-47bc-84fa-46e4075dea60", "name": "White pepper", "description": "", "checked": false, "created": "2026-11-29T20:34:14.117Z"}];
 let spicesSearchQuery='';
-function saveSpicesData(){}
+function saveSpicesData(){localStorage.setItem('cookbook_spices',JSON.stringify(spices));}
 
 function renderSpices(){
 const list=document.getElementById('spicesList'),empty=document.getElementById('spicesEmpty');
@@ -1043,7 +1046,7 @@ toast('\u{1F6D2} '+checked.length+' spice'+(checked.length!==1?'s':'')+' added t
 
 let staples=[{"id": "077004dc-0730-4b6d-8a53-d5ff7a8558da", "name": "A1", "description": "", "checked": false, "created": "2026-11-29T20:09:16.052Z"}, {"id": "a959a321-6bb3-4a62-9cb0-6a61696eb201", "name": "Avocado oil", "description": "", "checked": false, "created": "2026-11-29T20:09:38.806Z"}, {"id": "6b38d56b-dc3b-4f9e-a55a-a470dc2d27e3", "name": "Apple cider vinegar", "description": "", "checked": false, "created": "2026-11-29T20:09:56.329Z"}, {"id": "92402225-7fc6-48c4-9d13-f67349f8c694", "name": "Balsamic vinegar", "description": "", "checked": false, "created": "2026-11-29T20:12:03.822Z"}, {"id": "8376c394-d363-487b-bc5a-a1de30d2b1d6", "name": "BBQ sauce", "description": "", "checked": false, "created": "2026-11-29T20:12:26.277Z"}, {"id": "4f18c825-effd-4761-ac05-d68c0bc6903e", "name": "Cooking spray (PAM)", "description": "", "checked": false, "created": "2026-11-29T20:12:51.473Z"}, {"id": "6cd637b7-4e74-4e6f-8b70-38797e5cfcff", "name": "Dark soy sauce", "description": "", "checked": false, "created": "2026-11-29T20:13:22.502Z"}, {"id": "20a185eb-ca3c-44f8-b87f-221aa86d807c", "name": "Hoisin sauce", "description": "", "checked": false, "created": "2026-11-29T20:13:30.606Z"}, {"id": "42242aa7-c4f0-46ce-90e9-890e92128a8c", "name": "Hot sauce - Pick what you like", "description": "", "checked": false, "created": "2026-11-29T20:14:08.372Z"}, {"id": "2aae632e-eea0-4fd5-bed9-cba6079c8e86", "name": "Ketchup", "description": "", "checked": false, "created": "2026-11-29T20:14:14.662Z"}, {"id": "ed578301-f431-4613-b83b-b56201f3b6f9", "name": "Light soy sauce", "description": "", "checked": false, "created": "2026-11-29T20:14:54.711Z"}, {"id": "dad59e48-8e5d-4289-b14c-2a70dedf6e71", "name": "Mirin", "description": "", "checked": false, "created": "2026-11-29T20:15:03.744Z"}, {"id": "3e7d0aae-2ced-49d0-b2c8-7bcdeff0353c", "name": "Mayo", "description": "", "checked": false, "created": "2026-11-29T20:15:27.069Z"}, {"id": "ca629b4a-292e-4f26-9d5f-40b9c6f8e6b6", "name": "Yellow mustard - if you must", "description": "", "checked": false, "created": "2026-11-29T20:15:47.227Z"}, {"id": "555906a9-2af5-43c8-a390-449cdc97aeba", "name": "Olive oil", "description": "", "checked": false, "created": "2026-11-29T20:16:24.089Z"}, {"id": "187e3312-c661-4d18-abc7-8ed14bddb048", "name": "Peanut oil", "description": "", "checked": false, "created": "2026-11-29T20:16:48.491Z"}, {"id": "b33b2831-8265-4e61-9e7a-165bc4a5693e", "name": "Vegetable oil", "description": "", "checked": false, "created": "2026-11-29T20:16:56.232Z"}, {"id": "a5c493f1-027b-4e8d-9dce-1ad5c9c2f149", "name": "Canola oil", "description": "", "checked": false, "created": "2026-11-29T20:17:04.177Z"}, {"id": "fb039fed-c335-423f-9d50-7db4f4e3de97", "name": "Sesame oil", "description": "", "checked": false, "created": "2026-11-29T20:17:24.043Z"}, {"id": "04e028d0-fb38-4571-a170-7f9bc2d4ec86", "name": "Rice wine vinegar", "description": "", "checked": false, "created": "2026-11-29T20:17:32.900Z"}, {"id": "4b58ce0c-754b-4177-ab06-6f4d0e593938", "name": "Red wine vinegar", "description": "", "checked": false, "created": "2026-11-29T20:17:55.205Z"}, {"id": "9efea32c-9b61-4b83-a678-72aa8269ba73", "name": "Spicy brown mustard", "description": "", "checked": false, "created": "2026-11-29T20:18:05.253Z"}, {"id": "9eeb5bf6-927c-4621-a4b0-8e9bbe726e7e", "name": "Vanilla extract", "description": "", "checked": false, "created": "2026-11-29T20:18:35.963Z"}, {"id": "93733922-d1fd-40d2-9c3c-5f66f6254658", "name": "White vinegar", "description": "", "checked": false, "created": "2026-11-29T20:18:57.341Z"}, {"id": "eba4f579-e1ca-45ff-b91e-291e80bf39e0", "name": "Worstershire sauce", "description": "", "checked": false, "created": "2026-11-29T20:19:06.842Z"}, {"id": "429c4c08-762d-450b-ac22-078ba5ac7b43", "name": "AP flour", "description": "", "checked": false, "created": "2026-11-29T20:20:12.618Z"}, {"id": "10080118-bac0-4a3e-9cd1-aafb8a61caf9", "name": "Bread flour", "description": "", "checked": false, "created": "2026-11-29T20:20:19.619Z"}, {"id": "75ac0fb8-5997-43a2-80d8-64d6fbf09061", "name": "Semolina flour", "description": "", "checked": false, "created": "2026-11-29T20:20:29.720Z"}, {"id": "8145bdd0-6a5b-4961-8937-fa41d0bf7f02", "name": "Rice", "description": "", "checked": false, "created": "2026-11-29T20:20:40.373Z"}, {"id": "9e11e3e9-9ee4-4f49-a787-1dd79abc5598", "name": "Dried bread crumbs", "description": "", "checked": false, "created": "2026-11-29T20:21:27.747Z"}, {"id": "65a059d6-d3be-4658-8b84-d28bf067f309", "name": "Eggs", "description": "", "checked": false, "created": "2026-11-29T20:21:35.895Z"}, {"id": "1617435b-fe2e-4c87-8bf5-e57d8b0e3212", "name": "Milk", "description": "", "checked": false, "created": "2026-11-29T20:21:43.651Z"}, {"id": "09751908-2ba6-4740-a5c4-f65db3c964d3", "name": "Bread", "description": "", "checked": false, "created": "2026-11-29T20:21:50.273Z"}, {"id": "5d979f8b-bb7e-4b8f-8390-a42ab7c9cecb", "name": "Butter", "description": "", "checked": false, "created": "2026-11-29T20:21:56.475Z"}];
 let staplesSearchQuery='';
-function saveStaplesData(){}
+function saveStaplesData(){localStorage.setItem('cookbook_staples',JSON.stringify(staples));}
 
 function renderStaples(){
 const list=document.getElementById('staplesList'),empty=document.getElementById('staplesEmpty');
@@ -1261,6 +1264,25 @@ function forceRefresh(){
   setTimeout(function(){window.location.reload(true);},500);
 }
 
+function mergeLocalData(){
+  var localRecipes=JSON.parse(localStorage.getItem('cookbook_recipes')||'[]');
+  localRecipes.forEach(function(lr){
+    if(!recipes.some(function(r){return r.id===lr.id||r.name.toLowerCase()===lr.name.toLowerCase();})){
+      recipes.push(lr);
+    }
+  });
+  var localTools=JSON.parse(localStorage.getItem('cookbook_tools')||'[]');
+  localTools.forEach(function(lt){if(!tools.some(function(t){return t.id===lt.id||t.name.toLowerCase()===lt.name.toLowerCase();})){tools.push(lt);}});
+  var localSpices=JSON.parse(localStorage.getItem('cookbook_spices')||'[]');
+  localSpices.forEach(function(ls){if(!spices.some(function(s){return s.id===ls.id||s.name.toLowerCase()===ls.name.toLowerCase();})){spices.push(ls);}});
+  var localStaples=JSON.parse(localStorage.getItem('cookbook_staples')||'[]');
+  localStaples.forEach(function(ls){if(!staples.some(function(s){return s.id===ls.id||s.name.toLowerCase()===ls.name.toLowerCase();})){staples.push(ls);}});
+  var localSkills=JSON.parse(localStorage.getItem('cookbook_skills')||'[]');
+  localSkills.forEach(function(ls){if(!skills.some(function(s){return s.id===ls.id||s.name.toLowerCase()===ls.name.toLowerCase();})){skills.push(ls);}});
+  var localSuggestions=JSON.parse(localStorage.getItem('cookbook_suggestions')||'[]');
+  localSuggestions.forEach(function(ls){if(!suggestions.some(function(s){return s.id===ls.id||s.title.toLowerCase()===ls.title.toLowerCase();})){suggestions.push(ls);}});
+}
+
 init();
 
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
@@ -1272,8 +1294,8 @@ fetch('recipes.json?t='+Date.now()).then(r=>r.json()).then(data=>{
   if(data.staples)staples=data.staples;
   if(data.skills)skills=data.skills;
   if(data.suggestions)suggestions=data.suggestions;
-  buildCuisineList();filterRemovedSuggestions();renderFilters();renderGrid();renderTools();renderToolsShop();renderSkills();renderSpices();renderStaples();renderWeeklyMenu();renderSuggestions();renderGrocery();
-}).catch(()=>{});
+  buildCuisineList();mergeLocalData();filterRemovedSuggestions();renderFilters();renderGrid();renderTools();renderToolsShop();renderSkills();renderSpices();renderStaples();renderWeeklyMenu();renderSuggestions();renderGrocery();
+}).catch(()=>{mergeLocalData();renderFilters();renderGrid();renderTools();renderToolsShop();renderSkills();renderSpices();renderStaples();renderWeeklyMenu();renderSuggestions();renderGrocery();});
 </script>
 
 <div class="suckit-overlay" id="suckitOverlay" onclick="closeSuckit()">
