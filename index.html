@@ -954,19 +954,20 @@ function esc(s){const d=document.createElement('div');d.textContent=s;return d.i
 let groceryList=[];
 let prepareRecipeId=null;
 
+function parseQty(raw){
+  raw=raw.trim();if(!raw)return 0;
+  var rng=raw.split(/\s*(?:-|–|to)\s*/);if(rng.length>1)raw=rng[rng.length-1];
+  var total=0;raw.split(/\s+/).forEach(function(p){if(p.indexOf('/')>0){var f=p.split('/');total+=parseFloat(f[0])/parseFloat(f[1]);}else total+=parseFloat(p.replace(',',''))||0;});
+  return isNaN(total)?0:total;
+}
 function parseIngredient(str){
   str=str.trim();
-  const m=str.match(/^([\d\s\/\.\,]+)\s*(cups?|tbsp|tsp|tablespoons?|teaspoons?|oz|ounces?|lbs?|pounds?|g|grams?|kg|ml|liters?|quarts?|pints?|gallons?|cans?|cloves?|slices?|pieces?|stalks?|heads?|bunche?s?|sticks?|dashes?|pinche?s?|handfuls?|sprigs?|large|medium|small)?\s*(.+)/i);
-  if(m){
-    let qty=0;const raw=m[1].trim();
-    if(raw.includes('/')){const parts=raw.split('/');qty=parseFloat(parts[0])/parseFloat(parts[1]);}
-    else{qty=parseFloat(raw.replace(',',''));}
-    if(isNaN(qty))qty=0;
-    const unit=normalizeUnit((m[2]||'').toLowerCase());
-    const item=normalizeItem(m[3].trim().toLowerCase().replace(/,$/,''));
-    return {qty,unit,item,original:str};
-  }
-  return {qty:1,unit:'',item:normalizeItem(str.toLowerCase().trim()),original:str};
+  var m=str.match(/^((?:\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:\.\d+)?)(?:\s*(?:-|–|to)\s*(?:\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:\.\d+)?))?)\s*(?:(cups?|tbsps?|tsps?|tablespoons?|teaspoons?|oz|ounces?|lbs?\.?|pounds?|g|grams?|kg|ml|liters?|quarts?|pints?|gallons?|cans?|cloves?|slices?|pieces?|stalks?|heads?|bunch(?:es)?|sticks?|dash(?:es)?|pinch(?:es)?|handfuls?|sprigs?|packages?|packets?)(?=[\s.,]|$)\.?)?\s*(?:of\s+)?(.+)$/i);
+  var qty=0,unit='',rest=str;
+  if(m){qty=parseQty(m[1]);unit=normalizeUnit((m[2]||'').toLowerCase().replace(/\.$/,''));rest=m[3];}
+  var name=cleanName(rest.toLowerCase()),item=cleanItemName(rest.toLowerCase());
+  var cl=item.match(/^(.+) clove$/);if(cl&&!unit){unit='clove';item=cl[1];name=cl[1];}
+  return {qty:qty,unit:unit,item:item,name:name,original:str};
 }
 
 function normalizeUnit(u){
@@ -978,46 +979,53 @@ function normalizeUnit(u){
     'clove':'clove','cloves':'clove','slice':'slice','slices':'slice','piece':'piece','pieces':'piece',
     'stalk':'stalk','stalks':'stalk','head':'head','heads':'head','bunch':'bunch','bunches':'bunch',
     'stick':'stick','sticks':'stick','dash':'dash','dashes':'dash','pinch':'pinch','pinches':'pinch',
-    'handful':'handful','handfuls':'handful','sprig':'sprig','sprigs':'sprig',
+    'handful':'handful','handfuls':'handful','sprig':'sprig','sprigs':'sprig','tbsps':'tbsp','tsps':'tsp','package':'package','packages':'package','packet':'packet','packets':'packet',
     'large':'large','medium':'medium','small':'small'};
   return map[u]||u;
 }
 
-function normalizeItem(s){
-  s=s.replace(/\s*\(.*\)/g,'').replace(/,.*$/,'').trim();
-  s=s.replace(/^(fresh|dried|ground|chopped|minced|diced|sliced|shredded|grated|frozen|canned|whole|raw|cooked|boneless|skinless|extra.virgin|virgin|light|dark|unsalted|salted|plain|all.purpose|self.rising|low.sodium|reduced.fat)\s+/gi,'');
-  s=s.replace(/e?s$/,'').replace(/ies$/,'y');
-  if(s.endsWith('toes'))s=s;
-  else if(s.endsWith('oes'))s=s;
-  return s.trim();
+function singularize(w){
+  if(/(ss|us|is)$/.test(w))return w;
+  if(/ies$/.test(w)&&w.length>4)return w.slice(0,-3)+'y';
+  if(/(shes|ches|xes|zes|oes)$/.test(w))return w.slice(0,-2);
+  if(/s$/.test(w))return w.slice(0,-1);
+  return w;
 }
+function pluralize(w){
+  if(!w||/s$/.test(w))return w;
+  var parts=w.split(' '),last=parts.pop(),p;
+  if(/[^aeiou]y$/.test(last))p=last.slice(0,-1)+'ies';
+  else if(/(s|x|z|ch|sh)$/.test(last)||/(tomato|potato)$/.test(last))p=last+'es';
+  else p=last+'s';
+  parts.push(p);return parts.join(' ');
+}
+function cleanName(s){
+  s=s.replace(/\s*\(.*\)/g,'').replace(/,.*$/,'').replace(/\.\s.*$/,'').replace(/\s+to taste$/,'').trim();
+  var prev;do{prev=s;s=s.replace(/^(of|or|and|fresh|dried|ground|chopped|minced|diced|sliced|shredded|grated|frozen|canned|whole|raw|cooked|boneless|skinless|extra.virgin|virgin|light|dark|unsalted|salted|plain|all.purpose|self.rising|low.sodium|reduced.fat|large|medium|small|finely|coarsely|roughly)\s+/i,'').trim();}while(s!==prev);
+  return s;
+}
+function cleanItemName(s){
+  s=cleanName(s);var words=s.split(/\s+/);words[words.length-1]=singularize(words[words.length-1]);
+  return words.join(' ').trim();
+}
+function normalizeItem(s){return cleanItemName(s);}
 
 function itemsMatch(a,b){
   if(a===b)return true;
-  if(a.includes(b)||b.includes(a))return true;
-  const wordsA=a.split(/\s+/),wordsB=b.split(/\s+/);
-  const coreA=wordsA[wordsA.length-1],coreB=wordsB[wordsB.length-1];
-  if(coreA===coreB&&coreA.length>2)return true;
-  if(a.length>3&&b.length>3){
-    const shorter=a.length<b.length?a:b,longer=a.length<b.length?b:a;
-    if(longer.includes(shorter))return true;
-  }
-  return false;
+  var s=a.length<b.length?a:b,l=a.length<b.length?b:a;
+  return s.length>2&&(l.slice(-(s.length+1))===' '+s); // "kosher salt" ~ "salt", but "hoisin sauce" !~ "worcestershire sauce"
 }
 
 function mergeIntoGrocery(ingredients){
-  ingredients.forEach(raw=>{
-    const p=parseIngredient(raw);
-    const existing=groceryList.find(g=>itemsMatch(g.item,p.item)&&(g.unit===p.unit||!g.unit||!p.unit));
-    if(existing){
-      if(p.qty>0)existing.qty+=p.qty;
-      if(!existing.unit&&p.unit)existing.unit=p.unit;
-      existing.display=formatGroceryItem(existing);
-    } else {
-      const entry={id:crypto.randomUUID(),qty:p.qty,unit:p.unit,item:p.item,display:'',checked:false};
-      entry.display=formatGroceryItem(entry);
-      groceryList.push(entry);
-    }
+  ingredients.forEach(function(raw){
+    var p=parseIngredient(raw);if(!p.item)return;
+    var same=groceryList.find(function(g){return itemsMatch(g.item,p.item)&&(g.unit===p.unit||g.qty===0||p.qty===0);});
+    if(same){
+      if(p.qty>0){if(same.qty>0&&same.unit===p.unit)same.qty+=p.qty;else{same.qty=p.qty;same.unit=p.unit;}}
+      if(p.item.length<same.item.length){same.item=p.item;same.name=p.name;}
+      same.display=formatGroceryItem(same);return;}
+    var e={id:crypto.randomUUID(),qty:p.qty,unit:p.unit,item:p.item,name:p.name,display:'',checked:false};
+    e.display=formatGroceryItem(e);groceryList.push(e);
   });
 }
 
@@ -1033,11 +1041,17 @@ function toFraction(n){
   return best;
 }
 
+var NO_PLURAL_UNITS={tbsp:1,tsp:1,oz:1,lb:1,g:1,kg:1,ml:1,large:1,medium:1,small:1};
+var UNCOUNTABLE=/(salt|pepper|flour|sugar|rice|milk|butter|oil|water|stock|broth|sauce|cheese|garlic|cinnamon|vanilla|cream|beef|pork|chicken|turkey|meat|bread crumb|breadcrumb|parsley|thyme|basil|cilantro|paprika|cumin|oregano|ketchup|mustard|mayo|honey|vinegar|juice|ginger|seasoning|rub)$/;
 function formatGroceryItem(g){
-  let q=toFraction(g.qty);
-  if(g.unit)return q+' '+g.unit+' '+g.item;
-  if(g.qty===1)return g.item;
-  return q+' '+g.item;
+  var q=toFraction(g.qty),many=g.qty>1,name=g.item;
+  if(g.unit){
+    var u=g.unit;
+    if(many&&!NO_PLURAL_UNITS[u])u=pluralize(u);
+    return q+' '+u+' '+(g.name||name);
+  }
+  if(g.qty===1||g.qty===0)return name;
+  return q+' '+(UNCOUNTABLE.test(name)?name:pluralize(name));
 }
 
 function prepareRecipe(id){const r=recipes.find(x=>x.id===id);if(!r)return;
@@ -1064,6 +1078,7 @@ function renderGrocery(){const items=document.getElementById('groceryItems'),emp
 document.getElementById('groceryCount').textContent=groceryList.length+' item'+(groceryList.length!==1?'s':'');
 if(groceryList.length===0){items.innerHTML='';sources.innerHTML='';prog.innerHTML='';acts.style.display='none';empty.style.display='block';return;}
 acts.style.display='flex';empty.style.display='none';
+groceryList.forEach(g=>{if(g.item){g.display=formatGroceryItem(g);}});
 const checked=groceryList.filter(g=>g.checked).length;
 prog.innerHTML='<strong>'+checked+'/'+groceryList.length+'</strong> items on hand';
 sources.innerHTML='';
@@ -1584,7 +1599,7 @@ init();
 
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
 
-var APP_BUILD='20261219195938';
+var APP_BUILD='20261219200226';
 var sharedStamp='', lastSharedText='';
 function renderAllShared(){buildCuisineList();mergeLocalData();filterRemovedSuggestions();renderFilters();renderGrid();renderTools();renderToolsShop();renderSkills();renderSpices();renderStaples();renderWeeklyMenu();renderSuggestions();renderGrocery();}
 function applyShared(data){
