@@ -1542,7 +1542,12 @@ function testGHToken(token){
     var scopes=r.headers.get('x-oauth-scopes');
     return r.json().then(function(u){
       var owner=GH_REPO.split('/')[0];
-      if(u.login&&u.login.toLowerCase()!==owner.toLowerCase())throw new Error('This key belongs to the GitHub account "'+u.login+'". Sign in to GitHub as '+owner+' and make the key there.');
+      var isOwner=!u.login||u.login.toLowerCase()===owner.toLowerCase();
+      var repoCheck=function(){return fetch('https://api.github.com/repos/'+GH_REPO,{headers:H}).then(function(r2){return r2.json();}).then(function(j){return !!(j.permissions&&j.permissions.push);});};
+      if(!isOwner&&!/^github_pat_/.test(token)){
+        if(scopes!==null&&!/(^|,\s*)(public_repo|repo)(\s*,|$)/.test(scopes))throw new Error('This key is missing the public_repo checkbox. Make a new key with the "Open GitHub (pre-filled)" link above and leave public_repo checked.');
+        return repoCheck().then(function(ok){if(!ok)throw new Error('This key is from the GitHub account "'+u.login+'", which is not allowed to edit the cookbook yet. Accept the collaborator invite GitHub emailed to "'+u.login+'", then tap Save & test again.');return true;});
+      }
       if(/^github_pat_/.test(token)){
         return fetch('https://api.github.com/repos/'+GH_REPO,{headers:H}).then(function(r2){return r2.json();}).then(function(j){
           if(!j.permissions||!j.permissions.push)throw new Error('This is a fine-grained key (starts with github_pat_) that can only read. Easiest fix: make a new key with the "Open GitHub (pre-filled)" link above. It makes a classic key that starts with ghp_.');
@@ -1814,7 +1819,7 @@ init();
 
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
 
-var APP_BUILD='20261220144646';
+var APP_BUILD='20261220145155';
 var sharedStamp='', lastSharedText='';
 function renderAllShared(){buildCuisineList();mergeLocalData();filterRemovedSuggestions();renderFilters();renderGrid();renderTools();renderToolsShop();renderSkills();renderSpices();renderStaples();renderWeeklyMenu();renderSuggestions();renderGrocery();}
 function applyShared(data){
