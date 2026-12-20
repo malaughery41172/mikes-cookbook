@@ -4,8 +4,8 @@
   "description": "Mike's Cookbook - Recipe Manager, Kitchen Tools, Grocery Lists & More",
   "start_url": "index.html",
   "display": "standalone",
-  "background_color": "#1a1a2e",
-  "theme_color": "#e94560",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "orientation": "any",
   "icons": [
     {
