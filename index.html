@@ -375,6 +375,10 @@
     body #stickyHeader .tab-btn .tl{display:none;}
     body #stickyHeader .tab-btn .ts{display:block;white-space:nowrap;}
   }
+
+  .tools-shop-item .shop-check{width:22px;height:22px;flex:0 0 auto;margin-right:10px;accent-color:#e67e22;cursor:pointer;}
+  .tools-shop-item .shop-name{flex:1 1 auto;}
+  .tools-shop-item.shop-done{opacity:.4;transition:opacity .4s;}
 </style>
 </head>
 <body>
@@ -1059,9 +1063,11 @@ function submitFeedback(){
 function closeSuckit(){document.getElementById('suckitOverlay').classList.remove('open');}
 
 function toggleToolShop(id,val){
-  if(val){const t=tools.find(x=>x.id===id);if(t&&!toolsShopList.some(s=>s.id===id))toolsShopList.push({id:t.id,name:t.name,category:t.category});}
+  if(val){const t=tools.find(x=>x.id===id);if(t&&!toolsShopList.some(s=>s.id===id))toolsShopList.push({id:t.id,name:t.name,category:t.category,addedBy:localStorage.getItem('cookbook_user_name')||''});}
   else{toolsShopList=toolsShopList.filter(s=>s.id!==id);}
   renderToolsShop();renderTools();}
+function markToolBought(id,cb){var row=document.getElementById('shop-'+id);if(row)row.classList.add('shop-done');var it=toolsShopList.find(function(s){return s.id===id;});
+  setTimeout(function(){toolsShopList=toolsShopList.filter(function(s){return s.id!==id;});renderToolsShop();renderTools();if(it)toast(it.name+' checked off');},500);}
 function removeToolShop(id){toolsShopList=toolsShopList.filter(s=>s.id!==id);renderToolsShop();renderTools();}
 function clearToolsShop(){toolsShopList=[];renderToolsShop();renderTools();toast('Buy list cleared');}
 function renderToolsShop(){const list=document.getElementById('toolsShopList'),empty=document.getElementById('toolshopEmpty'),acts=document.getElementById('toolshopActions');
@@ -1070,7 +1076,7 @@ function renderToolsShop(){const list=document.getElementById('toolsShopList'),e
   acts.style.display='block';empty.style.display='none';
   list.innerHTML=toolsShopList.sort((a,b)=>a.name.localeCompare(b.name)).map(s=>{
 var q=encodeURIComponent(s.name+' best rated');
-return '<div class="tools-shop-item"><span>'+esc(s.name)+'<a class="amazon-link" href="https://www.amazon.com/s?k='+q+'&s=review-rank" target="_blank" rel="noopener">\u{1F6D2} Shop Amazon</a></span><span class="shop-cat">'+(s.category||'')+'</span><button class="shop-remove" onclick="removeToolShop(\''+s.id+'\')">\u2716</button></div>';}).join('');}
+return '<div class="tools-shop-item" id="shop-'+s.id+'"><input type="checkbox" class="shop-check" title="Got it - check off" onchange="markToolBought(\''+s.id+'\',this)"><span class="shop-name">'+esc(s.name)+'<a class="amazon-link" href="https://www.amazon.com/s?k='+q+'&s=review-rank" target="_blank" rel="noopener">\u{1F6D2} Shop Amazon</a></span><span class="shop-cat">'+(s.category||'')+'</span><button class="shop-remove" onclick="removeToolShop(\''+s.id+'\')">\u2716</button></div>';}).join('');}
 
 let suggestions=[{"id": "63eb1ef2-a579-4e1e-bfac-b3eedfde254f", "title": "Bratwurst"}, {"id": "c32d8ddd-c24b-48c9-a41b-e83cbd1aec2a", "title": "Carbonara"}, {"id": "ac454354-5b85-48f5-a366-57e4a9bdd5ed", "title": "Chicken salad"}, {"id": "7f60c4d7-f25d-4c24-8a8d-8c09bc9d4bff", "title": "Pork ribs"}, {"id": "0a729280-abd4-49c9-a1cb-68c4e0943a8b", "title": "Red beans and rice"}, {"id": "7d0f244a-830f-440a-b67d-fd6cece450f0", "title": "Sausage"}, {"id": "58286a17-0b45-40de-bc46-ac509f7b868f", "title": "Stroganoff"}, {"id": "45912f07-a8d0-4a49-aea5-b594a9e0f156", "title": "Summer sausage"}];
 function saveSuggestions(){localStorage.setItem('cookbook_suggestions',JSON.stringify(suggestions));}
@@ -1451,7 +1457,7 @@ init();
 
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
 
-var APP_BUILD='20261219194318';
+var APP_BUILD='20261219195008';
 var sharedStamp='', lastSharedText='';
 function renderAllShared(){buildCuisineList();mergeLocalData();filterRemovedSuggestions();renderFilters();renderGrid();renderTools();renderToolsShop();renderSkills();renderSpices();renderStaples();renderWeeklyMenu();renderSuggestions();renderGrocery();}
 function applyShared(data){
