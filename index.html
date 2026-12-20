@@ -332,9 +332,19 @@
     .modal{width:calc(100vw - 16px) !important;max-width:calc(100vw - 16px) !important;box-sizing:border-box;}
     .container,main,.tab-panel{max-width:100vw;box-sizing:border-box;}
   }
+
+  /* Whole header (buttons + tabs) pinned on every page */
+  #stickyHeader{position:sticky;top:0;z-index:150;background:var(--surface);box-shadow:0 2px 6px rgba(0,0,0,.08);}
+  #stickyHeader nav, #stickyHeader .tab-bar{position:static !important;box-shadow:none !important;}
+  @media (max-width:768px){
+    #stickyHeader nav{padding:6px 8px !important;gap:4px !important;}
+    #stickyHeader nav .logo{flex:1 1 auto;font-size:.95rem !important;}
+    #stickyHeader nav .nav-right .btn{padding:6px 4px !important;}
+  }
 </style>
 </head>
 <body>
+<div id="stickyHeader">
 <nav>
   <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C6.48 2 2 6 2 10c0 2.5 1.5 4.7 3.8 6L4 22l4-2 4 2 4-2 4 2-1.8-6c2.3-1.3 3.8-3.5 3.8-6 0-4-4.48-8-10-8z"/></svg> Mike&#39;s Cookbook</div>
   <div class="nav-right">
@@ -359,6 +369,7 @@
   <button class="tab-btn t-suggest" data-tab="suggestions" onclick="switchTab('suggestions')">&#128161; Suggested Recipes</button>
   <button class="tab-btn t-feedback" data-tab="feedback" onclick="switchTab('feedback')">&#128172; Feedback</button>
 </div>
+</div><!-- /stickyHeader -->
 <div class="tab-panel active" id="panel-recipes">
   <div class="container" id="mainView">
     <div class="section-header" style="margin-bottom:16px"><h2 style="color:var(--accent)">&#127869; Recipes</h2><span class="section-count" id="recipesCount">0 recipes</span></div>
