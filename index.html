@@ -413,6 +413,8 @@
     .confirm-overlay{padding:calc(env(safe-area-inset-top, 0px) + 12px) 12px calc(env(safe-area-inset-bottom, 0px) + 12px);box-sizing:border-box;}
     .modal .close-btn{position:sticky;top:0;float:right;z-index:5;background:var(--surface);border-radius:50%;}
   }
+
+  .pending-banner{gap:8px;flex-wrap:wrap;align-items:center;background:#f39c1220;border:1px solid #f39c12;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:.9rem;}
 </style>
 </head>
 <body>
@@ -448,6 +450,7 @@
 <div class="tab-panel active" id="panel-recipes">
   <div class="container" id="mainView">
     <div class="section-header" style="margin-bottom:16px"><h2 style="color:var(--accent)">&#127869; Recipes</h2><span class="section-count" id="recipesCount">0 recipes</span><a onclick="openPhotoSetup()" style="margin-left:auto;font-size:.8rem;color:var(--muted);cursor:pointer;text-decoration:underline">📷 Photo settings</a></div>
+    <div id="pendingBanner" class="pending-banner" style="display:none"></div>
     <div id="tonightBar" class="tonight-bar" style="display:none"></div>
     <div class="filters" id="filterBar"></div>
     <div class="suggest-input-row" style="margin-bottom:20px"><input type="text" id="suggestInput" placeholder="Suggest a recipe title..." onkeydown="if(event.key==='Enter')addSuggestion()"><button class="btn btn-suggest" onclick="addSuggestion()">&#128161; Suggest</button></div>
@@ -668,13 +671,21 @@ Bake at 400F for 15 minutes</div>
 
 
 <!-- GITHUB TOKEN MODAL -->
-<div class="modal-overlay" id="tokenModal"><div class="modal" style="max-width:500px">
-  <button class="close-btn" onclick="document.getElementById('tokenModal').classList.remove('open')">&times;</button>
-  <h2>&#128273; GitHub Setup</h2>
-  <p style="color:var(--muted);margin-bottom:12px;font-size:.9rem">To save recipes for all devices, enter a GitHub Personal Access Token with <strong>repo</strong> scope.</p>
-  <p style="color:var(--muted);margin-bottom:16px;font-size:.85rem">Go to <a href="https://github.com/settings/tokens/new" target="_blank" style="color:var(--accent)">github.com/settings/tokens/new</a> → check <strong>repo</strong> → Generate → copy the token here.</p>
-  <div class="form-group"><label>GitHub Token</label><input type="password" id="ghTokenInput" placeholder="ghp_..."></div>
-  <div class="form-actions"><button class="btn" onclick="saveGHToken()">Save Token</button></div>
+<div class="modal-overlay" id="tokenModal"><div class="modal" style="max-width:520px">
+  <button class="close-btn" onclick="closeTokenModal()">&times;</button>
+  <h2>&#128273; Connect to GitHub</h2>
+  <p id="ghTokenWhy" style="color:var(--muted);margin-bottom:10px;font-size:.9rem">Saving a recipe for everyone needs a GitHub key on this device. You only do this once per phone or computer.</p>
+  <ol style="font-size:.9rem;line-height:1.6;padding-left:20px;margin-bottom:12px">
+    <li>Tap <a id="ghTokenLink" href="#" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">Open GitHub (pre-filled)</a> and sign in if asked. The name and the <b>public_repo</b> box are already filled in.</li>
+    <li>Set <b>Expiration</b> to <b>No expiration</b>.</li>
+    <li>Scroll to the bottom and tap <b>Generate token</b>.</li>
+    <li>Copy the new key (starts with <code>ghp_</code>). GitHub shows it only once.</li>
+    <li>Come back here, paste it below and tap <b>Save &amp; test</b>.</li>
+  </ol>
+  <p style="color:var(--muted);font-size:.8rem;margin-bottom:10px">Don't regenerate or reuse a key that's already listed on GitHub. That one belongs to another device, and regenerating it breaks that device.</p>
+  <div class="form-group"><label>GitHub key</label><input type="password" id="ghTokenInput" placeholder="ghp_..." autocomplete="off"></div>
+  <p id="ghTokenStatus" style="font-size:.85rem;min-height:1.2em;margin:6px 0"></p>
+  <div class="form-actions"><button class="btn btn-outline" onclick="closeTokenModal()">Cancel</button><button class="btn" onclick="saveGHToken()">Save &amp; test</button></div>
 </div></div>
 
 
@@ -797,7 +808,7 @@ let skills=[{"id": "4227f725-be2a-4782-90af-fa29e9b6bfe3", "name": "Seasoning wi
 let activeToolFilter='All',toolsSearchQuery='',toolsShopList=(function(){try{return JSON.parse(localStorage.getItem('cookbook_toolshop')||'[]');}catch(e){return [];}})();
 let selectedEmoji='🥩',activeFilter='All',searchQuery='',currentTab='recipes';
 
-function init(){setTimeout(function(){renderWeeklyMenu();renderTonightBar();},0);if(!navigator.share){var smb=document.getElementById('shareMoreBtn');if(smb)smb.style.display='none';}buildEmojiPicker();buildCuisineList();buildCuisineList();filterRemovedSuggestions();renderFilters();renderGrid();renderTools();renderToolsShop();renderSkills();renderSpices();renderStaples();renderWeeklyMenu();renderSuggestions();renderGrocery();
+function init(){setTimeout(renderPendingBanner,0);setTimeout(function(){renderWeeklyMenu();renderTonightBar();},0);if(!navigator.share){var smb=document.getElementById('shareMoreBtn');if(smb)smb.style.display='none';}buildEmojiPicker();buildCuisineList();buildCuisineList();filterRemovedSuggestions();renderFilters();renderGrid();renderTools();renderToolsShop();renderSkills();renderSpices();renderStaples();renderWeeklyMenu();renderSuggestions();renderGrocery();
 document.getElementById('searchInput').addEventListener('input',e=>{searchQuery=e.target.value.toLowerCase();if(currentTab!=='recipes'){var v=e.target.value;switchTab('recipes');e.target.value=v;searchQuery=v.toLowerCase();e.target.focus();}else if(document.getElementById('detailView').style.display!=='none'){backToGrid();}renderGrid();});
 document.getElementById('toolsSearchInput').addEventListener('input',e=>{toolsSearchQuery=e.target.value.toLowerCase();renderTools();});
 document.getElementById('spicesSearchInput').addEventListener('input',e=>{spicesSearchQuery=e.target.value.toLowerCase();renderSpices();});
@@ -950,7 +961,9 @@ function confirmSaveRecipe(){
   if(data._editIdx>=0&&data._editIdx!==undefined){recipes[data._editIdx]=data;}
   else{recipes.unshift(data);}
   delete data._editIdx;
+  localStorage.setItem('cookbook_unsaved_recipe',JSON.stringify(data));
   pushToGitHub(function(){
+    localStorage.removeItem('cookbook_unsaved_recipe');renderPendingBanner();
     toast('Recipe saved!');
     closeReviewModal();closeModal();renderFilters();renderGrid();
     if(document.getElementById('detailView').style.display!=='none')viewRecipe(data.id);
@@ -1513,20 +1526,37 @@ var GH_FILE='recipes.json';
 
 function getGHToken(){return localStorage.getItem('gh_token')||'';}
 
+function ghDeviceName(){var ua=navigator.userAgent;return /iPhone/.test(ua)?'iPhone':/iPad/.test(ua)?'iPad':/Android/.test(ua)?'Android':/Mac/.test(ua)?'Mac':'PC';}
+function openTokenModal(reason){
+  var d=new Date(),stamp=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()+' '+d.getHours()+'.'+(d.getMinutes()<10?'0':'')+d.getMinutes();
+  document.getElementById('ghTokenLink').href='https://github.com/settings/tokens/new?scopes=public_repo&description='+encodeURIComponent("Mike's Cookbook - "+ghDeviceName()+' '+stamp);
+  document.getElementById('ghTokenWhy').textContent=reason||'Saving a recipe for everyone needs a GitHub key on this device. You only do this once per phone or computer.';
+  document.getElementById('ghTokenInput').value='';document.getElementById('ghTokenStatus').textContent='';
+  document.getElementById('tokenModal').classList.add('open');setTimeout(function(){document.querySelector('#tokenModal .modal').scrollTop=0;},0);
+}
+function closeTokenModal(){document.getElementById('tokenModal').classList.remove('open');if(window._ghCallback){toast('Not saved yet. Your recipe is kept on this phone. Tap Retry when ready.');renderPendingBanner();}}
+function testGHToken(token){
+  return fetch('https://api.github.com/repos/'+GH_REPO,{headers:{'Authorization':'token '+token,'Accept':'application/vnd.github+json'}}).then(function(r){
+    if(r.status===401)throw new Error('GitHub says this key is not valid. Make sure you copied the whole key, and that you did not regenerate it afterward.');
+    return r.json().then(function(j){if(!j.permissions||!j.permissions.push)throw new Error('This key works but cannot save. Make a new one with the public_repo box checked (the pre-filled link does this).');return true;});
+  },function(){throw new Error('Could not reach GitHub. Check your connection.');});
+}
 function saveGHToken(){
-  var token=document.getElementById('ghTokenInput').value.trim();
-  if(!token){toast('Enter a token');return;}
-  localStorage.setItem('gh_token',token);
-  document.getElementById('tokenModal').classList.remove('open');
-  toast('Token saved!');
-  if(window._ghCallback){window._ghCallback();window._ghCallback=null;}
+  var token=document.getElementById('ghTokenInput').value.replace(/\s+/g,''),st=document.getElementById('ghTokenStatus');
+  if(!token){st.textContent='Paste the key first.';return;}
+  if(!/^(ghp_|github_pat_)/.test(token)){st.textContent='That does not look like a GitHub key. It should start with ghp_';return;}
+  st.textContent='Testing the key with GitHub...';
+  testGHToken(token).then(function(){
+    localStorage.setItem('gh_token',token);st.textContent='✅ Key works. Saving...';
+    setTimeout(function(){document.getElementById('tokenModal').classList.remove('open');var cb=window._ghCallback;window._ghCallback=null;if(cb)cb();},600);
+  }).catch(function(e){st.textContent='❌ '+e.message;});
 }
 
 function pushToGitHub(callback){
   var token=getGHToken();
   if(!token){
     window._ghCallback=function(){pushToGitHub(callback);};
-    document.getElementById('tokenModal').classList.add('open');
+    openTokenModal();
     return;
   }
   toast('Saving to cloud...');
@@ -1541,9 +1571,11 @@ function pushToGitHub(callback){
       body:JSON.stringify({message:'Update from app',content:newContent,sha:file.sha})
     });
   }).then(function(r){
-    if(r.ok){if(callback)callback();}
-    else{r.json().then(function(e){toast('Save failed: '+e.message);});}
-  }).catch(function(e){toast('Save failed: '+e.message);});
+    if(r.ok){if(callback)callback();return;}
+    if(r.status===401||r.status===403||r.status===404){localStorage.removeItem('gh_token');window._ghCallback=function(){pushToGitHub(callback);};
+      openTokenModal('GitHub did not accept the saved key on this device, so nothing was saved yet. Make a new key below. Your recipe is kept and will save as soon as the key works.');return;}
+    r.json().then(function(e){toast('Save failed: '+e.message+'. Your recipe is kept; tap Retry.');renderPendingBanner();});
+  }).catch(function(e){toast('Save failed (no connection?). Your recipe is kept; tap Retry.');renderPendingBanner();});
 }
 
 function importRecipes(){document.getElementById('importFile').click();}
@@ -1749,11 +1781,28 @@ function copyForReminders(){
 }
 function toggleRemSetup(){var s=document.getElementById('remSetup');s.style.display=s.style.display==='none'?'':'none';}
 
+// Unsaved recipe safety net: kept on the device until GitHub accepts it
+function renderPendingBanner(){
+  var b=document.getElementById('pendingBanner');if(!b)return;var raw=localStorage.getItem('cookbook_unsaved_recipe');
+  if(!raw){b.style.display='none';return;}var r;try{r=JSON.parse(raw);}catch(e){b.style.display='none';return;}
+  b.style.display='flex';b.innerHTML='<span>⚠️ <b>'+esc(r.name)+'</b> is not saved for everyone yet.</span><button class="btn btn-sm" onclick="retryUnsaved()">Retry</button><button class="btn btn-sm btn-outline" onclick="reviewUnsaved()">Edit</button><button class="btn btn-sm btn-outline" onclick="discardUnsaved()">Discard</button>';
+}
+function retryUnsaved(){var r=JSON.parse(localStorage.getItem('cookbook_unsaved_recipe')||'null');if(!r)return;
+  var i=recipes.findIndex(function(x){return x.id===r.id;});if(i>=0)recipes[i]=r;else recipes.unshift(r);renderFilters();renderGrid();
+  pushToGitHub(function(){localStorage.removeItem('cookbook_unsaved_recipe');renderPendingBanner();toast('Recipe saved!');renderFilters();renderGrid();});}
+function reviewUnsaved(){var r=JSON.parse(localStorage.getItem('cookbook_unsaved_recipe')||'null');if(!r)return;
+  openAddModal();document.getElementById('editId').value=recipes.some(function(x){return x.id===r.id;})?r.id:'';
+  document.getElementById('recipeName').value=r.name||'';document.getElementById('recipeCategory').value=r.category||'';document.getElementById('recipeCuisine').value=r.cuisine||'';
+  document.getElementById('prepTime').value=r.prepTime||'';document.getElementById('cookTime').value=r.cookTime||'';document.getElementById('servings').value=r.servings||'';
+  document.getElementById('ingredientsBulk').value=(r.ingredients||[]).join('\n');document.getElementById('instructions').value=r.instructions||'';document.getElementById('notes').value=r.notes||'';
+  document.getElementById('tags').value=(r.tags||[]).join(', ');if(r.emoji){selectedEmoji=r.emoji;buildEmojiPicker();}}
+function discardUnsaved(){if(!confirm('Discard this unsaved recipe?'))return;localStorage.removeItem('cookbook_unsaved_recipe');renderPendingBanner();}
+
 init();
 
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
 
-var APP_BUILD='20261220132116';
+var APP_BUILD='20261220141811';
 var sharedStamp='', lastSharedText='';
 function renderAllShared(){buildCuisineList();mergeLocalData();filterRemovedSuggestions();renderFilters();renderGrid();renderTools();renderToolsShop();renderSkills();renderSpices();renderStaples();renderWeeklyMenu();renderSuggestions();renderGrocery();}
 function applyShared(data){
