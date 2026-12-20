@@ -1,76 +1,6 @@
 {
   "recipes": [
     {
-      "id": "09e2f26b-3ec7-4c3d-92ac-fb886a226437",
-      "name": "French dip sandwiches",
-      "emoji": "🥪",
-      "category": "Lunch",
-      "cuisine": "American",
-      "prepTime": "20",
-      "cookTime": "240",
-      "servings": "",
-      "ingredients": [
-        "1 trimmed brisket flat",
-        "2-3 medium onions",
-        "2 packets onion soup mix",
-        "2 cups beef stock",
-        "Sliced provolone cheese",
-        "Sandwich rolls"
-      ],
-      "instructions": "Rub brisket with one packet onion soup mix and dry brine refrigerated overnight.  Remove brisket one hour before cooking.\nPeel and slice onions and add to crock pot or Dutch oven.\nNestle brisket into onions.\nMix second packet of onion soup mix with beef stock and pour around beef.  Try not to wash the rub off the beef by pouring directly on it.\nCook until beef is tender.  Crock pot on low or covered in a 250F oven.  Should take about 3-4 hours.\nRemove from oven or turn off crock pot.  Remove and rest brisket until it is ~140F.\nStrain remaining liquid, saving onions and liquid in separate containers.\nFor best results, refrigerate all ingredients overnight.\nFor service:  Slice cold brisket against the grain.  Skim solidified fat off liquid and reheat on the stove.  \nUsing a spider dip one sandwich sized portion of beef strips and onions into liquid until heated through and place on a split roll.  Add sliced cheese and broil in the oven until toasted and the cheese is melted.\nLadle liquid into a bowl for dipping and serve immediately.",
-      "notes": "You can do this hot the same day you cook it, too.  That is how I made it for you growing up.   be ready for the meat to get dry and to shred if you try to slice it hot.  Nothing wrong with that.  Also, the broiler step is optional, but you do want to melt the cheese.  A torch can also do that.",
-      "tags": [],
-      "favorite": false,
-      "created": "2026-12-19T22:45:38.099Z"
-    },
-    {
-      "id": "370e464a-d6cc-465b-9052-5525b141d2e5",
-      "name": "Drunken tenderloin",
-      "emoji": "🥩",
-      "category": "Dinner",
-      "cuisine": "American",
-      "prepTime": "30",
-      "cookTime": "120",
-      "servings": "8",
-      "ingredients": [
-        "Chateaubriande, trimmed, ~3lb.",
-        "2 cloves finely minced or grated garlic",
-        "1/4 cup light soy sauce",
-        "1/4 cup bourbon",
-        "2 tbsp worstershire sauce",
-        "1 tsp finely ground black pepper",
-        "Juice of one half of a lime",
-        "1/4 cup brown sugar",
-        "Ice",
-        "BBQ seasoning"
-      ],
-      "instructions": "Combine all ingredients except beef and BBQ seasoning into a pot and bring to a boil.\nRemove from heat and add ice until it is at room temperature or colder.  Add ice slowly to keep from diluting the marinade too much.  If the ice stops melting you overshot.\nPut the beef into a gallon bag and add beef.  \nMarinate for two days in the fridge.\nRemove the beef from the fridge and bag and pat it dry with paper towels.\nSeason liberally on all sides with BBQ rub of choice.  You cannot overdo it.\nLet it sit on the counter for about an hour.\nIn a steel or cast iron skillet with a drizzle of oil and on medium high heat sear all sides until brown and crusty.  This is maybe a minute on each side or until it is to your liking. Non-stick is not the choice here.  Don't forget the ends.\nSmoke it with the wood of your choice between 225F and 275F (again, your choice) until the internal temperature in the center is ~120F.\nPull it and rest on the counter until ready to serve.  It should carry over to about 125F, which is where I like to eat it for medium rare.\nSlice thinly, pretty much as thinly as you can, against the grain and serve with horseradish and rolls.",
-      "notes": "You can make this and wrap it in plastic for transit.  It travels well and does not need to be hot to eat.\n\nFor a baller option, save the marinade, strain it into a pot and reduce it by about 2/3.  Then add a slurry of 1 tbsp water and 1 tbsp cornstarch.  Once thickened, drizzle over the sliced meat.",
-      "tags": [],
-      "favorite": false,
-      "created": "2026-12-06T20:13:59.005Z"
-    },
-    {
-      "id": "b4f9f832-4db0-4e83-a466-2634cc205404",
-      "name": "Smoked brisket",
-      "emoji": "🥩",
-      "category": "Dinner",
-      "cuisine": "American",
-      "prepTime": "60",
-      "cookTime": "900",
-      "servings": "8",
-      "ingredients": [
-        "1 Packer brisket, 12-18 pounds",
-        "Brown mustard",
-        "BBQ rub of choice"
-      ],
-      "instructions": "Open and pat the brisket dry with paper towels.\nTrim the brisket according to the essential skills section.  \nKeep and grind the whole muscle for ground beef.\nCut the hard fat into small chunks to render for tallow.\nSlather brisket with mustard and season with BBQ rub.  Coat the brisket completely.  Can't overdo it.\nRest the brisket overnight on a tray with a rack in the refrigerator.  The rack is important to get air under it.\nSmoke the brisket at 225F (or up to 275F) until the internal temperature in the middle is 170F -175F.  Use an instant read thermometer.  This might take a long time depending on the size and moisture level in the brisket.  It will stall at ~165F for perhaps several hours.  Be patient.\nPull the brisket and wrap it tightly in butcher paper.  Return to the smoker.\nRemove from the smoker between 195F and 202F.  The key here is that the thermometer goes in and out with no force.\nLeave wrapped and rest at room temperature until the internal temp is ~150F.\nUnwrap, slice (against the grain) and serve.  Only cut what you need to maintain moisture in the remaining meat.",
-      "notes": "The flat is the thin part.  It goes about half way into the brisket.  Cut that across.  the grain will be obvious.  The point is the fattier thick part.  Its grain runs perpendicular to the flat so turn it and cut into thicker slices.  The burnt ends are the outside edge of the point muscle.\n\nRestaurants will finish their brisket in the evening and hold it in a 140F oven overnight still in its butcher paper and wrapped in plastic.  Then they serve the following day.  I highly recommend doing this if you can.  Otherwise, once it reaches 150F on the counter, put it in a Yeti for 2-3 hours before slicing.\n\nYu can use any wood to smoke it but if you want to be true to Texas, use post oak.",
-      "tags": [],
-      "favorite": false,
-      "created": "2026-12-06T20:04:28.403Z"
-    },
-    {
       "id": "de8afb21-1e8f-4a06-b1b6-f2564992217e",
       "name": "Beef jerky",
       "emoji": "🥩",
@@ -151,6 +81,273 @@
       "created": "2026-12-01T00:33:03.146Z"
     },
     {
+      "id": "8481217b-43a2-4046-8b36-a14b79b1102d",
+      "name": "Dad's Chili",
+      "emoji": "🥗",
+      "category": "Dinner",
+      "cuisine": "Chili",
+      "prepTime": "20",
+      "cookTime": "240",
+      "servings": "12",
+      "ingredients": [
+        "1 lb. ground turkey (sub in beef, pork or chicken)",
+        "1 can of whole San Marzano tomatoes",
+        "1 medium yellow or white onion",
+        "1 can of red kidney beans",
+        "1 can of pinto beans",
+        "2 cups chicken stock",
+        "2 cloves of garlic",
+        "1/4 cup of Meat Church chili seasoning (I gave up and admitted his is better)"
+      ],
+      "instructions": "Dice the onion and put into a foil half pan, or a casserole dish.\nMince the garlic and add to the onion.\nRinse and add each can of beans.\nAdd the tomatoes and crush them with your hands.  They are messy.  You'll want to wear an apron and gloves until you get the hang of it.  \nAdd the chicken stock.\nAdd a drizzle of olive oil to a pan and brown the turkey.  Once browned add it to the chili.\nAdd the 1/4 cup of chili seasoning and stir to combine.\nCover with foil and place in a smoker or oven set to 275F.  Cook until you want to eat it.  Minimum 3 hours.  With about an hour until service remove the foil to thicken it up.\nServe over rice, chips or pasta.",
+      "notes": "Have sour cream, shredded cheddar cheese (always shred your own), pickled jalapenos and whatever else you top it with.  Cayenne powder can be put into the chili before cooking or after for heat.  I also like jalapeno powder for service.",
+      "tags": [],
+      "favorite": false,
+      "created": "2026-11-28T20:14:11.767Z"
+    },
+    {
+      "id": "43bd6ec7-d7cb-4a55-90b7-463e79fce2dc",
+      "name": "Dad's pancakes",
+      "emoji": "🥞",
+      "category": "Breakfast",
+      "cuisine": "American",
+      "prepTime": "20",
+      "cookTime": "20",
+      "servings": "4",
+      "ingredients": [
+        "2 cups all purpose flour",
+        "2 eggs",
+        "2 tablespoons melted butter, unsalted",
+        "1 tsp salt",
+        "1 tbsp white or brown sugar",
+        "1 tsp baking powder",
+        "One pinch of cinnamon powder",
+        "1/2 tsp vanilla extract",
+        "1 1/2 cups of milk"
+      ],
+      "instructions": "Combine dry ingredients in a bowl and whisk to combine.\nSeparate egg yolks from whites and reserve whites.  Combine other wet ingredients.  If the butter is hot or the milk is cold a whisk will be necessary to combine them properly.\nAdd the wet ingredients to the dry and mix them until incorporated.  Mixer is good here to get rid of the lumps but this can be done by hand.  If the batter is too thick, add milk.  If too thin, add flour until you get the desired consistency.\nBeat the egg whites into a stiff meringue.  An immersion blender comes in really handy here, but an electric mixer works, too.  If you do it by hand you'll eat these for lunch instead of breakfast.\nGently fold the meringue into the batter until combined.\nLadle 1/4 cup of the batter into a dry, nonstick pan set on medium heat.  When bubbles form on top, flip.  Do not press down on the pancake.  Adjust the heat while cooking to maintain an even browning and not get them too dark.\nServe with butter and a syrup of your choice.",
+      "notes": "",
+      "tags": [],
+      "favorite": false,
+      "created": "2026-11-28T20:26:54.703Z"
+    },
+    {
+      "id": "63af20ca-497a-4834-9465-2a08f99aa385",
+      "name": "Dinah's cookies",
+      "emoji": "🍪",
+      "category": "Dessert",
+      "cuisine": "",
+      "prepTime": "30",
+      "cookTime": "10",
+      "servings": "5-6 dozen",
+      "ingredients": [
+        "1 cup white sugar",
+        "1 cup butter, softened",
+        "1 (3oz.) package cream cheese, softened",
+        "1/2 teaspoon salt",
+        "1/2 teaspoon almond extract",
+        "1/2 teaspoon vanilla extract",
+        "1 egg yolk",
+        "2 1/4 cups all-purpose flour"
+      ],
+      "instructions": "In a large bowl combine the sugar, butter or margarine, cream cheese, salt, almond extract, vanilla and egg yolk. Blend well. Stir in the flour and mix until well blended. Chill the dough overnight. This is very important, the dough is too sticky to roll out unless well chilled.\nPreheat oven to 375 degrees F (190 degrees C)\nOn a lightly floured surface roll out the dough 1/3 at a time to 1/8 inch thickness, refrigerating remaining dough until ready for it. Cut into desired shapes with lightly floured cookie cutters. Place 1 inch apart on ungreased cookie sheets. Leave cookies plain for frosting or brush with slightly beaten egg white and sprinkle with candy sprinkles or colored sugar.\nBake at 375 degrees F for 7 to 10 minutes or until light and golden brown. Cool cookies completely before frosting.",
+      "notes": "Recipe by AllRecipes (Karen Christian). Cream Cheese Sugar Cookies.",
+      "tags": [
+        "cookies",
+        "dessert",
+        "baking"
+      ],
+      "favorite": false,
+      "created": "2026-12-19T17:21:00.000Z"
+    },
+    {
+      "id": "370e464a-d6cc-465b-9052-5525b141d2e5",
+      "name": "Drunken tenderloin",
+      "emoji": "🥩",
+      "category": "Dinner",
+      "cuisine": "American",
+      "prepTime": "30",
+      "cookTime": "120",
+      "servings": "8",
+      "ingredients": [
+        "Chateaubriande, trimmed, ~3lb.",
+        "2 cloves finely minced or grated garlic",
+        "1/4 cup light soy sauce",
+        "1/4 cup bourbon",
+        "2 tbsp worstershire sauce",
+        "1 tsp finely ground black pepper",
+        "Juice of one half of a lime",
+        "1/4 cup brown sugar",
+        "Ice",
+        "BBQ seasoning"
+      ],
+      "instructions": "Combine all ingredients except beef and BBQ seasoning into a pot and bring to a boil.\nRemove from heat and add ice until it is at room temperature or colder.  Add ice slowly to keep from diluting the marinade too much.  If the ice stops melting you overshot.\nPut the beef into a gallon bag and add beef.  \nMarinate for two days in the fridge.\nRemove the beef from the fridge and bag and pat it dry with paper towels.\nSeason liberally on all sides with BBQ rub of choice.  You cannot overdo it.\nLet it sit on the counter for about an hour.\nIn a steel or cast iron skillet with a drizzle of oil and on medium high heat sear all sides until brown and crusty.  This is maybe a minute on each side or until it is to your liking. Non-stick is not the choice here.  Don't forget the ends.\nSmoke it with the wood of your choice between 225F and 275F (again, your choice) until the internal temperature in the center is ~120F.\nPull it and rest on the counter until ready to serve.  It should carry over to about 125F, which is where I like to eat it for medium rare.\nSlice thinly, pretty much as thinly as you can, against the grain and serve with horseradish and rolls.",
+      "notes": "You can make this and wrap it in plastic for transit.  It travels well and does not need to be hot to eat.\n\nFor a baller option, save the marinade, strain it into a pot and reduce it by about 2/3.  Then add a slurry of 1 tbsp water and 1 tbsp cornstarch.  Once thickened, drizzle over the sliced meat.",
+      "tags": [],
+      "favorite": false,
+      "created": "2026-12-06T20:13:59.005Z"
+    },
+    {
+      "id": "09e2f26b-3ec7-4c3d-92ac-fb886a226437",
+      "name": "French dip sandwiches",
+      "emoji": "🥪",
+      "category": "Lunch",
+      "cuisine": "American",
+      "prepTime": "20",
+      "cookTime": "240",
+      "servings": "",
+      "ingredients": [
+        "1 trimmed brisket flat",
+        "2-3 medium onions",
+        "2 packets onion soup mix",
+        "2 cups beef stock",
+        "Sliced provolone cheese",
+        "Sandwich rolls"
+      ],
+      "instructions": "Rub brisket with one packet onion soup mix and dry brine refrigerated overnight.  Remove brisket one hour before cooking.\nPeel and slice onions and add to crock pot or Dutch oven.\nNestle brisket into onions.\nMix second packet of onion soup mix with beef stock and pour around beef.  Try not to wash the rub off the beef by pouring directly on it.\nCook until beef is tender.  Crock pot on low or covered in a 250F oven.  Should take about 3-4 hours.\nRemove from oven or turn off crock pot.  Remove and rest brisket until it is ~140F.\nStrain remaining liquid, saving onions and liquid in separate containers.\nFor best results, refrigerate all ingredients overnight.\nFor service:  Slice cold brisket against the grain.  Skim solidified fat off liquid and reheat on the stove.  \nUsing a spider dip one sandwich sized portion of beef strips and onions into liquid until heated through and place on a split roll.  Add sliced cheese and broil in the oven until toasted and the cheese is melted.\nLadle liquid into a bowl for dipping and serve immediately.",
+      "notes": "You can do this hot the same day you cook it, too.  That is how I made it for you growing up.   be ready for the meat to get dry and to shred if you try to slice it hot.  Nothing wrong with that.  Also, the broiler step is optional, but you do want to melt the cheese.  A torch can also do that.",
+      "tags": [],
+      "favorite": false,
+      "created": "2026-12-19T22:45:38.099Z"
+    },
+    {
+      "id": "720b74a3-6e7c-461e-930a-821d32b03aad",
+      "name": "Grilled Steaks",
+      "emoji": "🥩",
+      "category": "Dinner",
+      "cuisine": "American",
+      "prepTime": "10",
+      "cookTime": "10",
+      "servings": "1",
+      "ingredients": [
+        "Steak of choice, trimmed",
+        "Kosher salt",
+        "Course cracked black pepper"
+      ],
+      "instructions": "Pat steak dry after removing from package.\nTrim steak.\nSprinkle with kosher salt and refrigerate overnight to dry brine the meat.\nAn hour before cooking, remove from refrigerator and season with black pepper.\nSear on a hot grill on both sides until a probe thermometer reads approximately 120F.\nRemove from heat, loosely tent with foil and rest 10 to 15 minutes before slicing.",
+      "notes": "",
+      "tags": [],
+      "favorite": false,
+      "created": "2026-11-28T19:30:37.870Z"
+    },
+    {
+      "id": "d8171c61-82e3-4378-bfe1-f3d987a22fbf",
+      "name": "Homemade Pasta",
+      "emoji": "🍲",
+      "category": "Dinner",
+      "cuisine": "Italian",
+      "prepTime": "20",
+      "cookTime": "3",
+      "servings": "4",
+      "ingredients": [
+        "1 Egg",
+        "47 grams all purpose flour",
+        "47 grams Semolina flour"
+      ],
+      "instructions": "Weigh flour using a kitchen scale and combine in a bowl.\nMix flour with a whisk and pour onto a work surface.\nUse the bowl to make a well in the center of the flour.\nBeat the egg and then pour it into the well in the center of the flour.\nUse a fork and bench scraper to incorporate the flour into the egg until it forms a shaggy dough.\nHand knead the dough for approximately 5 minutes until it is smooth.  Roll into a ball and wrap with plastic.\nRefrigerate for at least an hour.\nWhen ready to use, remove dough from refrigerator and rest at room temperature for at least an hour.\nCut dough into workable sized pieces and roll or use a pasta maker to form it into the desired shape.  Dust with all purpose flour as necessary to avoid sticking.\nBoil in salted water for 2-3 minutes or until desired tenderness, checking often.  The pasta will float to the top of the water when it is nearly done.",
+      "notes": "",
+      "tags": [],
+      "favorite": false,
+      "created": "2026-11-28T18:48:04.480Z"
+    },
+    {
+      "id": "41323683-0402-4454-b369-d053e8527df9",
+      "name": "Meatballs",
+      "emoji": "🍝",
+      "category": "Dinner",
+      "cuisine": "Italian",
+      "prepTime": "15",
+      "cookTime": "30",
+      "servings": "8",
+      "ingredients": [
+        "2 lbs. ground beef.  I like 96/4, but you can go all the way down to 80/20.",
+        "2 eggs",
+        "1/4 cup milk",
+        "1 tbsp salt",
+        "1/2 cup finely grated parmesan cheese",
+        "2 garlic cloves, finely grated",
+        "One medium onion, finely grated",
+        "1 tbsp finely ground black pepper",
+        "1 tsp dried or fresh basil.  If fresh, finely chopped",
+        "Plain breadcrumbs"
+      ],
+      "instructions": "Add meat, eggs, milk, cheese, onion, garlic and spices to bowl and mix thoroughly.  Adjust consistency by adding breadcrumbs a little at a time until it is meatloaf consistency.  Looser is better than firmer consistency.\nRoll into balls and put on a foil lined baking sheet with a greased rack.  Cooking spray works.\nBake at 350F for approximately 30 minutes.  They are done when the internal temperature is 150F.\nRest for 10-15 minutes then add to simmering sauce and cook for another 30 minutes to soften.",
+      "notes": "Alternatively, you can brown these on all sides in a pan and then immediately add to the sauce.  I have done both.",
+      "tags": [],
+      "favorite": false,
+      "created": "2026-11-29T18:48:17.009Z"
+    },
+    {
+      "id": "c3cc11e6-c71d-429f-8723-f2471a17fed2",
+      "name": "Meatloaf",
+      "emoji": "🥩",
+      "category": "Dinner",
+      "cuisine": "American",
+      "prepTime": "20",
+      "cookTime": "60",
+      "servings": "8",
+      "ingredients": [
+        "2 lbs ground beef, 90/10 or leaner.  This is a personal preference.",
+        "1 egg",
+        "1 onion, diced or grated",
+        "1 clove garlic, diced or grated",
+        "Milk",
+        "Salt",
+        "Pepper",
+        "Ketchup",
+        "2 tbsp A1",
+        "Splash Worstershire",
+        "Plain bread crumbs"
+      ],
+      "instructions": "Put the ground meat into a bowl.\nAdd eggs, onion, garlic, A1 and a few dashes of Worstershire.\nAdd what you think is enough salt, pepper and ketchup.  \nThen add milk and mix.  It should be a little bit loose.  I don't measure the milk but go by feel.\nAdd breadcrumbs a little at a time while mixing (gloves help) until you get to meatloaf consistency.\nForm into a loaf and place on a rack on a baking sheet.  Drizzle ketchup over the top.\nBake at 350F until the internal temp is 150F in the middle.\nRest, cut and serve.",
+      "notes": "You can add all kinds of things to this.  Veggies, cheese, etc.  This is just the basic one you ate while growing up because I lack imagination.",
+      "tags": [],
+      "favorite": false,
+      "created": "2026-11-28T21:48:42.234Z"
+    },
+    {
+      "id": "c5e11208-30de-490d-bc1e-2681ad65106a",
+      "name": "Omelete",
+      "emoji": "🥚",
+      "category": "Breakfast",
+      "cuisine": "American",
+      "prepTime": "5",
+      "cookTime": "2",
+      "servings": "1",
+      "ingredients": [
+        "3 eggs",
+        "butter, clarified if you're not lazy",
+        "Splash of milk",
+        "Salt",
+        "Pepper"
+      ],
+      "instructions": "Crack eggs into a bowl.  Add a slash of milk and salt and pepper, or a spice blend of your choice.  \nBeat the eggs like red headed step children.  I cannot stress this enough.  Homogenous.\nHeat a pan to medium high and melt a pat of butter in it.\nPour in eggs.  Slide edges away from the side of the pan as they begin to set.  When about 80% set put toppings in s a line in the middle. \nAdd fillings.\nFold one side over the middle and then fold the middle over the other side to make the omelet.\nSlide onto a plate and eat.",
+      "notes": "There are so many variants on this I cannot list them all.  Cook ham, bacon, jalapenos, onions, etc. ahead of time and use them as filling.  A dollop of sour cream on top.  Chives.  the sky is the limit.  I will recommend a nonstick pan for beginners, but once you get good with stainless pans they make better omelets.",
+      "tags": [],
+      "favorite": false,
+      "created": "2026-11-28T22:10:47.035Z"
+    },
+    {
+      "id": "b4f9f832-4db0-4e83-a466-2634cc205404",
+      "name": "Smoked brisket",
+      "emoji": "🥩",
+      "category": "Dinner",
+      "cuisine": "American",
+      "prepTime": "60",
+      "cookTime": "900",
+      "servings": "8",
+      "ingredients": [
+        "1 Packer brisket, 12-18 pounds",
+        "Brown mustard",
+        "BBQ rub of choice"
+      ],
+      "instructions": "Open and pat the brisket dry with paper towels.\nTrim the brisket according to the essential skills section.  \nKeep and grind the whole muscle for ground beef.\nCut the hard fat into small chunks to render for tallow.\nSlather brisket with mustard and season with BBQ rub.  Coat the brisket completely.  Can't overdo it.\nRest the brisket overnight on a tray with a rack in the refrigerator.  The rack is important to get air under it.\nSmoke the brisket at 225F (or up to 275F) until the internal temperature in the middle is 170F -175F.  Use an instant read thermometer.  This might take a long time depending on the size and moisture level in the brisket.  It will stall at ~165F for perhaps several hours.  Be patient.\nPull the brisket and wrap it tightly in butcher paper.  Return to the smoker.\nRemove from the smoker between 195F and 202F.  The key here is that the thermometer goes in and out with no force.\nLeave wrapped and rest at room temperature until the internal temp is ~150F.\nUnwrap, slice (against the grain) and serve.  Only cut what you need to maintain moisture in the remaining meat.",
+      "notes": "The flat is the thin part.  It goes about half way into the brisket.  Cut that across.  the grain will be obvious.  The point is the fattier thick part.  Its grain runs perpendicular to the flat so turn it and cut into thicker slices.  The burnt ends are the outside edge of the point muscle.\n\nRestaurants will finish their brisket in the evening and hold it in a 140F oven overnight still in its butcher paper and wrapped in plastic.  Then they serve the following day.  I highly recommend doing this if you can.  Otherwise, once it reaches 150F on the counter, put it in a Yeti for 2-3 hours before slicing.\n\nYu can use any wood to smoke it but if you want to be true to Texas, use post oak.",
+      "tags": [],
+      "favorite": false,
+      "created": "2026-12-06T20:04:28.403Z"
+    },
+    {
       "id": "a2f85abb-f447-4acf-8bd4-05a2e0ef8fcd",
       "name": "Stir fry",
       "emoji": "🍜",
@@ -187,33 +384,31 @@
       "created": "2026-11-29T21:15:04.489Z"
     },
     {
-      "id": "63af20ca-497a-4834-9465-2a08f99aa385",
-      "name": "Dinah's cookies",
-      "emoji": "🍪",
-      "category": "Dessert",
-      "cuisine": "",
-      "prepTime": "30",
-      "cookTime": "10",
-      "servings": "5-6 dozen",
+      "id": "54dd28cc-31e2-4780-98e6-6605de60cd62",
+      "name": "Twice baked potatoes",
+      "emoji": "🥔",
+      "category": "Side Dish",
+      "cuisine": "American",
+      "prepTime": "10",
+      "cookTime": "90",
+      "servings": "4",
       "ingredients": [
-        "1 cup white sugar",
-        "1 cup butter, softened",
-        "1 (3oz.) package cream cheese, softened",
-        "1/2 teaspoon salt",
-        "1/2 teaspoon almond extract",
-        "1/2 teaspoon vanilla extract",
-        "1 egg yolk",
-        "2 1/4 cups all-purpose flour"
+        "2 large Idaho potatoes",
+        "4 tbsp softened or melted butter",
+        "1/4 cup sour cream",
+        "1/4 cup finely grated cheddar cheese",
+        "1/2 of a medium onion, finely grated",
+        "1 garlic clove, grated",
+        "4 to 6 bacon strips, cooked until crispy and crumbled",
+        "1 tsp kosher salt",
+        "1 tsp finely ground pepper",
+        "1 tbsp chives, finely chopped (optional)"
       ],
-      "instructions": "In a large bowl combine the sugar, butter or margarine, cream cheese, salt, almond extract, vanilla and egg yolk. Blend well. Stir in the flour and mix until well blended. Chill the dough overnight. This is very important, the dough is too sticky to roll out unless well chilled.\nPreheat oven to 375 degrees F (190 degrees C)\nOn a lightly floured surface roll out the dough 1/3 at a time to 1/8 inch thickness, refrigerating remaining dough until ready for it. Cut into desired shapes with lightly floured cookie cutters. Place 1 inch apart on ungreased cookie sheets. Leave cookies plain for frosting or brush with slightly beaten egg white and sprinkle with candy sprinkles or colored sugar.\nBake at 375 degrees F for 7 to 10 minutes or until light and golden brown. Cool cookies completely before frosting.",
-      "notes": "Recipe by AllRecipes (Karen Christian). Cream Cheese Sugar Cookies.",
-      "tags": [
-        "cookies",
-        "dessert",
-        "baking"
-      ],
+      "instructions": "Wash potatoes and poke holes in them so they don't explode.  Optionally, rub with olive oil and season the skins.\nBake potatoes at 450F for one hour or until a toothpick goes in and out with no resistance.\nRemove potatoes and cut in half.  Potatoes are elliptical in cross section so there is a right and wrong way to cut them.  This should be obvious.  Cut them so they lay flat and don't roll.\nLet the potatoes cool and then scoop out the flesh without breaking the skin.\nRice the potato flesh into a bowl.\nAdd all remaining ingredients and mix thoroughly.  Do not overmix or they get gummy.\nSpoon the mixture back into the shins and sprinkle on more cheese.\nBake at 350F for 30 minutes or until heated through.\nServe immediately.  Optionally, garnish with finely chopped chives.",
+      "notes": "",
+      "tags": [],
       "favorite": false,
-      "created": "2026-12-19T17:21:00.000Z"
+      "created": "2026-11-29T19:05:38.741Z"
     }
   ],
   "tools": [
@@ -1485,10 +1680,6 @@
   "lastUpdated": "2026-12-06",
   "suggestions": [
     {
-      "id": "0a60553e-58c5-4b60-9ddb-ff89a325860d",
-      "title": "Beef jerky"
-    },
-    {
       "id": "63eb1ef2-a579-4e1e-bfac-b3eedfde254f",
       "title": "Bratwurst"
     },
@@ -1497,24 +1688,8 @@
       "title": "Carbonara"
     },
     {
-      "id": "ee89b765-e547-4544-bd4d-94d81bf75ad8",
-      "title": "Chicken noodle soup"
-    },
-    {
       "id": "ac454354-5b85-48f5-a366-57e4a9bdd5ed",
       "title": "Chicken salad"
-    },
-    {
-      "id": "05d2c28e-2c22-4091-9aa5-06d9b1630589",
-      "title": "Chicken stock"
-    },
-    {
-      "id": "89235d81-f45c-43e7-9bd6-961092be78bb",
-      "title": "Drunken tenderloin"
-    },
-    {
-      "id": "57178d43-8a54-452b-ae0a-ba61cf058dc5",
-      "title": "French dip sandwiches"
     },
     {
       "id": "ff29704b-925e-4d8e-93d6-6a9ff45e1fec",
@@ -1537,16 +1712,8 @@
       "title": "Sausage"
     },
     {
-      "id": "df590d4a-f924-4d08-b163-828658ce4dfe",
-      "title": "Smoked brisket"
-    },
-    {
       "id": "9f6100ca-c019-498a-93d4-a803d1c942b1",
       "title": "Smoked chicken"
-    },
-    {
-      "id": "89059c7a-bcbc-4d8f-96dd-810e7f2d47a9",
-      "title": "Stir fry"
     },
     {
       "id": "58286a17-0b45-40de-bc46-ac509f7b868f",
@@ -1555,10 +1722,6 @@
     {
       "id": "45912f07-a8d0-4a49-aea5-b594a9e0f156",
       "title": "Summer sausage"
-    },
-    {
-      "id": "56096377-37fa-4a1c-a30f-e61bbe074632",
-      "title": "Twice baked potatoes"
     }
   ]
 }
