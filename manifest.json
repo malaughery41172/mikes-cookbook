@@ -1,6 +1,6 @@
 {
   "name": "Mike's Cookbook",
-  "short_name": "Cookbook",
+  "short_name": "Mike's Cookbook",
   "description": "Mike's Cookbook - Recipe Manager, Kitchen Tools, Grocery Lists & More",
   "start_url": "index.html",
   "display": "standalone",
