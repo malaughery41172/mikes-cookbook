@@ -722,6 +722,7 @@ Bake at 400F for 15 minutes</div>
   </form>
 </div></div>
 <div class="confirm-overlay" id="confirmOverlay"><div class="confirm-box"><p id="confirmMsg">Delete this item?</p><div class="confirm-actions"><button class="btn btn-outline btn-sm" onclick="closeConfirm()">Cancel</button><button class="btn btn-danger btn-sm" id="confirmYes">Delete</button></div></div></div>
+<div class="confirm-overlay" id="groceryConfirm"><div class="confirm-box"><p id="groceryConfirmMsg">Check off this item?</p><div class="confirm-actions"><button class="btn btn-outline btn-sm" onclick="confirmGroceryCheck(false)">Cancel</button><button class="btn btn-sm" style="background:#e67e22" onclick="confirmGroceryCheck(true)">&#10003; Got it</button></div></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -1068,7 +1069,14 @@ prog.innerHTML='<strong>'+checked+'/'+groceryList.length+'</strong> items on han
 sources.innerHTML='';
 items.innerHTML=groceryList.map(g=>'<label class="grocery-item'+(g.checked?' checked':'')+'"><input type="checkbox" '+(g.checked?'checked':'')+' onchange="toggleGroceryItem(\''+g.id+'\',this.checked)"><span class="gi-text">'+esc(g.display)+'</span></label>').join('');}
 
-function toggleGroceryItem(id,val){if(val){groceryList=groceryList.filter(g=>g.id!==id);renderGrocery();}}
+var pendingGroceryId=null;
+function toggleGroceryItem(id,val){if(!val)return;var g=groceryList.find(function(x){return x.id===id;});if(!g)return;
+  pendingGroceryId=id;document.getElementById('groceryConfirmMsg').textContent='Check off "'+g.display+'"?';
+  document.getElementById('groceryConfirm').classList.add('open');}
+function confirmGroceryCheck(yes){document.getElementById('groceryConfirm').classList.remove('open');
+  var id=pendingGroceryId;pendingGroceryId=null;
+  if(yes){groceryList=groceryList.filter(function(g){return g.id!==id;});}
+  renderGrocery();}
 function checkAllGrocery(){groceryList.forEach(g=>g.checked=true);renderGrocery();}
 function uncheckAllGrocery(){groceryList.forEach(g=>g.checked=false);renderGrocery();}
 function removeUncheckedGrocery(){groceryList=groceryList.filter(g=>g.checked);renderGrocery();toast('Unchecked items removed');}
@@ -1576,7 +1584,7 @@ init();
 
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
 
-var APP_BUILD='20261219195459';
+var APP_BUILD='20261219195938';
 var sharedStamp='', lastSharedText='';
 function renderAllShared(){buildCuisineList();mergeLocalData();filterRemovedSuggestions();renderFilters();renderGrid();renderTools();renderToolsShop();renderSkills();renderSpices();renderStaples();renderWeeklyMenu();renderSuggestions();renderGrocery();}
 function applyShared(data){
