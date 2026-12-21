@@ -1,6 +1,37 @@
 {
   "recipes": [
     {
+      "id": "e777bd4a-9312-464a-af7c-f14f1b2a811b",
+      "name": "Red beans and rice",
+      "emoji": "🍲",
+      "category": "Dinner",
+      "cuisine": "Southern",
+      "prepTime": "30",
+      "cookTime": "240",
+      "servings": "8",
+      "ingredients": [
+        "1 Andouille sausage, diced",
+        "Water or chicken stock",
+        "1 onion, diced",
+        "1 green bell pepper, diced",
+        "3 stalks celery, diced",
+        "2 cloves garlic, diced",
+        "1tbsp fresh thyme.  Can sub dried but make it 1tsp if dried.",
+        "Cayenne pepper",
+        "Finely ground black pepper",
+        "Cooked white rice",
+        "Olive oil",
+        "Salt",
+        "1 lb. dried red beans",
+        "1lb. - 1 1/2 lb. ham, solid, not spiral cut or sliced, diced"
+      ],
+      "instructions": "Rinse and soak the beans overnight.\nIn a deep bottomed pot on medium high heat, brown ham in olive oil and set aside.  Then brown sausage and set aside with ham.\nIn the same pot, sauté the onion, pepper and celery until soft and the onion it translucent.  Add garlic for the last 30 seconds.\nAdd beans, thyme, salt, pepper, and cayenne and cover with water or stock, about half an inch or so above the beans.\nWhen the beans are soft use a potato masher or wooden spoon to mash about half of them.  The result will start to look like gravy with whole beans in it.\nWhen the desired consistency is reached, tase and adjust for salt and cayenne levels.\nBring to a boil and reduce to medium low.  Cover.  Simmer for several hours until the beans are soft.  If the soup gets dry, add water to thin.  If the soup remains too thick, remove the cover to reduce.\nAdd sausage and ham and cook for another 30 minutes to an hour until the desired consistency.  At this point start the rice cooker.\nAs soon as the rice is ready, ladle beans over rice in a bowl and serve.",
+      "notes": "This is honestly better warmed up the next day.  And you can freeze it in a vacuum bag pretty much forever.  I like to add cooked rice to the bag to freeze complete meal portions.  It is completely microwaveable right out of the fridge or freezer.",
+      "tags": [],
+      "favorite": false,
+      "created": "2026-12-21T21:59:12.358Z"
+    },
+    {
       "id": "62cfcf2d-62a7-4a3d-845b-d3261327da1e",
       "name": "Salsa",
       "emoji": "🫙",
@@ -1914,10 +1945,6 @@
       "title": "Chicken salad"
     },
     {
-      "id": "0a729280-abd4-49c9-a1cb-68c4e0943a8b",
-      "title": "Red beans and rice"
-    },
-    {
       "id": "7d0f244a-830f-440a-b67d-fd6cece450f0",
       "title": "Sausage"
     },
@@ -1931,5 +1958,5 @@
     }
   ],
   "version": "auto",
-  "lastUpdated": "2026-12-21T14:21:58.294Z"
+  "lastUpdated": "2026-12-21T21:59:15.544Z"
 }
