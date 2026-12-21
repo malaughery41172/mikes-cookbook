@@ -1,6 +1,33 @@
 {
   "recipes": [
     {
+      "id": "62cfcf2d-62a7-4a3d-845b-d3261327da1e",
+      "name": "Salsa",
+      "emoji": "🫙",
+      "category": "Sauce",
+      "cuisine": "Mexican",
+      "prepTime": "15",
+      "cookTime": "90",
+      "servings": "",
+      "ingredients": [
+        "4-5 ripe tomatoes, any type, cored and quartered.  You are looking for volume and ripeness, not a particular taste.  So if you use Romas you might want 8.",
+        "1 onion, quartered",
+        "3-4 cloves of garlic, peeled",
+        "2 jalapenos.  Seeded with ribs removed for mild or not for spicier.  Go as light (bell, poblano) or as hot (habanero+) as you want.  The jalapenos are a suggested starting point.",
+        "Ground black pepper",
+        "1 bunch of cilantro",
+        "1 lime",
+        "Olive oil",
+        "Salt",
+        "Cumin"
+      ],
+      "instructions": "Combine all ingredients except lime and cilantro in a baking dish.  Drizzle with olive oil and mix to coat with spices and oil.\nBake at 450F for 60-90 minutes until the veg is charred and soft.\nLoad the cooked veg into a blender, add cilantro and the juice of 1/2 lime and blend until smooth.\nLet cool until veg can be easily handled.\nServe warm or cold with chips.",
+      "notes": "You can add all kinds of pepper and spice to this.  I put cayenne pepper in if I don't have enough spicy whole peppers on hand.  The trick is to get the cumin at the level where you like the taste but it doesn't taste like armpit.",
+      "tags": [],
+      "favorite": false,
+      "created": "2026-12-21T14:21:54.888Z"
+    },
+    {
       "id": "1239cb97-7a49-4ed2-b25f-2b342248c12e",
       "name": "Pancakes",
       "emoji": "🥞",
@@ -1891,10 +1918,6 @@
       "title": "Red beans and rice"
     },
     {
-      "id": "78551b4e-7974-49d2-9c2b-226931ff7933",
-      "title": "salsa"
-    },
-    {
       "id": "7d0f244a-830f-440a-b67d-fd6cece450f0",
       "title": "Sausage"
     },
@@ -1908,5 +1931,5 @@
     }
   ],
   "version": "auto",
-  "lastUpdated": "2026-12-20T23:11:12.969Z"
+  "lastUpdated": "2026-12-21T14:21:58.294Z"
 }
