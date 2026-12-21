@@ -1,6 +1,35 @@
 {
   "recipes": [
     {
+      "id": "633bf3b6-051f-405c-a9c0-a1e645a62a82",
+      "name": "Chicken salad",
+      "emoji": "🥪",
+      "category": "Lunch",
+      "cuisine": "American",
+      "prepTime": "15",
+      "cookTime": "15",
+      "servings": "",
+      "ingredients": [
+        "2 cups chicken.  Lots of debate here but literally any cooked chicken works here.  Rotisserie, smoked, roasted, diced, shredded, white meat, dark meat, canned.  I personally like roasted chicken breast that is diced.",
+        "1 cup diced celery",
+        "1/2 of a medium onion, finely diced",
+        "Finely ground black pepper",
+        "Optional garlic powder or other seasonings to taste",
+        "Optional 3 diced hard boiled eggs",
+        "White bread, toasted",
+        "1 tbsp white vinegar",
+        "Salt",
+        "Optional flavor ingredient like diced apple, dried cranberries, pickles, etc.  Use your imagination here or leave it out.",
+        "1 cup mayo (homemade is a power move)",
+        "Optional"
+      ],
+      "instructions": "Dice chicken, eggs, celery and onion and add to a bowl.\nIn a separate bowl add mayo, vinegar and season to taste.  Cayenne adds a nice zip.  Whisk until smooth.\nAdd dressing to dry ingredients and fold until thoroughly covered.\nCook the chicken.  Cook and peel hard boiled eggs.\nSpread salad on toast and serve.",
+      "notes": "This is another one that gets better with time in the fridge.  Careful, though.  The longer it sits the more watery it becomes.  You might tweak the dressing quantities to make it as wet or dry as you want.  My suggestions are a starting point.",
+      "tags": [],
+      "favorite": false,
+      "created": "2026-12-21T22:17:09.262Z"
+    },
+    {
       "id": "e777bd4a-9312-464a-af7c-f14f1b2a811b",
       "name": "Red beans and rice",
       "emoji": "🍲",
@@ -1937,14 +1966,6 @@
   ],
   "suggestions": [
     {
-      "id": "63eb1ef2-a579-4e1e-bfac-b3eedfde254f",
-      "title": "Bratwurst"
-    },
-    {
-      "id": "ac454354-5b85-48f5-a366-57e4a9bdd5ed",
-      "title": "Chicken salad"
-    },
-    {
       "id": "7d0f244a-830f-440a-b67d-fd6cece450f0",
       "title": "Sausage"
     },
@@ -1958,5 +1979,5 @@
     }
   ],
   "version": "auto",
-  "lastUpdated": "2026-12-21T21:59:15.544Z"
+  "lastUpdated": "2026-12-21T22:17:12.442Z"
 }
