@@ -570,11 +570,10 @@
       "servings": "8",
       "ingredients": [
         "1 Packer brisket, 12-18 pounds",
-        "Brown mustard",
-        "BBQ rub of choice"
+        "Salt & Pepper"
       ],
-      "instructions": "Open and pat the brisket dry with paper towels.\nTrim the brisket according to the essential skills section.  \nKeep and grind the whole muscle for ground beef.\nCut the hard fat into small chunks to render for tallow.\nSlather brisket with mustard and season with BBQ rub.  Coat the brisket completely.  Can't overdo it.\nRest the brisket overnight on a tray with a rack in the refrigerator.  The rack is important to get air under it.\nSmoke the brisket at 225F (or up to 275F) until the internal temperature in the middle is 170F-175F.  Use an instant read thermometer.  This might take a long time depending on the size and moisture level in the brisket.  It will stall at ~165F for perhaps several hours.  Be patient.\nPull the brisket and wrap it tightly in butcher paper.  Return to the smoker.\nRemove from the smoker between 195F and 202F.  The key here is that the thermometer goes in and out with no force.\nLeave wrapped and rest at room temperature until the internal temp is ~150F.\nUnwrap, slice (against the grain) and serve.  Only cut what you need to maintain moisture in the remaining meat.",
-      "notes": "The flat is the thin part.  It goes about half way into the brisket.  Cut that across.  The grain will be obvious.  The point is the fattier thick part.  Its grain runs perpendicular to the flat so turn it and cut into thicker slices.  The burnt ends are the outside edge of the point muscle.\n\nRestaurants will finish their brisket in the evening and hold it in a 140F oven overnight still in its butcher paper and wrapped in plastic.  Then they serve the following day.  I highly recommend doing this if you can.  Otherwise, once it reaches 150F on the counter, put it in a Yeti for 2-3 hours before slicing.\n\nYou can use any wood to smoke it but if you want to be true to Texas, use post oak.",
+      "instructions": "Open and pat the brisket dry with paper towels.\nTrim the brisket according to the essential skills section.\nKeep and grind the whole muscle for ground beef.\nCut the hard fat into small chunks to render for tallow.\nCoat the brisket with salt and pepper.  This is coarse ground black pepper.\nRest the brisket overnight on a tray with a rack in the refrigerator.  The rack is important to get air under it.\nSmoke the brisket at 250F (or up to 275F) until the internal temperature in the middle is 170F-175F.  Use an instant read thermometer.  This might take a long time depending on the size and moisture level in the brisket.  It will stall at ~165F for perhaps several hours.  Be patient.\nPull the brisket and wrap it tightly in butcher paper.  Return to the smoker.\nRemove from the smoker at ~200F - 205F.  The key here is that the thermometer goes in and out with no force.\nLeave wrapped and rest at room temperature for 10-20 minutes.\nWrap in a towel and hold in a cooler for 2-3 hours.  If you can, hold at 140F overnight with a water pan in the warmer for moisture.  The brisket is still wrapped in this step.\nUnwrap, slice (against the grain) and serve.  Only cut what you need to maintain moisture in the remaining meat.",
+      "notes": "The flat is the thin part.  It goes about half way into the brisket.  Cut that across.  The grain will be obvious.  The point is the fattier thick part.  Its grain runs perpendicular to the flat so turn it and cut into thicker slices.  The burnt ends are the outside edge of the point muscle.\n\nRestaurants will finish their brisket in the evening and hold it in a 140F oven overnight still in its butcher paper and wrapped in plastic.  Then they serve the following day.  I highly recommend doing this if you can.  \n\nYou can use any wood to smoke it but if you want to be true to Texas, use post oak.",
       "tags": [],
       "favorite": false,
       "created": "2026-12-06T20:04:28.403Z"
@@ -1979,5 +1978,5 @@
     }
   ],
   "version": "auto",
-  "lastUpdated": "2026-12-21T22:17:12.442Z"
+  "lastUpdated": "2026-12-22T01:32:55.351Z"
 }
