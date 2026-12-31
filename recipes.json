@@ -1966,7 +1966,39 @@
   "suggestions": [
     {
       "id": "7d0f244a-830f-440a-b67d-fd6cece450f0",
-      "title": "Sausage"
+      "title": "Sausage",
+      "draft": {
+        "category": "Dinner",
+        "cuisine": "American",
+        "emoji": "🥓",
+        "prepTime": "60",
+        "cookTime": "390",
+        "servings": "",
+        "ingredients": [
+          "Meat (5 lb batch):",
+          "2268 g pork shoulder (pork butt), cubed - aim for 80/20 to 70/30 meat to fat",
+          "Cure and spices:",
+          "40 g kosher salt",
+          "6 g pink curing salt #1",
+          "20 g ground mustard",
+          "20 g granulated garlic",
+          "15 g black pepper",
+          "10 g cayenne",
+          "10 g paprika",
+          "Liquid and casing:",
+          "1 lb ice cubes",
+          "28-32 mm hog casings"
+        ],
+        "instructions": "Cube the pork shoulder into a large pan. Mix all the spices and the pink salt in a bowl, add to the meat and toss until every piece is coated.\nCover and refrigerate overnight to cure.\nFreeze the meat 1-2 hours until firm, along with the grinder parts.\nAdd the 1 lb of ice and grind on the coarse plate. Grind a second time for a more cohesive texture.\nMix the ground meat by hand until it is tightly bound and sticky. Fold in cheese or other add-ins now if using.\nStuff into 28-32 mm hog casings and twist into links.\nRefrigerate the links uncovered overnight to dry the casings.\nCold smoke at no more than 150F for 3 hours, links not touching.\nFlip the links, wipe off any soot, and smoke about 3 more hours until the internal temperature reaches 150F.\nShock in an ice water bath to stop the cooking and tighten the skins, then refrigerate or freeze.\nTo serve, cook at 275F for about 30 minutes to an internal temperature of 165F. Rest briefly, then slice.",
+        "notes": "SOURCE: Chuds BBQ (Brad Robinson) 'Basic Pork Sausage', teamchud.com/blog/basic-pork-sausage. Amounts and steps above are his 5 lb (2268 g) batch. Still to edit and test before moving to Recipes.\n\nCHUD'S MASTER RATIOS (percent of meat weight, from his ThermoWorks recipe): meat/fat 80/20 to 70/30; salt 1.5-2%; pink curing salt #1 0.25%; binder (nonfat milk powder) 2-4%; primary seasoning 0.5%; secondary 0.25%; tertiary 0.125%; liquid 10%; cheese 10-20% (high-temp); jalapenos 5-10%.\n\nPER POUND of meat (454 g), the basic recipe works out to about: 8 g salt, 1.2 g pink salt, 4 g mustard, 4 g garlic, 3 g black pepper, 2 g cayenne, 2 g paprika. Use a gram scale; spoons are not accurate enough for cure.\n\nThe basic pork recipe uses no binder. For a plumper, tighter link, add 2-4% nonfat milk powder (45-90 g for 5 lb), as Chud does in most of his other sausages.\n\nBEEF AND PORK TEXAS VARIANT (Chuds BBQ x Mad Scientist BBQ, 10 lb batch): 4 lb beef, 4 lb pork, 2 lb fat; 90 g kosher salt, 11 g pink salt #1, 25 g granulated garlic, 25 g dry mustard, 15 g 16-mesh black pepper, 12 g paprika, 5 g cayenne, 150 g dry milk powder.\n\nSAFETY: pink curing salt #1 is what makes low-temperature smoking safe. Do not skip it, and do not exceed about 0.25% of meat weight. Final cook temperature: 165F per the basic recipe (his ThermoWorks recipe says 160F).\n\nMore heat: a Reddit summary of these ratios suggests red pepper flakes at 0.25% of meat weight.",
+        "tags": [
+          "sausage",
+          "chuds bbq",
+          "smoked",
+          "pork",
+          "texas"
+        ]
+      }
     },
     {
       "id": "58286a17-0b45-40de-bc46-ac509f7b868f",
@@ -2013,5 +2045,5 @@
     }
   ],
   "version": "auto",
-  "lastUpdated": "2026-12-31T19:25:52.000Z"
+  "lastUpdated": "2026-12-31T19:31:39.000Z"
 }
