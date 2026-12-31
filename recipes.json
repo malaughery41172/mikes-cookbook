@@ -821,6 +821,14 @@
   ],
   "tools": [
     {
+      "id": "2b3f828e-991c-4f45-a4ce-5ae94fdec99e",
+      "name": "Spice grinder",
+      "category": "Appliances",
+      "description": "Grinding spices.",
+      "care": "",
+      "created": "2026-12-31T20:01:34.064Z"
+    },
+    {
       "id": "f718aaa2-f898-4cd9-bad7-026e13b8acc9",
       "name": "chamber vacuum sealer",
       "category": "Appliances",
@@ -2121,5 +2129,5 @@
   ],
   "suggestions": [],
   "version": "auto",
-  "lastUpdated": "2026-12-31T19:54:58.346Z"
+  "lastUpdated": "2026-12-31T20:01:35.266Z"
 }
