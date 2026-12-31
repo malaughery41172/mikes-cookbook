@@ -1,6 +1,49 @@
 {
   "recipes": [
     {
+      "id": "14107c03-7356-427a-89f6-494fe960efdf",
+      "name": "Stroganoff",
+      "emoji": "🍝",
+      "category": "Dinner",
+      "cuisine": "American",
+      "prepTime": "20",
+      "cookTime": "40",
+      "servings": "4",
+      "ingredients": [
+        "Beef:",
+        "1 1/2 lbs sirloin steak or steak tips (tenderloin if you're feeling fancy), patted dry",
+        "1 tsp soy sauce",
+        "Kosher salt and black pepper",
+        "1 Tbsp neutral oil",
+        "Mushrooms and aromatics:",
+        "1 lb cremini or white mushrooms, quartered",
+        "3 Tbsp unsalted butter, divided",
+        "1 medium onion, finely chopped (or 2 shallots)",
+        "2 cloves garlic, minced",
+        "Sauce:",
+        "2 tsp tomato paste",
+        "2 Tbsp all-purpose flour",
+        "1/4 cup brandy or dry white wine",
+        "1 1/2 cups low-sodium beef broth",
+        "1 tsp Worcestershire sauce",
+        "1 Tbsp Dijon mustard",
+        "3/4 cup sour cream, room temperature",
+        "To serve:",
+        "12 oz wide egg noodles",
+        "Chopped fresh parsley or dill"
+      ],
+      "instructions": "Cut the steak into 3-4 large pieces, rub with the soy sauce and season with salt and pepper. Let it sit while you prep the vegetables.\nBring a large pot of salted water to a boil for the noodles.\nHeat the oil in a large heavy skillet over high heat until smoking. Sear the steak pieces 2-3 minutes per side until well browned but still rare inside. Move to a plate.\nLower the heat to medium-high, add 1 Tbsp butter and the mushrooms with a pinch of salt. Cook, stirring occasionally, until their liquid cooks off and they are deep golden brown, 8-10 minutes.\nAdd 1 Tbsp butter and the onion. Cook until soft and golden, about 5 minutes. Add the garlic and tomato paste and cook 1 minute.\nSprinkle in the flour and stir 1 minute.\nOff the heat, pour in the brandy or wine, then return to the heat and scrape up the browned bits until it is almost gone.\nWhisk in the broth, Worcestershire and Dijon. Simmer until the sauce coats a spoon, 5-8 minutes.\nMeanwhile cook the noodles, drain, and toss with the remaining 1 Tbsp butter.\nSlice the steak thin against the grain. Stir it and any juices into the sauce and heat 1-2 minutes, until just warmed through.\nPut the sour cream in a bowl and whisk in about 1 cup of the hot sauce, then stir it all back into the pan off the heat. Do not let it boil.\nSeason with salt and plenty of black pepper. Serve over the buttered noodles with parsley or dill.",
+      "notes": "",
+      "tags": [
+        "stroganoff",
+        "beef",
+        "egg noodles",
+        "comfort food"
+      ],
+      "favorite": false,
+      "created": "2026-12-31T19:54:52.491Z"
+    },
+    {
       "id": "6b33c2c2-5525-4a1c-91a7-79d6fef88133",
       "name": "Summer sausage",
       "emoji": "🥓",
@@ -497,16 +540,14 @@
       "servings": "",
       "ingredients": [
         "1 trimmed brisket flat",
-        "4-5 medium onions",
-        "2 tablespoons unsalted butter",
+        "2-3 medium onions",
         "2 packets onion soup mix",
         "2 cups beef stock",
         "Sliced provolone cheese",
-        "Sandwich rolls",
-        "Salt and pepper"
+        "Sandwich rolls"
       ],
-      "instructions": "Peel and slice onions and caramelize them in a pot with the butter until they are soft and golden.  No need for a deep, dark caramelization here.  set aside in a container in the fridge.\nPut one packet of onion soup mix into a spice grinder or blender and blend it until it is a fine powder.\nDry brisket with paper towels, rub with the powdered onion soup mix and dry brine refrigerated overnight.  Remove brisket one hour before cooking.\nTo cook: Repeat the powdering activity with the second packet of onion soup mix.  Put beef, fat side up, into a casserole dish.  Mix powdered onion soup with beef stock and bring to a simmer on the stove to dissolve it.\nPour the fortified stock around the beef.  Try not to wash off the rub when adding the stock.\nCover with foil and cook at 250F until beef is tender.  About 6 hours.  The temp will be about 200F when it is ready.\nRemove from oven.  Remove beef to a cutting board, tent with foil and rest for 10-15 minutes.\nPour liquid into a sauce pot and add reserved onions.  Bring to a simmer to heat the onions.  Strain and put the onions aside.\nIn a 350F oven, toast a sandwich roll with provolone cheese until the cheese is melted.\nCarve brisket against the grain as thinly as you can.  I also remove the top fat for textural reasons.  Add carved beef to roll.  Add a layer of onions.  Ladle some stock into a bowl for dipping.  Serve.",
-      "notes": "If there are leftovers, refrigerate them until you want another sandwich.  The rendered fat on the stock will solidify and you can scoop it off.  When you want a sandwich, carve some cold brisket and add it with cold onions into a ladle of cold stock.  Heat on the stove, then assemble the sandwich as outlined above.",
+      "instructions": "Rub brisket with one packet onion soup mix and dry brine refrigerated overnight.  Remove brisket one hour before cooking.\nPeel and slice onions and add to crock pot or Dutch oven.\nNestle brisket into onions.\nMix second packet of onion soup mix with beef stock and pour around beef.  Try not to wash the rub off the beef by pouring directly on it.\nCook until beef is tender.  Crock pot on low or covered in a 250F oven.  Should take about 3-4 hours.\nRemove from oven or turn off crock pot.  Remove and rest brisket until it is ~140F.\nStrain remaining liquid, saving onions and liquid in separate containers.\nFor best results, refrigerate all ingredients overnight.\nFor service:  Slice cold brisket against the grain.  Skim solidified fat off liquid and reheat on the stove.  \nUsing a spider dip one sandwich sized portion of beef strips and onions into liquid until heated through and place on a split roll.  Add sliced cheese and broil in the oven until toasted and the cheese is melted.\nLadle liquid into a bowl for dipping and serve immediately.",
+      "notes": "You can do this hot the same day you cook it, too.  That is how I made it for you growing up.  Be ready for the meat to get dry and to shred if you try to slice it hot.  Nothing wrong with that.  Also, the broiler step is optional, but you do want to melt the cheese.  A torch can also do that.",
       "tags": [],
       "favorite": false,
       "created": "2026-12-19T22:45:38.099Z"
@@ -2078,12 +2119,7 @@
       "created": "2026-11-29T18:14:15.966Z"
     }
   ],
-  "suggestions": [
-    {
-      "id": "58286a17-0b45-40de-bc46-ac509f7b868f",
-      "title": "Stroganoff"
-    }
-  ],
+  "suggestions": [],
   "version": "auto",
-  "lastUpdated": "2026-12-31T19:53:51.012Z"
+  "lastUpdated": "2026-12-31T19:54:58.346Z"
 }
