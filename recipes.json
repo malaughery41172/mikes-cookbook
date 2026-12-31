@@ -1,6 +1,41 @@
 {
   "recipes": [
     {
+      "id": "3144997a-fa19-435f-8548-8cda2e640cd7",
+      "name": "Lupe Tortilla Beef Fajitas (copycat)",
+      "emoji": "🥩",
+      "category": "Dinner",
+      "cuisine": "Tex-Mex",
+      "prepTime": "15",
+      "cookTime": "10",
+      "servings": "4",
+      "ingredients": [
+        "Marinade:",
+        "1/4 cup fresh lime juice (about 2-3 limes)",
+        "1/3 cup vegetable or soybean oil",
+        "4 cloves garlic, peeled and mashed",
+        "2 tsp mayonnaise",
+        "1 tsp Goya Adobo seasoning (with pepper)",
+        "1 tsp ground cumin",
+        "1 tsp kosher salt",
+        "Meat and sides:",
+        "2 lbs outside skirt steak",
+        "1 bunch green onions, whole",
+        "Flour tortillas, warmed"
+      ],
+      "instructions": "Whisk the lime juice, oil, garlic, mayonnaise, Adobo, cumin and salt in a glass bowl (not metal) until smooth.\nTrim the skirt steak and cut it into pieces that fit your grill or skillet. Pound or tenderize lightly if you like.\nSubmerge the steak in the marinade, cover and refrigerate 4-6 hours (sources range from 2 hours to overnight).\nRemove the steak and let the excess marinade drip off. Do not rinse.\nHeat a cast-iron griddle or grill until very hot. Sear the steak 3-4 minutes per side, pulling it at about 125F for medium-rare.\nRest the steak 5 minutes, loosely tented.\nWhile it rests, cook the whole green onions in the beef drippings until soft and charred.\nSlice the steak thin against the grain and serve with the green onions and warm tortillas.",
+      "notes": "COPYCAT, NOT OFFICIAL. Lupe Tortilla has never published its fajita recipe. This is the most-repeated copycat; the mayonnaise and Goya Adobo are its signature. Make it once, adjust, then Save to move it into Recipes.\n\nBuy OUTSIDE skirt (3-4 in wide, 1/2-1 in thick), not inside skirt (5-7 in wide, thinner, much chewier). One home cook traced her hit-or-miss batches to this.\n\nCooking time: one copycat says 10 minutes per side. For outside skirt on a very hot surface, 3-4 minutes per side is the agent's suggestion, not from the sources. Use a thermometer.\n\nNo Adobo? Use 1 tsp garlic salt, a pinch of oregano and a few shakes of black pepper.\n\nOlder variant: replace the mayonnaise and Adobo with 4 Tbsp tequila; keep the garlic, lime, cumin, salt and oil.\n\nServe with sour cream, guacamole, pico de gallo, shredded cheese and lime wedges.\n\nSources: housefullofmonkeys.com (Lupe Tortilla's Fajitas Grandioso copycat); recipes.brycekuhlman.com/recipes/view/400; flamingroosterbbq.com/beef-fajita-recipe; fancyaproncooking.com (copycat Lupe Tortilla marinade); familycookbookproject.com (tequila version).",
+      "tags": [
+        "fajitas",
+        "tex-mex",
+        "copycat",
+        "lupe tortilla",
+        "grill"
+      ],
+      "favorite": false,
+      "created": "2026-12-31T19:35:18.628Z"
+    },
+    {
       "id": "8af194e9-e36c-4a32-a0fb-5a2d732cc113",
       "name": "Sausage",
       "emoji": "🥓",
@@ -2001,41 +2036,6 @@
   ],
   "suggestions": [
     {
-      "id": "02708910-3820-46a6-968e-dfe241bee6bb",
-      "title": "Lupe Tortilla Beef Fajitas (copycat)",
-      "draft": {
-        "category": "Dinner",
-        "cuisine": "Tex-Mex",
-        "emoji": "🥩",
-        "prepTime": "15",
-        "cookTime": "10",
-        "servings": "4",
-        "ingredients": [
-          "Marinade:",
-          "1/4 cup fresh lime juice (about 2-3 limes)",
-          "1/3 cup vegetable or soybean oil",
-          "4 cloves garlic, peeled and mashed",
-          "2 tsp mayonnaise",
-          "1 tsp Goya Adobo seasoning (with pepper)",
-          "1 tsp ground cumin",
-          "1 tsp kosher salt",
-          "Meat and sides:",
-          "2 lbs outside skirt steak",
-          "1 bunch green onions, whole",
-          "Flour tortillas, warmed"
-        ],
-        "instructions": "Whisk the lime juice, oil, garlic, mayonnaise, Adobo, cumin and salt in a glass bowl (not metal) until smooth.\nTrim the skirt steak and cut it into pieces that fit your grill or skillet. Pound or tenderize lightly if you like.\nSubmerge the steak in the marinade, cover and refrigerate 4-6 hours (sources range from 2 hours to overnight).\nRemove the steak and let the excess marinade drip off. Do not rinse.\nHeat a cast-iron griddle or grill until very hot. Sear the steak 3-4 minutes per side, pulling it at about 125F for medium-rare.\nRest the steak 5 minutes, loosely tented.\nWhile it rests, cook the whole green onions in the beef drippings until soft and charred.\nSlice the steak thin against the grain and serve with the green onions and warm tortillas.",
-        "notes": "COPYCAT, NOT OFFICIAL. Lupe Tortilla has never published its fajita recipe. This is the most-repeated copycat; the mayonnaise and Goya Adobo are its signature. Make it once, adjust, then Save to move it into Recipes.\n\nBuy OUTSIDE skirt (3-4 in wide, 1/2-1 in thick), not inside skirt (5-7 in wide, thinner, much chewier). One home cook traced her hit-or-miss batches to this.\n\nCooking time: one copycat says 10 minutes per side. For outside skirt on a very hot surface, 3-4 minutes per side is the agent's suggestion, not from the sources. Use a thermometer.\n\nNo Adobo? Use 1 tsp garlic salt, a pinch of oregano and a few shakes of black pepper.\n\nOlder variant: replace the mayonnaise and Adobo with 4 Tbsp tequila; keep the garlic, lime, cumin, salt and oil.\n\nServe with sour cream, guacamole, pico de gallo, shredded cheese and lime wedges.\n\nSources: housefullofmonkeys.com (Lupe Tortilla's Fajitas Grandioso copycat); recipes.brycekuhlman.com/recipes/view/400; flamingroosterbbq.com/beef-fajita-recipe; fancyaproncooking.com (copycat Lupe Tortilla marinade); familycookbookproject.com (tequila version).",
-        "tags": [
-          "fajitas",
-          "tex-mex",
-          "copycat",
-          "lupe tortilla",
-          "grill"
-        ]
-      }
-    },
-    {
       "id": "58286a17-0b45-40de-bc46-ac509f7b868f",
       "title": "Stroganoff"
     },
@@ -2045,5 +2045,5 @@
     }
   ],
   "version": "auto",
-  "lastUpdated": "2026-12-31T19:35:07.998Z"
+  "lastUpdated": "2026-12-31T19:35:23.845Z"
 }
