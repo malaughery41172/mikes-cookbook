@@ -1,6 +1,48 @@
 {
   "recipes": [
     {
+      "id": "6b33c2c2-5525-4a1c-91a7-79d6fef88133",
+      "name": "Summer sausage",
+      "emoji": "🥓",
+      "category": "Snack",
+      "cuisine": "American",
+      "prepTime": "90",
+      "cookTime": "330",
+      "servings": "",
+      "ingredients": [
+        "Meat (5 lb batch, about 80/20 lean to fat):",
+        "2.5 lb beef chuck or venison, cubed",
+        "1.5 lb pork shoulder, cubed",
+        "1 lb pork fat or brisket fat, cubed",
+        "Cure and seasoning:",
+        "45 g kosher salt",
+        "6 g pink curing salt #1",
+        "12 g sugar",
+        "12 g granulated garlic (or dried minced garlic)",
+        "12 g whole mustard seed",
+        "9 g coarse black pepper",
+        "6 g ground coriander",
+        "2.5 g allspice",
+        "2.5 g nutmeg",
+        "9 g carrot binder (C-Bind) or 50 g nonfat milk powder",
+        "Tang, liquid and casing:",
+        "17 g encapsulated citric acid",
+        "227 g ice-cold water",
+        "2.5-3 inch fibrous or cellulose summer sausage casings"
+      ],
+      "instructions": "Soak the casings in lukewarm water at least 30 minutes, ideally an hour or more.\nChill the cubed meat, fat and grinder parts in the freezer until very firm.\nMix all the seasonings, cure and binder in a bowl. Keep the encapsulated citric acid separate.\nToss the seasoning over the cold cubes and mix by hand until coated.\nGrind once through a coarse 10 mm (3/8 in) plate, then again through a fine 4.5 mm (3/16 in) plate.\nMix the ground meat with the cold water until it turns sticky and tacky, about 5-8 minutes, alternating direction.\nAdd the encapsulated citric acid in the last minute and mix only until blended so the coating does not break.\nFold in any cheese or jalapenos by hand now if using.\nStuff the casings tightly with no air pockets, tie off, and prick any air bubbles.\nSmoke at 165F for 2 hours, then 185F for 2 hours, then 205F until the internal temperature reaches 155F (about 5 hours total).\nPlunge into an ice bath until the inside drops to about 80F, 10-15 minutes.\nHang or rack to dry, then refrigerate overnight before slicing.",
+      "notes": "BUILT FROM TWO SOURCES and scaled to a 5 lb home batch. Draft - make it, adjust, then Save to move it to Recipes.\n\nCHUDS BBQ (chudsbbq.com/pages/recipe/summer-sausage): 2 lb beef, 1 lb pork, 1 lb brisket fat; 36 g salt, 5 g pink salt #1, 10 g garlic, 7 g C-Bind, 10 g sugar, 10 g mustard seed, 7 g pepper, 5 g coriander, 2 g allspice, 2 g nutmeg, 18 g encapsulated citric acid, 180 g water (10%); 3 in cellulose casing; smoke to 150-155F, ice bath, air dry overnight. The seasoning profile here is his, scaled up by 1.25.\n\nBEARDED BUTCHERS (beardedbutchers.com 'How to Make Deer Summer Sausage' and their Old Fashioned Summer Sausage video/recipe): 25 lb batch at about 80/20 lean to pork fat; salt-and-pepper base, minced garlic, mustard seed, 1 oz cure per 25 lb, 1.5-3 oz encapsulated citric acid; double grind 10 mm then 4.5 mm; 32 oz cold water, mix 8 minutes; citric acid in the last minute; 2.5 in fibrous casings; stair-step smoke 165F 2 h, 185F 2 h, 205F to 155F internal; ice bath to about 80F. The grind, mixing, smoking and chilling method here is theirs.\n\nHOW THEY WERE COMBINED (agent's choices): salt 2% (Chuds 2%, Bearded about 1.75%); pink salt 0.26% (both about 0.25%); citric acid 0.75% (Chuds about 1%, Bearded 0.4-0.75%) - go up to 22 g for more tang; water 10% (Chuds 10%, Bearded about 8%); meat 80/20 (Bearded) with Chuds' beef-plus-pork mix.\n\nENCAPSULATED CITRIC ACID gives the tang. Add it last and mix briefly; if the coating breaks early it can make the meat crumbly.\n\nSAFETY: pink curing salt #1 is required because this smokes for hours at low temperature. Weigh it on a gram scale and stay near 0.25% of meat weight. Cook to 155F internal.\n\nADD-INS (Bearded Butchers, per 10 lb of meat): about 1 lb high-temp cheese and about 1.5 oz dried jalapenos - for this 5 lb batch, about 8 oz cheese and 0.75 oz jalapenos. No smoker? They suggest hickory smoke powder in the seasoning.\n\nSTORAGE: keep the casing on, cut into chubs and vacuum seal; 3-4 weeks in the fridge (Bearded Butchers), several weeks per Chuds.",
+      "tags": [
+        "summer sausage",
+        "chuds bbq",
+        "bearded butchers",
+        "smoked",
+        "cured"
+      ],
+      "favorite": false,
+      "created": "2026-12-31T19:38:08.777Z"
+    },
+    {
       "id": "3144997a-fa19-435f-8548-8cda2e640cd7",
       "name": "Lupe Tortilla Beef Fajitas (copycat)",
       "emoji": "🥩",
@@ -2038,50 +2080,8 @@
     {
       "id": "58286a17-0b45-40de-bc46-ac509f7b868f",
       "title": "Stroganoff"
-    },
-    {
-      "id": "45912f07-a8d0-4a49-aea5-b594a9e0f156",
-      "title": "Summer sausage",
-      "draft": {
-        "category": "Snack",
-        "cuisine": "American",
-        "emoji": "🥓",
-        "prepTime": "90",
-        "cookTime": "330",
-        "servings": "",
-        "ingredients": [
-          "Meat (5 lb batch, about 80/20 lean to fat):",
-          "2.5 lb beef chuck or venison, cubed",
-          "1.5 lb pork shoulder, cubed",
-          "1 lb pork fat or brisket fat, cubed",
-          "Cure and seasoning:",
-          "45 g kosher salt",
-          "6 g pink curing salt #1",
-          "12 g sugar",
-          "12 g granulated garlic (or dried minced garlic)",
-          "12 g whole mustard seed",
-          "9 g coarse black pepper",
-          "6 g ground coriander",
-          "2.5 g allspice",
-          "2.5 g nutmeg",
-          "9 g carrot binder (C-Bind) or 50 g nonfat milk powder",
-          "Tang, liquid and casing:",
-          "17 g encapsulated citric acid",
-          "227 g ice-cold water",
-          "2.5-3 inch fibrous or cellulose summer sausage casings"
-        ],
-        "instructions": "Soak the casings in lukewarm water at least 30 minutes, ideally an hour or more.\nChill the cubed meat, fat and grinder parts in the freezer until very firm.\nMix all the seasonings, cure and binder in a bowl. Keep the encapsulated citric acid separate.\nToss the seasoning over the cold cubes and mix by hand until coated.\nGrind once through a coarse 10 mm (3/8 in) plate, then again through a fine 4.5 mm (3/16 in) plate.\nMix the ground meat with the cold water until it turns sticky and tacky, about 5-8 minutes, alternating direction.\nAdd the encapsulated citric acid in the last minute and mix only until blended so the coating does not break.\nFold in any cheese or jalapenos by hand now if using.\nStuff the casings tightly with no air pockets, tie off, and prick any air bubbles.\nSmoke at 165F for 2 hours, then 185F for 2 hours, then 205F until the internal temperature reaches 155F (about 5 hours total).\nPlunge into an ice bath until the inside drops to about 80F, 10-15 minutes.\nHang or rack to dry, then refrigerate overnight before slicing.",
-        "notes": "BUILT FROM TWO SOURCES and scaled to a 5 lb home batch. Draft - make it, adjust, then Save to move it to Recipes.\n\nCHUDS BBQ (chudsbbq.com/pages/recipe/summer-sausage): 2 lb beef, 1 lb pork, 1 lb brisket fat; 36 g salt, 5 g pink salt #1, 10 g garlic, 7 g C-Bind, 10 g sugar, 10 g mustard seed, 7 g pepper, 5 g coriander, 2 g allspice, 2 g nutmeg, 18 g encapsulated citric acid, 180 g water (10%); 3 in cellulose casing; smoke to 150-155F, ice bath, air dry overnight. The seasoning profile here is his, scaled up by 1.25.\n\nBEARDED BUTCHERS (beardedbutchers.com 'How to Make Deer Summer Sausage' and their Old Fashioned Summer Sausage video/recipe): 25 lb batch at about 80/20 lean to pork fat; salt-and-pepper base, minced garlic, mustard seed, 1 oz cure per 25 lb, 1.5-3 oz encapsulated citric acid; double grind 10 mm then 4.5 mm; 32 oz cold water, mix 8 minutes; citric acid in the last minute; 2.5 in fibrous casings; stair-step smoke 165F 2 h, 185F 2 h, 205F to 155F internal; ice bath to about 80F. The grind, mixing, smoking and chilling method here is theirs.\n\nHOW THEY WERE COMBINED (agent's choices): salt 2% (Chuds 2%, Bearded about 1.75%); pink salt 0.26% (both about 0.25%); citric acid 0.75% (Chuds about 1%, Bearded 0.4-0.75%) - go up to 22 g for more tang; water 10% (Chuds 10%, Bearded about 8%); meat 80/20 (Bearded) with Chuds' beef-plus-pork mix.\n\nENCAPSULATED CITRIC ACID gives the tang. Add it last and mix briefly; if the coating breaks early it can make the meat crumbly.\n\nSAFETY: pink curing salt #1 is required because this smokes for hours at low temperature. Weigh it on a gram scale and stay near 0.25% of meat weight. Cook to 155F internal.\n\nADD-INS (Bearded Butchers, per 10 lb of meat): about 1 lb high-temp cheese and about 1.5 oz dried jalapenos - for this 5 lb batch, about 8 oz cheese and 0.75 oz jalapenos. No smoker? They suggest hickory smoke powder in the seasoning.\n\nSTORAGE: keep the casing on, cut into chubs and vacuum seal; 3-4 weeks in the fridge (Bearded Butchers), several weeks per Chuds.",
-        "tags": [
-          "summer sausage",
-          "chuds bbq",
-          "bearded butchers",
-          "smoked",
-          "cured"
-        ]
-      }
     }
   ],
   "version": "auto",
-  "lastUpdated": "2026-12-31T19:36:18.000Z"
+  "lastUpdated": "2026-12-31T19:38:16.519Z"
 }
