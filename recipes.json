@@ -821,6 +821,14 @@
   ],
   "tools": [
     {
+      "id": "eee76bb8-2476-46bd-baad-f84f50ede7b1",
+      "name": "Mortar and Pestle",
+      "category": "Gadgets",
+      "description": "Because it looks cool on the counter.",
+      "care": "",
+      "created": "2026-12-31T20:02:30.826Z"
+    },
+    {
       "id": "2b3f828e-991c-4f45-a4ce-5ae94fdec99e",
       "name": "Spice grinder",
       "category": "Appliances",
@@ -2129,5 +2137,5 @@
   ],
   "suggestions": [],
   "version": "auto",
-  "lastUpdated": "2026-12-31T20:01:35.266Z"
+  "lastUpdated": "2026-12-31T20:02:32.033Z"
 }
